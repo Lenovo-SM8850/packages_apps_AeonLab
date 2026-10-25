@@ -2099,6 +2099,7 @@
     <string name="slider_increase">Increase</string>
     <string name="slider_reset">Reset to default</string>
 
+    <string name="wallpaper_depth_extractor_start_failed">Failed to start extractor: %1$s</string>
     <string name="clock_preview_username">Username</string>
     <string name="clock_preview_device_name">Device name</string>
     <string name="clock_preview_no_preview">Nothing analog clock (no preview)</string>
