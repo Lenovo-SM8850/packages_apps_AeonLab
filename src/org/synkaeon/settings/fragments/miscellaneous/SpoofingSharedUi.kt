@@ -408,7 +408,7 @@ fun ExpressiveLoadingBox(modifier: Modifier = Modifier) {
 fun ExpressiveEmptyState(
     icon: ImageVector,
     title: String,
-    description: String,
+    description: String? = null,
     modifier: Modifier = Modifier,
 ) {
     Surface(
@@ -434,12 +434,14 @@ fun ExpressiveEmptyState(
                 style = MaterialTheme.typography.titleMedium,
                 textAlign = TextAlign.Center,
             )
-            Text(
-                text = description,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-            )
+            if (description != null) {
+                Text(
+                    text = description,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                )
+            }
         }
     }
 }

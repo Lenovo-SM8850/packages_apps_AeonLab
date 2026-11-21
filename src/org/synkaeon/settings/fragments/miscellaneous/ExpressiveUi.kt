@@ -759,6 +759,7 @@ data class ExpressiveAction(
      */
     val selected: Boolean? = null,
     val onClick: () -> Unit,
+    val tone: ExpressiveTone = ExpressiveTone.Neutral,
 )
 
 /** Equal-width row of tonal pill buttons ("Import", "Delete", "Reset"). */
@@ -817,6 +818,14 @@ fun ExpressiveActionRow(
                         .weight(1f)
                         .heightIn(min = 48.dp),
                     shapes = expressiveButtonShapes(),
+                    colors = if (action.tone == ExpressiveTone.Negative) {
+                        ButtonDefaults.filledTonalButtonColors(
+                            containerColor = MaterialTheme.colorScheme.errorContainer,
+                            contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                        )
+                    } else {
+                        ButtonDefaults.filledTonalButtonColors()
+                    },
                     contentPadding = PaddingValues(horizontal = SettingsSpace.extraSmall6),
                     content = label,
                 )
