@@ -10,6 +10,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.IPackageDeleteObserver
 import android.content.pm.PackageManager
+import android.content.pm.ShortcutManager
 import android.graphics.drawable.Drawable
 import android.os.UserHandle
 import android.os.UserManager
@@ -61,6 +62,7 @@ object CloneManagerBackend {
     private const val TAG = "CloneManager"
     private const val CLONE_PROFILE_NAME = "cloneUser"
     private const val DELETE_TIMEOUT_MS = 60_000L
+    private const val SHORTCUT_ID_PREFIX = "clone:"
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -145,31 +147,65 @@ object CloneManagerBackend {
     /** Uninstalls the clone of [app] from the clone profile only. */
     fun delete(context: Context, app: CloneableApp) =
         launchOperation(context, PendingClone(app.packageName, CloneOperation.DELETE)) { appContext ->
-            if (!deleteClone(appContext, app.packageName)) {
+            if (deleteClone(appContext, app.packageName)) {
+                disableHomeShortcut(appContext, app.packageName)
+            } else {
                 toast(appContext, appContext.getString(R.string.clone_manager_error_delete, app.label))
             }
         }
 
     /** Starts the launcher activity of the clone of [app]. */
-    fun open(context: Context, app: CloneableApp) {
+    fun open(context: Context, app: CloneableApp) = open(context, app.packageName, app.label)
+
+    /** Starts the launcher activity of the clone of [packageName], named [label] in errors. */
+    fun open(context: Context, packageName: String, label: String) {
         val appContext = context.applicationContext
         scope.launch {
             val opened = runCatching {
                 val user = cloneUser(appContext) ?: return@runCatching false
                 if (!ensureRunning(appContext, user)) return@runCatching false
                 val intent = appContext.createContextAsUser(user, 0).packageManager
-                    .getLaunchIntentForPackage(app.packageName) ?: return@runCatching false
+                    .getLaunchIntentForPackage(packageName) ?: return@runCatching false
                 appContext.startActivityAsUser(
                     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                     user,
                 )
                 true
-            }.onFailure { Log.w(TAG, "Failed to open clone of ${app.packageName}", it) }
+            }.onFailure { Log.w(TAG, "Failed to open clone of $packageName", it) }
                 .getOrDefault(false)
             if (!opened) {
-                toast(appContext, appContext.getString(R.string.clone_manager_error_open, app.label))
+                toast(appContext, appContext.getString(R.string.clone_manager_error_open, label))
             }
         }
+    }
+
+    /** Id of the pinned home screen shortcut that opens the clone of [packageName]. */
+    fun shortcutId(packageName: String) = "$SHORTCUT_ID_PREFIX$packageName"
+
+    /** Whether the clone profile exists and has [packageName] installed. */
+    fun isCloneInstalled(context: Context, packageName: String): Boolean {
+        val user = cloneUser(context) ?: return false
+        return runCatching {
+            context.createContextAsUser(user, 0).packageManager.getApplicationInfo(packageName, 0)
+        }.isSuccess
+    }
+
+    /** Disables the pinned home screen shortcut of the clone of [packageName]. */
+    fun disableHomeShortcut(context: Context, packageName: String) {
+        runCatching {
+            context.getSystemService(ShortcutManager::class.java)
+                ?.disableShortcuts(listOf(shortcutId(packageName)))
+        }.onFailure { Log.w(TAG, "Failed to disable home shortcut of $packageName", it) }
+    }
+
+    private fun disableAllHomeShortcuts(context: Context) {
+        runCatching {
+            val sm = context.getSystemService(ShortcutManager::class.java) ?: return@runCatching
+            val ids = sm.getShortcuts(ShortcutManager.FLAG_MATCH_PINNED)
+                .map { it.id }
+                .filter { it.startsWith(SHORTCUT_ID_PREFIX) }
+            if (ids.isNotEmpty()) sm.disableShortcuts(ids)
+        }.onFailure { Log.w(TAG, "Failed to disable home shortcuts", it) }
     }
 
     /** Opens the app info page of the clone of [app]. */
@@ -192,7 +228,9 @@ object CloneManagerBackend {
                 user == null || um?.removeUser(user) == true
             }.onFailure { Log.w(TAG, "Failed to remove clone profile", it) }
                 .getOrDefault(false)
-            if (!removed) {
+            if (removed) {
+                disableAllHomeShortcuts(appContext)
+            } else {
                 toast(appContext, appContext.getString(R.string.delete_all_app_clones_failure))
             }
         }
