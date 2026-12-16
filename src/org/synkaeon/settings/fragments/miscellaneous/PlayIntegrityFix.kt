@@ -58,6 +58,9 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
     /** Profiles behind the open [PifDialog.DevicePicker], in the same order as its rows. */
     private var pickerProfiles: List<PixelDeviceRepository.PixelProfile> = emptyList()
 
+    /** Channel [pickerProfiles] were listed for. */
+    private var pickerChannel = PixelDeviceRepository.CHANNEL_CANARY
+
     /** Runs once the [PifDialog.WipePlayStore] prompt is answered, whichever way. */
     private var pendingWipeDone: (() -> Unit)? = null
 
@@ -118,11 +121,13 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
         }
 
         override fun onFetch() {
-            ui.dialog = PifDialog.Channel(CHANNELS.indexOf(activeChannel()).coerceAtLeast(0))
+            ui.dialog = PifDialog.Channel(CHANNELS.indexOf(preferredChannel()).coerceAtLeast(0))
         }
 
-        override fun onPickChannel(index: Int) =
-            fetchDevicesForChannel(CHANNELS.getOrElse(index) { PixelDeviceRepository.CHANNEL_CANARY })
+        override fun onPickChannel(index: Int) {
+            val channel = CHANNELS.getOrElse(index) { PixelDeviceRepository.CHANNEL_CANARY }
+            fetchDevicesForChannel(channel)
+        }
 
         override fun onImport() {
             val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
@@ -156,7 +161,11 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
         override fun onConfirmDelete() = deleteConfig()
 
         override fun onPickDevice(index: Int) {
-            pickerProfiles.getOrNull(index)?.let { saveProfileAsPif(it) }
+            pickerProfiles.getOrNull(index)?.let {
+                // With automatic TrickyStore off, the auto-refresh stays on a picked Beta.
+                rememberPreferredChannel(pickerChannel)
+                saveProfileAsPif(it)
+            }
         }
 
         override fun onWipePlayStore(wipe: Boolean) {
@@ -282,6 +291,21 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
         } else {
             PixelDeviceRepository.CHANNEL_CANARY
         }
+
+    /** Channel of the device last picked; Canary by default. */
+    private fun preferredChannel(): String =
+        if (Settings.Secure.getString(
+                requireContext().contentResolver, PIF_CHANNEL_KEY) ==
+                PixelDeviceRepository.CHANNEL_BETA) {
+            PixelDeviceRepository.CHANNEL_BETA
+        } else {
+            PixelDeviceRepository.CHANNEL_CANARY
+        }
+
+    private fun rememberPreferredChannel(channel: String) {
+        Settings.Secure.putString(
+            requireContext().contentResolver, PIF_CHANNEL_KEY, channel)
+    }
 
     /** "Android 17" or "Android 17 QPR1". */
     private fun releaseLabel(version: Int, qpr: Int): String =
@@ -427,6 +451,7 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
                 }
 
                 pickerProfiles = sortedProfiles
+                pickerChannel = channel
                 ui.dialog = PifDialog.DevicePicker(
                     names = modelNames,
                     selected = preselectedIndex,
@@ -571,6 +596,7 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
         private const val VELVET_PACKAGE            = "com.google.android.googlequicksearchbox"
         private const val PIF_ENABLED_KEY = "spoof_pif_enabled"
         private const val PIF_DEFAULT_PROP = "ro.synkaeon.spoof.pif"
+        private const val PIF_CHANNEL_KEY = "spoof_pif_channel"
         internal const val LAST_AUTO_FETCH_KEY = "spoof_pif_last_auto_fetch"
 
         /** Rows of the [PifDialog.Channel] picker, in order. */
