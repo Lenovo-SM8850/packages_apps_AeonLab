@@ -382,6 +382,12 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
                 val sortedProfiles = PixelDeviceRepository.sortProfiles(appContext, profiles)
                 val recommended =
                     PixelDeviceRepository.getDefaultPifCodename(appContext, sortedProfiles)
+                val preferredCanaryIndex =
+                    if (channel == PixelDeviceRepository.CHANNEL_CANARY) {
+                        sortedProfiles.indexOfFirst { PixelDeviceRepository.isPreferredCanary(it) }
+                    } else {
+                        -1
+                    }
                 val suggested = suggestedDevices(sortedProfiles, currentInitialSdk())
                 val modelNames = sortedProfiles.map {
                     val name = if (it.codename == recommended) {
@@ -407,13 +413,18 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
                         else -> null
                     }
                 }
-                // Preselect the device the active config already spoofs if it is on this
+                // Prefer a live Pixel 6a canary print when one is offered. Otherwise
+                // preselect the device the active config already spoofs if it is on this
                 // channel and still offered; otherwise the recommended one.
-                val preselectedIndex = sortedProfiles
-                    .indexOfFirst { channel == activeChannel() && it.device == activeConfigData["DEVICE"] }
-                    .takeIf { it >= 0 }
-                    ?: sortedProfiles.indexOfFirst { it.codename == recommended }
-                        .let { if (it < 0) 0 else it }
+                val preselectedIndex = if (preferredCanaryIndex >= 0) {
+                    preferredCanaryIndex
+                } else {
+                    sortedProfiles
+                        .indexOfFirst { channel == activeChannel() && it.device == activeConfigData["DEVICE"] }
+                        .takeIf { it >= 0 }
+                        ?: sortedProfiles.indexOfFirst { it.codename == recommended }
+                            .let { if (it < 0) 0 else it }
+                }
 
                 pickerProfiles = sortedProfiles
                 ui.dialog = PifDialog.DevicePicker(
