@@ -539,7 +539,7 @@
     <string name="network_traffic_hidearrow_summary">Приховати стрілки індикатора мережевого трафіка</string>
     <!-- Status bar/Dynamic Bar -->
     <string name="dynamic_bar">Динамічна панель</string>
-    <string name="dynamic_bar_summary">Розумний чіп в рядку стану для активних подій, таких як запис, медіа, таймери, тощо</string>
+    <string name="dynamic_bar_summary">Поточні дії в невеликому чіпі в рядку стану</string>
     <string name="dynamic_bar_enable_summary">Показувати динамічний чіп у рядку стану для подій у прямому ефірі</string>
     <string name="dynamic_bar_keyguard_enable">Динамічна панель на екрані блокування</string>
     <string name="dynamic_bar_keyguard_enable_summary">Замініть індикацію блокування клавіатури на динамічну панель на екрані блокування</string>
@@ -837,7 +837,6 @@
     <string name="quick_settings_secure_lock_screen_title">Показ плиток QS на екран блокування</string>
     <string name="quick_settings_secure_lock_screen_summary">Дозволити відкриття швидких налаштувань, проводячи пальцем униз по екрану блокування</string>
     <string name="quick_settings_require_unlock_title">Захищені плитки потребують розблокування</string>
-    <string name="quick_settings_require_unlock_summary">Наступні плитки потребують розблокування пристрою, перш ніж взаємодіяти з ними: \"Airplan\", \"Заощадження батареї\", \"Bluetooth\", \"Заощадження даних\", \"Точка доступу\", \"Мережа\" та \"Ротація\"</string>
     <string name="quick_settings_footer_category">Нижній колонтитул</string>
     <string name="quick_settings_footer_edit_icon_title">Піктограма редагування плиток</string>
     <string name="quick_settings_footer_show_power_menu_title">Меню живлення</string>
@@ -1335,7 +1334,6 @@
     <!-- Volume panel style -->
     <string name="volume_panel_style_title">Стиль панелі гучності</string>
     <string name="volume_panel_style_stock">Стандартний</string>
-    <string name="volume_panel_style_expandable">Розширювальний</string>
     <string name="volume_panel_style_oneui">One UI</string>
     <string name="volume_panel_style_myui">MyUI</string>
     <string name="volume_panel_style_coloros">ColorOS</string>
@@ -1587,9 +1585,9 @@
     <string name="hide_screen_capture_status_summary">Приховати статус захоплення/запису з додатків. Корисно, але може ризикувати конфіденційністю. Перезапустіть програму, щоб продовжити.</string>
     <!-- Dynamic island -->
     <string name="status_bar_dynamic_island_title">Динамічний острів</string>
-    <string name="status_bar_dynamic_island_summary">Налаштувати острів і вибрати функції, які можуть з\'являтися</string>
+    <string name="status_bar_dynamic_island_summary">Поточні дії в капсулі навколо камери або вгорі по центру екрана</string>
     <string name="dynamic_island_footer_title">Про динамічний острів</string>
-    <string name="dynamic_island_intro">Увімкніть динамічний острів, виберіть потрібні вам функції в центрі уваги.</string>
+    <string name="dynamic_island_intro">Увімкніть динамічний острів і виберіть функції, які хочете в ньому бачити.</string>
     <string name="dynamic_island_media_controls_title">Елементи керування медіа</string>
     <string name="dynamic_island_media_controls_summary">Показувати елементи керування і керування відтворенням на цьому острові</string>
     <string name="dynamic_island_screen_recording_title">Запис екрану</string>

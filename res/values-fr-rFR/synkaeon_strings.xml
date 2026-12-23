@@ -195,7 +195,6 @@
     <string name="quick_settings_secure_lock_screen_title">Masquer sur l\'écran de verrouillage sécurisé</string>
     <string name="quick_settings_secure_lock_screen_summary">Masquer tous les paramètres rapides dans la zone de notification lorsque l\'appareil est verrouillé</string>
     <string name="quick_settings_require_unlock_title">Exiger le déverrouillage pour les boutons d\'accès rapide</string>
-    <string name="quick_settings_require_unlock_summary">Les paramètres rapides suivants nécessitent que l\'appareil soit déverrouillé avant que vous puissiez interagir avec eux :\navion, Économiseur de batterie, Bluetooth, Cellulaire, Économiseur de données, Hotspot, Internet, NFC, Verrouillage rotatif et Wi-Fi</string>
     <string name="quick_settings_header_image_title">Image du panneau de réglages rapides</string>
     <string name="quick_settings_header_image_summary">Sélectionner l\'image d\'arrière-plan des réglages rapides</string>
     <string name="quick_settings_header_daylight_pack_title">Collection des images d\'en-tête</string>

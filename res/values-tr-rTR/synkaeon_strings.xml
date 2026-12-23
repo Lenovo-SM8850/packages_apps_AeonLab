@@ -531,7 +531,7 @@
     <string name="network_traffic_hidearrow_summary">Ağ etkinliği ok göstergelerini gizle</string>
     <!-- Status bar/Dynamic Bar -->
     <string name="dynamic_bar">Dinamik Çubuk</string>
-    <string name="dynamic_bar_summary">Kayıt, medya, zamanlayıcılar ve daha fazlası gibi aktif etkinlikler için akıllı durum çubuğu çipi</string>
+    <string name="dynamic_bar_summary">Devam eden etkinlikler, durum çubuğundaki küçük çipte</string>
     <string name="dynamic_bar_enable_summary">Canlı etkinlikler için durum çubuğunda dinamik bir çip göster</string>
     <string name="dynamic_bar_keyguard_enable">Kilit ekranında dinamik çubuk</string>
     <string name="dynamic_bar_keyguard_enable_summary">Kilit ekranı açma göstergesini Dinamik Bar çipiyle değiştirin</string>
@@ -829,7 +829,6 @@
     <string name="quick_settings_secure_lock_screen_title">Güvenli kilit ekranında Hızlı Ayarları aşağı çek</string>
     <string name="quick_settings_secure_lock_screen_summary">Cihaz kilitliyken bildirim çubuğundaki tüm hızlı ayarları gizleyin</string>
     <string name="quick_settings_require_unlock_title">Güvenli hızlı ayarlar kareleri kilit açma gerektirir</string>
-    <string name="quick_settings_require_unlock_summary">Aşağıdaki hızlı ayarlarla etkileşim kurabilmeniz için önce cihazın kilidinin açılması gerekir:\nUçak, Pil tasarrufu, Bluetooth, Hücresel, Veri tasarrufu, Hotspot, İnternet, NFC, Döndürme kilidi ve Wi-Fi</string>
     <string name="quick_settings_footer_category">Alt bölüm</string>
     <string name="quick_settings_footer_edit_icon_title">Kare düzenleme simgesi</string>
     <string name="quick_settings_footer_show_power_menu_title">Güç menüsü kısayolu</string>
@@ -1327,7 +1326,6 @@
     <!-- Volume panel style -->
     <string name="volume_panel_style_title">Ses paneli stili</string>
     <string name="volume_panel_style_stock">Stok</string>
-    <string name="volume_panel_style_expandable">Genişletilebilir</string>
     <string name="volume_panel_style_oneui">One UI</string>
     <string name="volume_panel_style_myui">MyUI</string>
     <string name="volume_panel_style_coloros">ColorOS</string>
@@ -1576,9 +1574,9 @@
     <string name="hide_screen_capture_status_summary">Ekran görüntüsü/kaydı durumunu uygulamalardan gizle ve korumalı içeriğin yakalanmasına izin ver. Kullanışlıdır ancak gizlilik riski taşıyabilir.</string>
     <!-- Dynamic island -->
     <string name="status_bar_dynamic_island_title">Dinamik ada</string>
-    <string name="status_bar_dynamic_island_summary">Adayı yapılandır ve hangi özelliklerin görüneceğini seç</string>
+    <string name="status_bar_dynamic_island_summary">Devam eden etkinlikler, kamera çevresindeki veya ekranın üst ortasındaki kapsülde</string>
     <string name="dynamic_island_footer_title">Dinamik ada hakkında</string>
-    <string name="dynamic_island_intro">Dynamic Island\'ı aç ve ortadaki çipte istediğiniz özellikleri seçin.</string>
+    <string name="dynamic_island_intro">Dynamic Island\'ı açın ve içinde görmek istediğiniz özellikleri seçin.</string>
     <string name="dynamic_island_media_controls_title">Medya kontrolleri</string>
     <string name="dynamic_island_media_controls_summary">Adada oynatma denetimlerini ve albüm kapağını göster</string>
     <string name="dynamic_island_screen_recording_title">Ekran kaydedici</string>

@@ -504,7 +504,9 @@
     <string name="network_traffic_hidearrow_summary">Dölj pilarna för nätverkstrafikindikatorn</string>
     <!-- Status bar/Dynamic Bar -->
     <string name="dynamic_bar">Dynamic Bar</string>
-    <string name="dynamic_bar_summary">Smart statusfältsbricka för aktiva händelser som inspelning, media, timers med mera</string>
+    <string name="dynamic_bar_summary">Pågående aktiviteter i ett litet chip i statusfältet</string>
+    <string name="status_bar_dynamic_island_summary">Pågående aktiviteter i en kapsel runt kameran eller högst upp i mitten av skärmen</string>
+    <string name="dynamic_island_intro">Slå på Dynamic Island och välj vilka funktioner du vill ha i den.</string>
     <string name="dynamic_bar_enable_summary">Visa en dynamisk bricka i statusfältet för livehändelser</string>
     <string name="dynamic_bar_keyguard_enable">Dynamic Bar på låsskärmen</string>
     <string name="dynamic_bar_keyguard_enable_summary">Ersätt låsskärmsindikeringen med en Dynamic Bar-bricka på låsskärmen</string>
@@ -738,7 +740,6 @@
     <string name="quick_settings_secure_lock_screen_title">Dra ned snabbinställningarna på en säker låsskärm</string>
     <string name="quick_settings_secure_lock_screen_summary">Tillåt att snabbinställningarna öppnas genom att svepa nedåt på låsskärmen</string>
     <string name="quick_settings_require_unlock_title">Säkra rutor kräver upplåsning</string>
-    <string name="quick_settings_require_unlock_summary">Enheten måste låsas upp innan följande snabbinställningar kan användas: flygplansläge, batterisparläge, Bluetooth, datasparläge, surfzon, internet, NFC och rotationslås</string>
     <string name="quick_settings_footer_category">Sidfot</string>
     <string name="quick_settings_footer_edit_icon_title">Ikon för att redigera rutor</string>
     <string name="quick_settings_footer_show_power_menu_title">Genväg till avstängningsmenyn</string>

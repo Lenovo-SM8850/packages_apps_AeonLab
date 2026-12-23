@@ -539,7 +539,7 @@
     <string name="network_traffic_hidearrow_summary">Ocultar las flechas del indicador de tráfico de red</string>
     <!-- Status bar/Dynamic Bar -->
     <string name="dynamic_bar">Dynamic Bar</string>
-    <string name="dynamic_bar_summary">Chip inteligente en la barra de estado para eventos activos como grabación, multimedia, temporizadores y más</string>
+    <string name="dynamic_bar_summary">Actividades en curso en un chip pequeño en la barra de estado</string>
     <string name="dynamic_bar_enable_summary">Muestra un chip dinámico en la barra de estado para eventos en directo</string>
     <string name="dynamic_bar_keyguard_enable">Dynamic Bar en la pantalla de bloqueo</string>
     <string name="dynamic_bar_keyguard_enable_summary">Reemplaza la indicación de la pantalla de bloqueo por un chip de Dynamic Bar</string>
@@ -837,7 +837,6 @@
     <string name="quick_settings_secure_lock_screen_title">Desliza hacia abajo en la pantalla de bloqueo para ver los ajustes rápidos</string>
     <string name="quick_settings_secure_lock_screen_summary">Oculta todos los ajustes rápidos en la bandeja de notificaciones mientra el dispositivo está bloqueado</string>
     <string name="quick_settings_require_unlock_title">Los Ajustes Rápidos Seguros requieren desbloqueo</string>
-    <string name="quick_settings_require_unlock_summary">Los siguientes ajustes rápidos requieren que el dispositivo se desbloquee antes de que pueda interactuar con ellos:\nModo Avión, Ahorro de batería, Bluetooth, Celular, Ahorrador de datos, Hotspot, Internet, NFC, bloqueo de rotación y Wi-Fi</string>
     <string name="quick_settings_footer_category">Pie de página</string>
     <string name="quick_settings_footer_edit_icon_title">Icono de edición de los ajustes rápidos</string>
     <string name="quick_settings_footer_show_power_menu_title">Acceso directo al menú de apagado</string>
@@ -1351,7 +1350,6 @@ Suplantación avanzada (spoofing):
     <!-- Volume panel style -->
     <string name="volume_panel_style_title">Estilo del panel de volumen</string>
     <string name="volume_panel_style_stock">Estándar</string>
-    <string name="volume_panel_style_expandable">Expandible</string>
     <string name="volume_panel_style_oneui">One UI</string>
     <string name="volume_panel_style_myui">MyUI</string>
     <string name="volume_panel_style_coloros">ColorOS</string>
@@ -1600,9 +1598,9 @@ Suplantación avanzada (spoofing):
     <string name="hide_screen_capture_status_summary">Oculta a las apps el estado de captura o grabación de pantalla y permite capturar contenido protegido. Es útil, pero puede poner en riesgo la privacidad.</string>
     <!-- Dynamic island -->
     <string name="status_bar_dynamic_island_title">Isla dinámica</string>
-    <string name="status_bar_dynamic_island_summary">Configura la isla y elige qué funciones pueden aparecer</string>
+    <string name="status_bar_dynamic_island_summary">Actividades en curso en una cápsula alrededor de la cámara o en la parte superior central</string>
     <string name="dynamic_island_footer_title">Acerca de la isla dinámica</string>
-    <string name="dynamic_island_intro">Activa la isla dinámica y elige las funciones que quieres en la cápsula central.</string>
+    <string name="dynamic_island_intro">Activa la isla dinámica y elige las funciones que quieres ver en ella.</string>
     <string name="dynamic_island_media_controls_title">Controles multimedia</string>
     <string name="dynamic_island_media_controls_summary">Muestra los controles de reproducción y la carátula en la isla</string>
     <string name="dynamic_island_screen_recording_title">Grabación de pantalla</string>

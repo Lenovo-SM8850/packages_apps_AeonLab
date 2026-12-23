@@ -526,7 +526,7 @@
     <string name="network_traffic_hidearrow_summary">Ocultar as setas do indicador de tráfego de rede</string>
     <!-- Status bar/Dynamic Bar -->
     <string name="dynamic_bar">Barra dinâmica</string>
-    <string name="dynamic_bar_summary">Chip inteligente na barra de status para eventos ativos como gravação, mídia, temporizadores e mais</string>
+    <string name="dynamic_bar_summary">Atividades em andamento em um chip pequeno na barra de status</string>
     <string name="dynamic_bar_enable_summary">Mostrar um chip dinâmico na barra de status para eventos ao vivo</string>
     <string name="dynamic_bar_keyguard_enable">Dynamic Bar na tela de bloqueio</string>
     <string name="dynamic_bar_keyguard_enable_summary">Substituir a indicação da tela de bloqueio por um chip da Dynamic Bar</string>
@@ -824,7 +824,6 @@
     <string name="quick_settings_secure_lock_screen_title">Puxar as Configurações rápidas na tela de bloqueio segura</string>
     <string name="quick_settings_secure_lock_screen_summary">Permitir deslizar para baixo na tela de bloqueio para abrir Configurações rápidas</string>
     <string name="quick_settings_require_unlock_title">Blocos seguros exigem desbloqueio</string>
-    <string name="quick_settings_require_unlock_summary">Os seguintes blocos exigem que o dispositivo seja desbloqueado antes de interagir com eles: Modo avião, Economia de bateria, Bluetooth, Economia de dados, Ponto de acesso, Internet, NFC e Bloqueio de rotação</string>
     <string name="quick_settings_footer_category">Rodapé</string>
     <string name="quick_settings_footer_edit_icon_title">Ícone de editar blocos</string>
     <string name="quick_settings_footer_show_power_menu_title">Atalho do menu liga/desliga</string>
@@ -1322,7 +1321,6 @@
     <!-- Volume panel style -->
     <string name="volume_panel_style_title">Estilo do painel de volume</string>
     <string name="volume_panel_style_stock">Padrão</string>
-    <string name="volume_panel_style_expandable">Expansível</string>
     <string name="volume_panel_style_oneui">One UI</string>
     <string name="volume_panel_style_myui">MyUI</string>
     <string name="volume_panel_style_coloros">ColorOS</string>
@@ -1572,9 +1570,9 @@
     <string name="hide_screen_capture_status_summary">Ocultar o status de captura/gravação de tela dos apps e permitir a captura de conteúdo protegido. Útil, mas pode comprometer a privacidade.</string>
     <!-- Dynamic island -->
     <string name="status_bar_dynamic_island_title">Dynamic Island</string>
-    <string name="status_bar_dynamic_island_summary">Configure a ilha e escolha quais recursos podem aparecer</string>
+    <string name="status_bar_dynamic_island_summary">Atividades em andamento em uma pílula ao redor da câmera ou na parte superior central da tela</string>
     <string name="dynamic_island_footer_title">Sobre a Dynamic Island</string>
-    <string name="dynamic_island_intro">Ative a Dynamic Island e escolha os recursos que você quer na ilha central.</string>
+    <string name="dynamic_island_intro">Ative a Dynamic Island e escolha os recursos que deseja ver nela.</string>
     <string name="dynamic_island_media_controls_title">Controles de mídia</string>
     <string name="dynamic_island_media_controls_summary">Mostrar controles de reprodução e a capa na ilha</string>
     <string name="dynamic_island_screen_recording_title">Gravação de tela</string>

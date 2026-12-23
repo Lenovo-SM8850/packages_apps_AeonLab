@@ -353,7 +353,6 @@
     <!-- Status bar/Ongoing action chip -->
     <!-- Status bar/Dynamic Bar -->
     <string name="dynamic_bar">شریتی داینامیکی (Dynamic Bar)</string>
-    <string name="dynamic_bar_summary">نیشاندەری زیرەکی شریتی دۆخ بۆ چالاکییەکان</string>
     <string name="dynamic_bar_enable_summary">پیشاندانی نیشاندەرێکی داینامیکی لە شریتی دۆخدا بۆ ڕووداوە ڕاستەوخۆکان</string>
     <string name="dynamic_bar_keyguard_enable">شریتی داینامیکی لەسەر قوفڵی ڕوونما</string>
     <string name="dynamic_bar_keyguard_enable_summary">گۆڕینی ئاماژەی قوفڵی ڕوونما بە نیشاندەرێکی شریتی داینامیکی</string>
@@ -585,7 +584,6 @@
     <string name="quick_settings_secure_lock_screen_title">QS لەسەر ڕوونمای قوفڵ</string>
     <string name="quick_settings_secure_lock_screen_summary">ڕێگەدان بە ڕاکێشانە خوارەوە لەسەر قوفڵی ڕوونما بۆ کردنەوەی ڕێکخستنە خێراکان</string>
     <string name="quick_settings_require_unlock_title">خانە پارێزراوەکان پێویستیان بە کردنەوەیە</string>
-    <string name="quick_settings_require_unlock_summary">ئەم خانانەی خوارەوە پێویستیان بەوەیە ئامێرەکە قوفڵ نەکرابێت پێش بەکارهێنانیان: فڕۆکە، پارێزەری باتری، بلوتووس، مۆبایل، پارێزەری داتا، هۆتسپۆت، ئینتەرنێت، NFC، قوفڵی خولانەوە، و وای-فای</string>
     <string name="quick_settings_footer_category">بەشی خوارەوە (Footer)</string>
     <string name="quick_settings_footer_edit_icon_title">ئایکۆنی دەستکاری خانەکان</string>
     <string name="quick_settings_footer_show_power_menu_title">کورتەبڕی مینیۆی وزە</string>

@@ -508,7 +508,9 @@ Beállítás:
     <string name="network_traffic_hidearrow_summary">Elrejti a forgalmat jelző nyilakat</string>
     <!-- Status bar/Dynamic Bar -->
     <string name="dynamic_bar">Dinamikus sáv</string>
-    <string name="dynamic_bar_summary">Intelligens állapotsori elem, az aktív eseményekhez, például felvételhez, médiatartalomhoz, időzítőhöz és egyebekhez</string>
+    <string name="dynamic_bar_summary">Folyamatban lévő tevékenységek kis elemben, az állapotsorban</string>
+    <string name="status_bar_dynamic_island_summary">Folyamatban lévő tevékenységek kapszulában, a kamera körül vagy a képernyő tetején középen</string>
+    <string name="dynamic_island_intro">Kapcsolja be a Dynamic Islandet, és válassza ki a benne megjeleníteni kívánt funkciókat.</string>
     <string name="dynamic_bar_enable_summary">Dinamikus háttér megjelenítése az állapotsoron az élő eseményekhez</string>
     <string name="dynamic_bar_keyguard_enable">Dynamic Bar a záróképernyőn</string>
     <string name="dynamic_bar_keyguard_enable_summary">A záróképernyő jelzésének lecserélése Dinamikus Sávháttér-re</string>
@@ -744,7 +746,6 @@ Beállítás:
     <string name="quick_settings_secure_lock_screen_title">Gyorsbeállítások lefelé húzása a biztonságos záróképernyőn</string>
     <string name="quick_settings_secure_lock_screen_summary">A gyorsbeállítások megnyitásának engedélyezése a záróképernyő lehúzásával</string>
     <string name="quick_settings_require_unlock_title">A biztonságos csempék feloldást igényelnek</string>
-    <string name="quick_settings_require_unlock_summary">Az alábbi csempékkel való interakcióhoz fel kell oldani a készülék zárolását: Repülőgép üzemmód, Akkukímélő, Bluetooth, Adakímélő, Hotspot, Internet, NFC és az Elforgatás zárolása</string>
     <string name="quick_settings_footer_category">Lábléc</string>
     <string name="quick_settings_footer_edit_icon_title">Csempeikon-szerkesztés</string>
     <string name="quick_settings_footer_show_power_menu_title">Kikapcsolómenű-parancsikon</string>

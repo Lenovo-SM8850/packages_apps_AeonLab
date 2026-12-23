@@ -459,7 +459,7 @@
     <string name="network_traffic_hidearrow">إخفاء الأسهم</string>
     <string name="network_traffic_hidearrow_summary">إخفاء أسهم مؤشر حركة الشبكة</string>
     <string name="dynamic_bar">الشريط الديناميكي</string>
-    <string name="dynamic_bar_summary">شريحة ذكية في شريط الحالة للأحداث النشطة مثل التسجيل والوسائط والمؤقتات وغيرها</string>
+    <string name="dynamic_bar_summary">الأنشطة الجارية في شريحة صغيرة في شريط الحالة</string>
     <string name="dynamic_bar_enable_summary">إظهار شريحة ديناميكية في شريط الحالة للأحداث المباشرة</string>
     <string name="dynamic_bar_keyguard_enable">الشريط الديناميكي على شاشة القفل</string>
     <string name="dynamic_bar_keyguard_enable_summary">استبدال مؤشر شاشة القفل بشريحة من الشريط الديناميكي</string>
@@ -685,7 +685,6 @@
     <string name="quick_settings_secure_lock_screen_title">سحب الإعدادات السريعة على شاشة القفل الآمنة</string>
     <string name="quick_settings_secure_lock_screen_summary">السماح بالسحب لأسفل على شاشة القفل لفتح الإعدادات السريعة</string>
     <string name="quick_settings_require_unlock_title">البلاطات الحساسة تتطلب إلغاء القفل</string>
-    <string name="quick_settings_require_unlock_summary">تتطلب البلاطات التالية إلغاء قفل الجهاز قبل التفاعل معها: وضع الطيران، موفر البطارية، Bluetooth، الشبكة الخلوية، موفر البيانات، نقطة الاتصال، الإنترنت، NFC، قفل التدوير وWi‑Fi</string>
     <string name="quick_settings_footer_category">التذييل</string>
     <string name="quick_settings_footer_edit_icon_title">أيقونة تعديل البلاطات</string>
     <string name="quick_settings_footer_show_power_menu_title">اختصار قائمة الطاقة</string>
@@ -1294,9 +1293,9 @@
     <string name="hide_screen_capture_status_title">إخفاء حالة التقاط الشاشة</string>
     <string name="hide_screen_capture_status_summary">إخفاء حالة التقاط/تسجيل الشاشة والسماح بالتقاط المحتوى المحمي. مفيد لكن قد يهدد الخصوصية.</string>
     <string name="status_bar_dynamic_island_title">الجزيرة الديناميكية</string>
-    <string name="status_bar_dynamic_island_summary">ضبط الجزيرة واختيار الميزات التي يمكن أن تظهر فيها</string>
+    <string name="status_bar_dynamic_island_summary">الأنشطة الجارية في كبسولة حول الكاميرا أو أعلى وسط الشاشة</string>
     <string name="dynamic_island_footer_title">حول الجزيرة الديناميكية</string>
-    <string name="dynamic_island_intro">فعّل الجزيرة الديناميكية واختر الميزات التي تريدها في الشريحة الوسطى.</string>
+    <string name="dynamic_island_intro">شغّل الجزيرة الديناميكية واختر الميزات التي تريد عرضها فيها.</string>
     <string name="dynamic_island_media_controls_title">عناصر تحكم الوسائط</string>
     <string name="dynamic_island_media_controls_summary">عرض عناصر التحكم في التشغيل وصورة الغلاف في الجزيرة</string>
     <string name="dynamic_island_screen_recording_title">تسجيل الشاشة</string>

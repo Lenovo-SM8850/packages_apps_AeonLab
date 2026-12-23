@@ -194,7 +194,6 @@
     <string name="quick_settings_secure_lock_screen_title">Skryť na zabezpečenej obrazovke uzamknutia</string>
     <string name="quick_settings_secure_lock_screen_summary">Skryť všetky rýchle nastavenia v tieni oznámení, keď je zariadenie zamknuté</string>
     <string name="quick_settings_require_unlock_title">Zabezpečené dlaždice panela rýchlych nastavení vyžadujú odomknutie</string>
-    <string name="quick_settings_require_unlock_summary">Nasledujúce rýchle nastavenia vyžadujú odomknutie zariadenia, aby ste s nimi mohli pracovať:\nRežim V lietadle, Šetrič batérie, Bluetooth, Mobilné dáta, Šetrič dát, Hotspot, Internet, NFC, Zámok otáčania a Wi-Fi</string>
     <!-- Notifications -->
     <string name="notifications_kill_app_button_title">Ukončiť aplikáciu</string>
     <string name="notifications_kill_app_button_summary">Zobraziť tlačidlo \"Ukončiť aplikáciu\" v ponuke akcií pri dlhom stlačení</string>

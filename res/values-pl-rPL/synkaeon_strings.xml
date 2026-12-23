@@ -533,7 +533,7 @@
     <string name="network_traffic_hidearrow_summary">Ukryj strzałki wskaźnika ruchu sieciowego</string>
     <!-- Status bar/Dynamic Bar -->
     <string name="dynamic_bar">Pasek dynamiczny</string>
-    <string name="dynamic_bar_summary">Inteligentny wskaźnik na pasku stanu dla aktywnych zdarzeń, takich jak nagrywanie, multimedia, liczniki i inne</string>
+    <string name="dynamic_bar_summary">Trwające aktywności w małym elemencie na pasku stanu</string>
     <string name="dynamic_bar_enable_summary">Wyświetlaj dynamiczny znacznik na pasku stanu dla wydarzeń na żywo</string>
     <string name="dynamic_bar_keyguard_enable">Pasek dynamiczny na ekranie blokady</string>
     <string name="dynamic_bar_keyguard_enable_summary">Zastąp wskaźnik blokady znacznikiem paska dynamicznego na ekranie blokady</string>
@@ -832,7 +832,6 @@
     <string name="quick_settings_secure_lock_screen_title">Rozwijanie szybkich ustawień na zabezpieczonym ekranie blokady</string>
     <string name="quick_settings_secure_lock_screen_summary">Pozwól przesuwać palcem w dół na ekranie blokady aby otworzyć szybkie ustawienia</string>
     <string name="quick_settings_require_unlock_title">Zabezpieczone kafelki wymagają odblokowania</string>
-    <string name="quick_settings_require_unlock_summary">W przypadku następujących kafelków konieczne jest odblokowanie urządzenia przed interakcją: Tryb samolotowy, Oszczędzanie baterii, Bluetooth, Oszczędzanie danych, Punkt dostępu, Internet, NFC i Blokada autoobracania</string>
     <string name="quick_settings_footer_category">Dolny pasek</string>
     <string name="quick_settings_footer_edit_icon_title">Edytuj ikonę kafelków</string>
     <string name="quick_settings_footer_show_power_menu_title">Skrót menu zasilania</string>
@@ -1330,7 +1329,6 @@
     <!-- Volume panel style -->
     <string name="volume_panel_style_title">Styl panelu głośności</string>
     <string name="volume_panel_style_stock">Fabryczny</string>
-    <string name="volume_panel_style_expandable">Rozszerzalny</string>
     <string name="volume_panel_style_oneui">One UI</string>
     <string name="volume_panel_style_myui">MyUI</string>
     <string name="volume_panel_style_coloros">ColorOS</string>
@@ -1584,9 +1582,9 @@
     <string name="hide_screen_capture_status_summary">Ukryj przed aplikacjami stan rejestrowania lub przechwytywania ekranu.\nFunkcja przydatna, lecz może wiązać się z ryzykiem dla prywatności.\nZrestartuj aplikacje, aby zmiany zaczęły obowiązywać.</string>
     <!-- Dynamic island -->
     <string name="status_bar_dynamic_island_title">Wyspa dynamiczna</string>
-    <string name="status_bar_dynamic_island_summary">Skonfiguruj wyspę i wybierz, które funkcje mogą się na niej pojawić</string>
+    <string name="status_bar_dynamic_island_summary">Trwające aktywności w kapsułce wokół aparatu lub u góry na środku ekranu</string>
     <string name="dynamic_island_footer_title">O wyspie dynamicznej</string>
-    <string name="dynamic_island_intro">Włącz wyspę dynamiczną i wybierz funkcje, które chcesz umieścić na środkowym znaczniku.</string>
+    <string name="dynamic_island_intro">Włącz wyspę dynamiczną i wybierz funkcje, które chcesz w niej wyświetlać.</string>
     <string name="dynamic_island_media_controls_title">Sterowanie multimediami</string>
     <string name="dynamic_island_media_controls_summary">Pokaż sterowanie odtwarzaniem i grafikę na wyspie</string>
     <string name="dynamic_island_screen_recording_title">Nagrywanie ekranu</string>

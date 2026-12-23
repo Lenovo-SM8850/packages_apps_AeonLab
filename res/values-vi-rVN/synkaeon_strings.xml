@@ -526,7 +526,7 @@
     <string name="network_traffic_hidearrow_summary">Ẩn mũi tên chỉ hướng lưu lượng</string>
     <!-- Status bar/Dynamic Bar -->
     <string name="dynamic_bar">Dynamic Bar</string>
-    <string name="dynamic_bar_summary">Chip thanh trạng thái thông minh cho các sự kiện đang hoạt động như ghi âm, đa phương tiện, hẹn giờ, v.v.</string>
+    <string name="dynamic_bar_summary">Hoạt động đang diễn ra trong chip nhỏ trên thanh trạng thái</string>
     <string name="dynamic_bar_enable_summary">Hiển thị chip động trên thanh trạng thái cho các sự kiện trực tiếp</string>
     <string name="dynamic_bar_keyguard_enable">Dynamic Bar trên màn hình khóa</string>
     <string name="dynamic_bar_keyguard_enable_summary">Thay thế chỉ báo khóa màn hình bằng chip thanh động trên màn hình khóa với các nút điều khiển và thao tác nhanh</string>
@@ -824,7 +824,6 @@
     <string name="quick_settings_secure_lock_screen_title">Ẩn khi khóa bảo mật</string>
     <string name="quick_settings_secure_lock_screen_summary">Ẩn tất cả cài đặt nhanh khi thiết bị bị khóa</string>
     <string name="quick_settings_require_unlock_title">Yêu cầu mở khóa</string>
-    <string name="quick_settings_require_unlock_summary">Các ô sau yêu cầu mở khóa trước khi tương tác:\nMáy bay, Tiết kiệm pin, Bluetooth, Di động, Tiết kiệm dữ liệu, Điểm phát sóng, Internet, NFC, Khóa xoay và Wi-Fi</string>
     <string name="quick_settings_footer_category">Phần dưới cùng</string>
     <string name="quick_settings_footer_edit_icon_title">Chỉnh sửa tiêu đề biểu tượng</string>
     <string name="quick_settings_footer_show_power_menu_title">Phím tắt menu nguồn</string>
@@ -1323,7 +1322,6 @@
     <!-- Volume panel style -->
     <string name="volume_panel_style_title">Kiểu bảng âm lượng</string>
     <string name="volume_panel_style_stock">Mặc định</string>
-    <string name="volume_panel_style_expandable">Có thể mở rộng</string>
     <string name="volume_panel_style_oneui">One UI</string>
     <string name="volume_panel_style_myui">MyUI</string>
     <string name="volume_panel_style_coloros">ColorOS</string>
@@ -1571,9 +1569,9 @@
     <string name="hide_screen_capture_status_summary">Ẩn trạng thái chụp hoặc quay màn hình với ứng dụng và cho phép ghi lại nội dung được bảo vệ. Tính năng này có thể ảnh hưởng đến quyền riêng tư.</string>
     <!-- Dynamic island -->
     <string name="status_bar_dynamic_island_title">Dynamic Island</string>
-    <string name="status_bar_dynamic_island_summary">Tùy chỉnh Dynamic Island và chọn các tính năng có thể hiển thị tại đây</string>
+    <string name="status_bar_dynamic_island_summary">Hoạt động đang diễn ra trong ô hình viên thuốc quanh camera hoặc ở giữa phía trên màn hình</string>
     <string name="dynamic_island_footer_title">Giới thiệu Dynamic Island</string>
-    <string name="dynamic_island_intro">Bật Dynamic Island và chọn các tính năng bạn muốn hiện trong ô giữa màn hình.</string>
+    <string name="dynamic_island_intro">Bật Dynamic Island và chọn các tính năng bạn muốn hiển thị trong đó.</string>
     <string name="dynamic_island_media_controls_title">Điều khiển phát nội dung</string>
     <string name="dynamic_island_media_controls_summary">Hiện các nút phát và ảnh bìa trong Dynamic Island</string>
     <string name="dynamic_island_screen_recording_title">Quay màn hình</string>

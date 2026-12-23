@@ -483,7 +483,9 @@
     <string name="network_traffic_hidearrow_summary">Nascondi le frecce dell\'indicatore del traffico di rete</string>
     <!-- Status bar/Dynamic Bar -->
     <string name="dynamic_bar">Dynamic Bar</string>
-    <string name="dynamic_bar_summary">Chip intelligente nella barra di stato per eventi attivi come registrazioni, contenuti multimediali, timer e altro</string>
+    <string name="dynamic_bar_summary">Attività in corso in un piccolo chip nella barra di stato</string>
+    <string name="status_bar_dynamic_island_summary">Attività in corso in una pillola attorno alla fotocamera o in alto al centro dello schermo</string>
+    <string name="dynamic_island_intro">Attiva Dynamic Island e scegli le funzioni che vuoi al suo interno.</string>
     <string name="dynamic_bar_enable_summary">Mostra un chip dinamico nella barra di stato per gli eventi in corso</string>
     <string name="dynamic_bar_keyguard_enable">Dynamic Bar sulla schermata di blocco</string>
     <string name="dynamic_bar_keyguard_enable_summary">Sostituisci l\'indicatore del keyguard con un chip Dynamic Bar sulla schermata di blocco</string>
@@ -715,7 +717,6 @@
     <string name="quick_settings_secure_lock_screen_title">Nascondi sulla schermata di blocco sicura</string>
     <string name="quick_settings_secure_lock_screen_summary">Nascondi tutte le impostazioni rapide nella barra delle notifiche mentre il dispositivo è bloccato</string>
     <string name="quick_settings_require_unlock_title">Richiedi sblocco per le impostazioni rapide sensibili</string>
-    <string name="quick_settings_require_unlock_summary">Le seguenti impostazioni rapide richiedono che il dispositivo sia sbloccato prima di poter interagire con loro:\nModalità aereo, Risparmio batteria, Bluetooth, Connessione cellulare, Risparmio dati, Hotspot, Internet, NFC, Blocco rotazione e Wi-Fi</string>
     <string name="quick_settings_footer_category">Piè di pagina</string>
     <string name="quick_settings_footer_edit_icon_title">Icona modifica riquadri</string>
     <string name="quick_settings_footer_show_power_menu_title">Scorciatoia menù di alimentazione</string>

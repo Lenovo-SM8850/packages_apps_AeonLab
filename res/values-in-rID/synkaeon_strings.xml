@@ -509,7 +509,7 @@
     <string name="network_traffic_hidearrow_summary">Sembunyikan panah indikator lalu lintas jaringan</string>
     <!-- Status bar/Dynamic Bar -->
     <string name="dynamic_bar">Bilah Dinamis</string>
-    <string name="dynamic_bar_summary">Chip bilah status pintar untuk aktivitas seperti perekaman, media, pengatur waktu, dan lainnya</string>
+    <string name="dynamic_bar_summary">Aktivitas yang berlangsung dalam chip kecil di bilah status</string>
     <string name="dynamic_bar_enable_summary">Tampilkan chip dinamis di bilah status untuk siaran langsung</string>
     <string name="dynamic_bar_keyguard_enable">Bilah Dinamis di layar kunci</string>
     <string name="dynamic_bar_keyguard_enable_summary">Gantikan indikator kunci layar dengan chip Bilah Dinamis pada layar kunci</string>
@@ -755,7 +755,6 @@
     <string name="quick_settings_secure_lock_screen_title">Menarik Setelan Cepat di layar kunci yang aman</string>
     <string name="quick_settings_secure_lock_screen_summary">Izinkan menggeser ke bawah pada layar kunci untuk membuka Setelan Cepat</string>
     <string name="quick_settings_require_unlock_title">Ubin Setelan Cepat yang aman memerlukan pembukaan kunci</string>
-    <string name="quick_settings_require_unlock_summary">Ubin berikut mengharuskan perangkat dibuka kuncinya sebelum dapat berinteraksi dengannya: Mode pesawat, Penghemat baterai, Bluetooth, Penghemat data, Hotspot, Internet, NFC, dan kunci rotasi</string>
     <string name="quick_settings_footer_category">Footer Setelan Cepat</string>
     <string name="quick_settings_footer_edit_icon_title">Ikon edit ubin</string>
     <string name="quick_settings_footer_show_power_menu_title">Pintasan menu daya</string>
@@ -1266,9 +1265,9 @@
     <string name="hide_screen_capture_status_summary">Sembunyikan status pengambilan/perekaman layar dari aplikasi. Berguna, namun dapat menimbulkan risiko privasi. Mulai ulang aplikasi untuk menerapkan perubahan.</string>
     <!-- Dynamic island -->
     <string name="status_bar_dynamic_island_title">Dynamic island</string>
-    <string name="status_bar_dynamic_island_summary">Atur island dan pilih fitur apa yang akan ditampilkan</string>
+    <string name="status_bar_dynamic_island_summary">Aktivitas yang berlangsung dalam kapsul di sekitar kamera atau di tengah atas layar</string>
     <string name="dynamic_island_footer_title">Tentang Dynamic Island</string>
-    <string name="dynamic_island_intro">Nyalakan Dynamic Island dan pilih fitur yang ingin ditampilkan di chip tengah.</string>
+    <string name="dynamic_island_intro">Aktifkan Dynamic Island dan pilih fitur yang ingin ditampilkan di dalamnya.</string>
     <string name="dynamic_island_media_controls_title">Kontrol media</string>
     <string name="dynamic_island_media_controls_summary">Tampilkan kontrol pemutaran dan foto cover di island</string>
     <string name="dynamic_island_screen_recording_title">Perekaman layar</string>

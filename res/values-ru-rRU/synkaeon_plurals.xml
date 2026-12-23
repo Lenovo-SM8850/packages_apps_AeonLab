@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Evolution X
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <plurals name="ts_added_installed_count">
+        <item quantity="one">Добавлено %d приложение в список целей</item>
+        <item quantity="few">Добавлено %d приложения в список целей</item>
+        <item quantity="many">Добавлено %d приложений в список целей</item>
+        <item quantity="other">Добавлено %d приложения в список целей</item>
+    </plurals>
+</resources>
