@@ -62,7 +62,7 @@
         android:defaultValue="2" />
 
     <!-- Quick QS rows (portrait) -->
-    <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
+    <org.synkaeon.settings.fragments.quicksettings.QqsTileRowsPreference
         android:key="qqs_tiles_rows"
         android:title="@string/quick_settings_qqs_rows_portrait_title"
         android:max="3"
