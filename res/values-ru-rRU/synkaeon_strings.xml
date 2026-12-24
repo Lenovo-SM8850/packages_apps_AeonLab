@@ -39,7 +39,6 @@
     <string name="themes_lock_screen_clock_font_title">Шрифт часов на экране блокировки</string>
     <string name="themes_lock_screen_clock_font_summary">Выберите стиль шрифта для часов на экране блокировки</string>
     <string name="themes_icons_category">Иконки</string>
-    <string name="themes_icon_shape_title">Форма значков</string>
     <string name="themes_navigation_bar_icons_title">Значки панели навигации</string>
     <string name="themes_navigation_bar_icons_summary">Выберите стиль значков панели навигации</string>
     <string name="themes_udfps_icon_title">Значок подэкранного сканера отпечатков пальцев</string>

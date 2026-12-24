@@ -39,7 +39,6 @@
     <string name="themes_lock_screen_clock_font_title">Налаштування шрифту годинника</string>
     <string name="themes_lock_screen_clock_font_summary">Встановити стиль шрифту годинника на екрані блокування</string>
     <string name="themes_icons_category">Іконки</string>
-    <string name="themes_icon_shape_title">Форма значків</string>
     <string name="themes_navigation_bar_icons_title">Навігаційна панель</string>
     <string name="themes_navigation_bar_icons_summary">Встановити стиль значка панелі навігації</string>
     <string name="themes_udfps_icon_title">Значок UDFPS</string>

@@ -39,7 +39,6 @@
     <string name="themes_lock_screen_clock_font_title">ロック画面の時計のフォント</string>
     <string name="themes_lock_screen_clock_font_summary">ロック画面の時計のフォントスタイルを設定します</string>
     <string name="themes_icons_category">アイコン</string>
-    <string name="themes_icon_shape_title">アイコンの形状</string>
     <string name="themes_navigation_bar_icons_title">ナビゲーションバーアイコン</string>
     <string name="themes_navigation_bar_icons_summary">ナビゲーションバーアイコンのスタイルを設定します</string>
     <string name="themes_udfps_icon_title">画面内指紋認証アイコン</string>

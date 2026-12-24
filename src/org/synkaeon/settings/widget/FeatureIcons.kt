@@ -21,7 +21,6 @@ import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BatteryChargingFull
 import androidx.compose.material.icons.rounded.BatteryFull
 import androidx.compose.material.icons.rounded.CallToAction
-import androidx.compose.material.icons.rounded.Category
 import androidx.compose.material.icons.rounded.Collections
 import androidx.compose.material.icons.rounded.DataUsage
 import androidx.compose.material.icons.rounded.EmojiEmotions
@@ -106,7 +105,6 @@ internal fun featureIcon(key: String?): ImageVector = when (key) {
     "coloros_experience_settings" -> Icons.Rounded.AutoAwesome
     "volume_panel_style_settings" -> Icons.AutoMirrored.Rounded.VolumeUp
     "icon_pack", "liquid_glass_tab_bars_apps" -> Icons.Rounded.Apps
-    "android.theme.customization.adaptive_icon_shape" -> Icons.Rounded.Category
     "android.theme.customization.navbar" -> Icons.Rounded.Navigation
     "udfps_icon", "udfps_animation" -> Icons.Rounded.Fingerprint
     "boot_animation" -> Icons.Rounded.PlayCircle

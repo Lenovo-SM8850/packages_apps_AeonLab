@@ -39,7 +39,6 @@
     <string name="themes_lock_screen_clock_font_title">锁屏时钟字体</string>
     <string name="themes_lock_screen_clock_font_summary">选择锁屏时钟字体</string>
     <string name="themes_icons_category">图标</string>
-    <string name="themes_icon_shape_title">图标形状</string>
     <string name="themes_navigation_bar_icons_title">导航栏图标</string>
     <string name="themes_navigation_bar_icons_summary">设置导航栏图标样式</string>
     <string name="themes_udfps_icon_title">屏下指纹图标</string>

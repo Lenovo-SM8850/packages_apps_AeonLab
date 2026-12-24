@@ -39,7 +39,6 @@
     <string name="themes_lock_screen_clock_font_title">Fuente del reloj de la pantalla de bloqueo</string>
     <string name="themes_lock_screen_clock_font_summary">Establece el estilo de fuente del reloj de la pantalla de bloqueo</string>
     <string name="themes_icons_category">Iconos</string>
-    <string name="themes_icon_shape_title">Forma del icono</string>
     <string name="themes_navigation_bar_icons_title">Iconos de la barra de navegación</string>
     <string name="themes_navigation_bar_icons_summary">Establecer estilo de icono en la barra de navegación</string>
     <string name="themes_udfps_icon_title">Icono UDFPS</string>

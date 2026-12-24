@@ -118,12 +118,6 @@
             android:summary="@string/settings_icon_summary"
             android:fragment="org.synkaeon.settings.fragments.themes.SettingsIcon" />-->
 
-        <!-- Icon shape -->
-        <org.synkaeon.settings.preferences.FeatureTilePreference
-            android:key="android.theme.customization.adaptive_icon_shape"
-            android:title="@string/themes_icon_shape_title"
-            android:fragment="org.synkaeon.settings.fragments.themes.IconShapes"/>
-
         <!-- Navigation bar icons -->
         <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="android.theme.customization.navbar"

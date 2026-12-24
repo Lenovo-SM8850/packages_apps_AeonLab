@@ -39,7 +39,6 @@
     <string name="themes_lock_screen_clock_font_title">Font jam layar kunci</string>
     <string name="themes_lock_screen_clock_font_summary">Atur gaya font jam layar kunci</string>
     <string name="themes_icons_category">Ikon</string>
-    <string name="themes_icon_shape_title">Bentuk ikon</string>
     <string name="themes_navigation_bar_icons_title">Ikon bilah navigasi</string>
     <string name="themes_navigation_bar_icons_summary">Atur gaya ikon bilah navigasi</string>
     <string name="themes_udfps_icon_title">Ikon Sidik Jari Dalam Layar</string>

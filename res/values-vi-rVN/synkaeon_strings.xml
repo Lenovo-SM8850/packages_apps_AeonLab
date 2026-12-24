@@ -39,7 +39,6 @@
     <string name="themes_lock_screen_clock_font_title">Phông chữ đồng hồ màn hình khóa</string>
     <string name="themes_lock_screen_clock_font_summary">Đặt kiểu phông chữ đồng hồ màn hình khóa</string>
     <string name="themes_icons_category">Biểu tượng</string>
-    <string name="themes_icon_shape_title">Hình dạng biểu tượng</string>
     <string name="themes_navigation_bar_icons_title">Biểu tượng thanh điều hướng</string>
     <string name="themes_navigation_bar_icons_summary">Đặt kiểu biểu tượng thanh điều hướng</string>
     <string name="themes_udfps_icon_title">Biểu tượng vân tay</string>

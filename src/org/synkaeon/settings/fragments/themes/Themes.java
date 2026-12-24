@@ -27,7 +27,6 @@ import com.android.settingslib.search.SearchIndexable;
 import java.util.List;
 
 import org.synkaeon.settings.fragments.TilePageFragment;
-import org.synkaeon.settings.fragments.themes.IconShapeController;
 import org.synkaeon.settings.fragments.themes.fonts.EmojiController;
 import org.synkaeon.settings.fragments.themes.fonts.FontController;
 import org.synkaeon.settings.preferences.SoundPickerPreference;
@@ -42,7 +41,6 @@ public class Themes extends TilePageFragment {
 
     private static final String KEY_ANIMATIONS_CATEGORY = "themes_visual_effects_category";
     private static final String KEY_BOOT_ANIMATION = "boot_animation";
-    private static final String KEY_ICON_SHAPE = "android.theme.customization.adaptive_icon_shape";
     private static final String KEY_EMOJI = "persist.sys.ax_emoji_style";
     private static final String KEY_FONT = "system_font";
     private static final String KEY_ICONS_CATEGORY = "themes_icons_category";
@@ -115,7 +113,6 @@ public class Themes extends TilePageFragment {
         updateBootAnimationSummary();
         updateFontSummary();
         updateEmojiSummary();
-        updateIconShapeSummary();
         updateShadeStyleState();
     }
 
@@ -146,19 +143,12 @@ public class Themes extends TilePageFragment {
         new EmojiController(getContext()).bindSummary(pref);
     }
 
-    private void updateIconShapeSummary() {
-        Preference pref = findPreference(KEY_ICON_SHAPE);
-        if (pref == null) return;
-        pref.setSummary(new IconShapeController(getContext(), KEY_ICON_SHAPE).getSummary());
-    }
-
     @Override
     public void onResume() {
         super.onResume();
         updateBootAnimationSummary();
         updateFontSummary();
         updateEmojiSummary();
-        updateIconShapeSummary();
         updateShadeStyleState();
         PreferenceUtils.reloadCustomPrimarySwitches(getPreferenceScreen());
     }

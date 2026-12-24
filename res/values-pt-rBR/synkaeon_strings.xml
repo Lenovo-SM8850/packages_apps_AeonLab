@@ -39,7 +39,6 @@
     <string name="themes_lock_screen_clock_font_title">Fonte do relógio da tela de bloqueio</string>
     <string name="themes_lock_screen_clock_font_summary">Definir estilo da fonte do relógio na tela de bloqueio</string>
     <string name="themes_icons_category">Ícones</string>
-    <string name="themes_icon_shape_title">Formato do ícone</string>
     <string name="themes_navigation_bar_icons_title">Ícones da barra de navegação</string>
     <string name="themes_navigation_bar_icons_summary">Definir o estilo do ícone da barra de navegação</string>
     <string name="themes_udfps_icon_title">Ícone de impressão digital</string>

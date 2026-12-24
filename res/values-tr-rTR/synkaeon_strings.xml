@@ -39,7 +39,6 @@
     <string name="themes_lock_screen_clock_font_title">Kilit ekranı saat yazı tipi</string>
     <string name="themes_lock_screen_clock_font_summary">Kilit ekranı saat yazı tipi stilini ayarlayın</string>
     <string name="themes_icons_category">Simgeler</string>
-    <string name="themes_icon_shape_title">Simge şekli</string>
     <string name="themes_navigation_bar_icons_title">Gezinti çubuğu simgeleri</string>
     <string name="themes_navigation_bar_icons_summary">Gezinme çubuğu simge stilini ayarlayın</string>
     <string name="themes_udfps_icon_title">UDFPS simgesi</string>

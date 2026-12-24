@@ -31,7 +31,6 @@
     <string name="themes_lock_screen_clock_font_title">Schriftart der Sperrbildschirmuhr</string>
     <string name="themes_lock_screen_clock_font_summary">Schriftart der Sperrbildschirmuhr festlegen</string>
     <string name="themes_icons_category">Symbole</string>
-    <string name="themes_icon_shape_title">Symbolform</string>
     <string name="themes_navigation_bar_icons_title">Navigationsleisten Symbole</string>
     <string name="themes_navigation_bar_icons_summary">Stil der Navigationsleiste festlegen</string>
     <string name="themes_udfps_icon_title">UDFPS-Symbol</string>

@@ -39,7 +39,6 @@
     <string name="themes_lock_screen_clock_font_title">鎖定畫面時鐘字體</string>
     <string name="themes_lock_screen_clock_font_summary">設定鎖定畫面時鐘字體樣式</string>
     <string name="themes_icons_category">圖示</string>
-    <string name="themes_icon_shape_title">圖示形狀</string>
     <string name="themes_navigation_bar_icons_title">導覽列樣式</string>
     <string name="themes_navigation_bar_icons_summary">設定自訂導覽列樣式</string>
     <string name="themes_udfps_icon_title">指紋辨識圖示</string>

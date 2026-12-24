@@ -39,7 +39,6 @@
     <string name="themes_lock_screen_clock_font_title">Carattere schermata di blocco</string>
     <string name="themes_lock_screen_clock_font_summary">Imposta lo stile del carattere nella schermata di blocco</string>
     <string name="themes_icons_category">Icone</string>
-    <string name="themes_icon_shape_title">Forma delle icone</string>
     <string name="themes_navigation_bar_icons_title">Stile della barra di navigazione</string>
     <string name="themes_navigation_bar_icons_summary">Imposta lo stile personalizzato della barra di navigazione</string>
     <string name="themes_udfps_icon_title">Icona UDFPS</string>

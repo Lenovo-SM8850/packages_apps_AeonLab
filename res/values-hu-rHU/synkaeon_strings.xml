@@ -39,7 +39,6 @@
     <string name="themes_lock_screen_clock_font_title">Záróképernyő-óra betűtípus</string>
     <string name="themes_lock_screen_clock_font_summary">Itt állíthatja be a záróképernyő-óra betűtípusát</string>
     <string name="themes_icons_category">Ikonok</string>
-    <string name="themes_icon_shape_title">Ikonforma</string>
     <string name="themes_navigation_bar_icons_title">A Navigációs sáv ikonjai</string>
     <string name="themes_navigation_bar_icons_summary">Itt állíthatja be a navigációssáv-ikonok stílusát</string>
     <string name="themes_udfps_icon_title">Ujjlenyomat-ikon</string>
