@@ -2125,7 +2125,7 @@
     <string name="clone_manager_delete_all_title">Delete all clones?</string>
     <string name="clone_manager_shared_with_original">Contacts, photos and files are shared with the original app</string>
     <string name="clone_manager_separate_per_clone">Accounts, app data and permissions are separate</string>
-    <string name="clone_manager_removed_with_original">Uninstalling the original app also deletes its clone</string>
+    <string name="clone_manager_removed_with_original">Uninstalling the original app also deletes its clones</string>
     <string name="clone_manager_no_apps">No apps to clone</string>
     <string name="clone_manager_no_match">No apps match your search</string>
     <string name="clone_manager_available_header">Available to clone</string>

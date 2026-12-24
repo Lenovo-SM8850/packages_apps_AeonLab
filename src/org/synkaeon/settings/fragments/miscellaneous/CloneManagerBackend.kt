@@ -21,6 +21,7 @@ import com.android.settings.spa.SpaActivity.Companion.startSpaActivity
 import com.android.settings.spa.app.appinfo.AppInfoSettingsProvider
 import com.android.settingslib.applications.AppUtils
 import java.util.Locale
+import java.util.SortedMap
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -32,31 +33,46 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
-/** One cloneable app of the current user and the state of its clone. */
+/** One clone of an app of the current user, or the app itself when it can be cloned (again). */
 data class CloneableApp(
     val packageName: String,
     val label: String,
     val icon: Drawable?,
-    val cloned: Boolean,
+    /** The 1-based number of the clone, or 0 for the app itself. */
+    val cloneNumber: Int = 0,
+    /** The clone profile that holds the clone. */
+    val cloneUser: UserHandle? = null,
     /** The app icon with the clone profile badge, when cloned. */
-    val cloneIcon: Drawable?,
+    val cloneIcon: Drawable? = null,
     /** The label with the clone profile badge label, for accessibility. */
-    val cloneLabel: String?,
-    val cloneLaunchable: Boolean,
-)
+    val cloneLabel: String? = null,
+    val cloneLaunchable: Boolean = false,
+) {
+    val cloned: Boolean
+        get() = cloneNumber > 0
+
+    /** Identifies the row of the app or clone. */
+    val key: String
+        get() = "$packageName#$cloneNumber"
+
+    /** The label, with the number of a clone that is not the first. */
+    val numberedLabel: String
+        get() = if (cloneNumber > 1) "$label ($cloneNumber)" else label
+}
 
 enum class CloneOperation { CREATE, DELETE, DELETE_ALL }
 
-/** [packageName] is empty for an operation on the whole clone profile. */
-data class PendingClone(val packageName: String, val operation: CloneOperation)
+/** [key] is that of the [CloneableApp], or empty for an operation on all clones. */
+data class PendingClone(val key: String, val operation: CloneOperation)
 
 /**
- * Creates, opens and deletes app clones in the single clone profile of the current user.
+ * Creates, opens and deletes app clones in the clone profiles of the current user. Every profile
+ * holds at most one clone of an app, whose number is the badge index of the profile plus one.
  *
  * Operations run one at a time in a process scope, so leaving the screen does not abandon a
  * half-finished clone, and the screen shows the running operation again when it is reopened.
- * A clone profile created by a failed operation is removed again; an existing profile and the
- * other apps in it are only touched by an explicit delete of one clone or of all clones.
+ * A clone profile created by a failed operation is removed again; the existing profiles and the
+ * other apps in them are only touched by an explicit delete of one clone or of all clones.
  */
 object CloneManagerBackend {
     private const val TAG = "CloneManager"
@@ -76,60 +92,73 @@ object CloneManagerBackend {
 
     private enum class Failure { RESTRICTED, LIMIT, STORAGE, FAILED }
 
-    /** The clone profile of the context user, or null when it has none. */
-    fun cloneUser(context: Context): UserHandle? {
-        val um = context.getSystemService(UserManager::class.java) ?: return null
+    /** The clone profiles of the context user by the number of the clones they hold. */
+    private fun cloneUsers(context: Context): SortedMap<Int, UserHandle> {
+        val um = context.getSystemService(UserManager::class.java) ?: return sortedMapOf()
         return um.getProfiles(context.userId)
-            .firstOrNull { it.id != context.userId && it.isCloneProfile }
-            ?.userHandle
+            .filter { it.id != context.userId && it.isCloneProfile }
+            .associateTo(sortedMapOf()) { it.profileBadge + 1 to it.userHandle }
     }
 
     /** Whether the context user has a clone profile, which may hold no app. */
-    fun hasCloneProfile(context: Context): Boolean = cloneUser(context) != null
+    fun hasCloneProfile(context: Context): Boolean = cloneUsers(context).isNotEmpty()
 
-    /** Installed apps of the context user that can be cloned, with the state of their clone. */
+    /** Clones of the installed apps of the context user, and the apps that can be cloned. */
     fun load(context: Context): List<CloneableApp> {
         val pm = context.packageManager
         val cloneable = AppUtils.getCloneableAppList(context).toSet()
 
-        val cloneUser = cloneUser(context)
-        val clonedPackages = cloneUser?.let { user ->
+        val users = cloneUsers(context)
+        val clonedPackages = users.mapValues { (_, user) ->
             pm.getInstalledPackagesAsUser(0, user.identifier).mapTo(HashSet()) { it.packageName }
-        } ?: emptySet()
-        val clonePm = cloneUser?.let {
-            runCatching { context.createContextAsUser(it, 0).packageManager }.getOrNull()
         }
+        val clonePms = users.mapValues { (_, user) ->
+            runCatching { context.createContextAsUser(user, 0).packageManager }.getOrNull()
+        }
+        val canAddProfile = context.getSystemService(UserManager::class.java)
+            ?.canAddMoreProfilesToUser(UserManager.USER_TYPE_PROFILE_CLONE, context.userId) == true
 
         return cloneable
-            .mapNotNull { packageName ->
+            .flatMap { packageName ->
                 val info = runCatching { pm.getApplicationInfo(packageName, 0) }.getOrNull()
-                    ?: return@mapNotNull null
+                    ?: return@flatMap emptyList()
                 val label = info.loadLabel(pm).toString()
                 val icon = runCatching { info.loadIcon(pm) }.getOrNull()
-                val cloned = cloneUser != null && packageName in clonedPackages
-                val badgeUser = cloneUser.takeIf { cloned }
-                CloneableApp(
-                    packageName = packageName,
-                    label = label,
-                    icon = icon,
-                    cloned = cloned,
-                    cloneIcon = if (badgeUser != null && icon != null) {
-                        runCatching { pm.getUserBadgedIcon(icon, badgeUser) }.getOrNull()
-                    } else null,
-                    cloneLabel = badgeUser?.let { pm.getUserBadgedLabel(label, it).toString() },
-                    cloneLaunchable = cloned &&
-                        clonePm?.getLaunchIntentForPackage(packageName) != null,
-                )
+                val clones = users
+                    .filter { (number, _) -> packageName in clonedPackages.getValue(number) }
+                    .map { (number, user) ->
+                        CloneableApp(
+                            packageName = packageName,
+                            label = label,
+                            icon = icon,
+                            cloneNumber = number,
+                            cloneUser = user,
+                            cloneIcon = icon?.let {
+                                runCatching { pm.getUserBadgedIcon(it, user) }.getOrNull()
+                            },
+                            cloneLabel = pm.getUserBadgedLabel(label, user).toString(),
+                            cloneLaunchable =
+                                clonePms[number]?.getLaunchIntentForPackage(packageName) != null,
+                        )
+                    }
+                // Without any clone the app stays listed, and creating one tells what prevents it.
+                if (clones.isEmpty() || clones.size < users.size || canAddProfile) {
+                    clones + CloneableApp(packageName = packageName, label = label, icon = icon)
+                } else {
+                    clones
+                }
             }
             .sortedWith(
                 compareBy<CloneableApp> { !it.cloned }
                     .thenBy { it.label.lowercase(Locale.getDefault()) }
+                    .thenBy { it.packageName }
+                    .thenBy { it.cloneNumber }
             )
     }
 
-    /** Clones [app] into the clone profile, creating the profile when there is none. */
+    /** Clones [app] into the first clone profile without it, or into a new one. */
     fun create(context: Context, app: CloneableApp) =
-        launchOperation(context, PendingClone(app.packageName, CloneOperation.CREATE)) { appContext ->
+        launchOperation(context, PendingClone(app.key, CloneOperation.CREATE)) { appContext ->
             val failure = installClone(appContext, app.packageName)
             toast(
                 appContext,
@@ -144,25 +173,29 @@ object CloneManagerBackend {
             )
         }
 
-    /** Uninstalls the clone of [app] from the clone profile only. */
+    /** Uninstalls the clone [app] from its clone profile only. */
     fun delete(context: Context, app: CloneableApp) =
-        launchOperation(context, PendingClone(app.packageName, CloneOperation.DELETE)) { appContext ->
-            if (deleteClone(appContext, app.packageName)) {
-                disableHomeShortcut(appContext, app.packageName)
+        launchOperation(context, PendingClone(app.key, CloneOperation.DELETE)) { appContext ->
+            if (deleteClone(appContext, app)) {
+                if (app.cloneNumber == 1) disableHomeShortcut(appContext, app.packageName)
             } else {
-                toast(appContext, appContext.getString(R.string.clone_manager_error_delete, app.label))
+                toast(
+                    appContext,
+                    appContext.getString(R.string.clone_manager_error_delete, app.numberedLabel),
+                )
             }
         }
 
-    /** Starts the launcher activity of the clone of [app]. */
-    fun open(context: Context, app: CloneableApp) = open(context, app.packageName, app.label)
+    /** Starts the launcher activity of the clone [app]. */
+    fun open(context: Context, app: CloneableApp) =
+        open(context, app.packageName, app.numberedLabel, app.cloneNumber)
 
-    /** Starts the launcher activity of the clone of [packageName], named [label] in errors. */
-    fun open(context: Context, packageName: String, label: String) {
+    /** Starts the launcher activity of a clone of [packageName], named [label] in errors. */
+    fun open(context: Context, packageName: String, label: String, cloneNumber: Int = 1) {
         val appContext = context.applicationContext
         scope.launch {
             val opened = runCatching {
-                val user = cloneUser(appContext) ?: return@runCatching false
+                val user = cloneUsers(appContext)[cloneNumber] ?: return@runCatching false
                 if (!ensureRunning(appContext, user)) return@runCatching false
                 val intent = appContext.createContextAsUser(user, 0).packageManager
                     .getLaunchIntentForPackage(packageName) ?: return@runCatching false
@@ -179,18 +212,19 @@ object CloneManagerBackend {
         }
     }
 
-    /** Id of the pinned home screen shortcut that opens the clone of [packageName]. */
+    /** Id of the pinned home screen shortcut that opens the first clone of [packageName]. */
     fun shortcutId(packageName: String) = "$SHORTCUT_ID_PREFIX$packageName"
 
-    /** Whether the clone profile exists and has [packageName] installed. */
-    fun isCloneInstalled(context: Context, packageName: String): Boolean {
-        val user = cloneUser(context) ?: return false
-        return runCatching {
+    /** Whether [packageName] has a first clone, the one home screen shortcuts open. */
+    fun isCloneInstalled(context: Context, packageName: String): Boolean =
+        cloneUsers(context)[1]?.let { isInstalled(context, packageName, it) } == true
+
+    private fun isInstalled(context: Context, packageName: String, user: UserHandle) =
+        runCatching {
             context.createContextAsUser(user, 0).packageManager.getApplicationInfo(packageName, 0)
         }.isSuccess
-    }
 
-    /** Disables the pinned home screen shortcut of the clone of [packageName]. */
+    /** Disables the pinned home screen shortcut of the first clone of [packageName]. */
     fun disableHomeShortcut(context: Context, packageName: String) {
         runCatching {
             context.getSystemService(ShortcutManager::class.java)
@@ -208,9 +242,9 @@ object CloneManagerBackend {
         }.onFailure { Log.w(TAG, "Failed to disable home shortcuts", it) }
     }
 
-    /** Opens the app info page of the clone of [app]. */
+    /** Opens the app info page of the clone [app]. */
     fun openAppInfo(context: Context, app: CloneableApp) {
-        val user = cloneUser(context) ?: return
+        val user = app.cloneUser ?: return
         context.startSpaActivity(AppInfoSettingsProvider.getRoute(app.packageName, user.identifier))
     }
 
@@ -219,18 +253,13 @@ object CloneManagerBackend {
         context.startSpaActivity(AppInfoSettingsProvider.getRoute(app.packageName, context.userId))
     }
 
-    /** Removes the clone profile with every clone and its data. */
+    /** Removes the clone profiles with every clone and its data. */
     fun deleteAll(context: Context) =
         launchOperation(context, PendingClone("", CloneOperation.DELETE_ALL)) { appContext ->
-            val removed = runCatching {
-                val um = appContext.getSystemService(UserManager::class.java)
-                val user = cloneUser(appContext)
-                user == null || um?.removeUser(user) == true
-            }.onFailure { Log.w(TAG, "Failed to remove clone profile", it) }
-                .getOrDefault(false)
-            if (removed) {
-                disableAllHomeShortcuts(appContext)
-            } else {
+            // Tries every profile, also after one that could not be removed.
+            val left = cloneUsers(appContext).filterValues { !removeProfile(appContext, it) }
+            if (1 !in left) disableAllHomeShortcuts(appContext)
+            if (left.isNotEmpty()) {
                 toast(appContext, appContext.getString(R.string.delete_all_app_clones_failure))
             }
         }
@@ -246,7 +275,7 @@ object CloneManagerBackend {
             try {
                 block(appContext)
             } catch (e: Exception) {
-                Log.e(TAG, "Clone ${operation.operation} failed for ${operation.packageName}", e)
+                Log.e(TAG, "Clone ${operation.operation} failed for ${operation.key}", e)
             } finally {
                 _pending.value = null
                 _generation.value++
@@ -260,7 +289,8 @@ object CloneManagerBackend {
         if (um.hasUserRestriction(UserManager.DISALLOW_ADD_CLONE_PROFILE)) {
             return Failure.RESTRICTED
         }
-        val existing = cloneUser(context)
+        val existing =
+            cloneUsers(context).values.firstOrNull { !isInstalled(context, packageName, it) }
         val created = existing == null
         val user: UserHandle
         if (existing != null) {
@@ -301,9 +331,7 @@ object CloneManagerBackend {
         if (result == PackageManager.INSTALL_SUCCEEDED) return null
 
         Log.w(TAG, "Installing $packageName in user ${user.identifier} returned $result")
-        if (created && !um.removeUser(user)) {
-            Log.w(TAG, "Failed to remove clone profile ${user.identifier}")
-        }
+        if (created) removeProfile(context, user)
         return if (result == PackageManager.INSTALL_FAILED_USER_RESTRICTED) {
             Failure.RESTRICTED
         } else {
@@ -311,8 +339,9 @@ object CloneManagerBackend {
         }
     }
 
-    private suspend fun deleteClone(context: Context, packageName: String): Boolean {
-        val user = cloneUser(context) ?: return false
+    private suspend fun deleteClone(context: Context, app: CloneableApp): Boolean {
+        val packageName = app.packageName
+        val user = app.cloneUser ?: return false
         val result = CompletableDeferred<Int>()
         context.packageManager.deletePackageAsUser(
             packageName,
@@ -329,8 +358,19 @@ object CloneManagerBackend {
             Log.w(TAG, "Deleting $packageName from user ${user.identifier} returned $code")
             return false
         }
+        // The system removes a clone profile without apps a moment later. Do it before the next
+        // operation can install into that profile.
+        if (context.packageManager.getInstalledApplicationsAsUser(0, user.identifier)
+                .all { it.isSystemApp || it.isUpdatedSystemApp }) {
+            removeProfile(context, user)
+        }
         return true
     }
+
+    private fun removeProfile(context: Context, user: UserHandle): Boolean =
+        runCatching { context.getSystemService(UserManager::class.java)?.removeUser(user) == true }
+            .onFailure { Log.w(TAG, "Failed to remove clone profile ${user.identifier}", it) }
+            .getOrDefault(false)
 
     private fun ensureRunning(context: Context, user: UserHandle): Boolean {
         val um = context.getSystemService(UserManager::class.java) ?: return false

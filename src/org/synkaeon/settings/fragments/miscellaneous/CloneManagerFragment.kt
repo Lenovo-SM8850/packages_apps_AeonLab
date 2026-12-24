@@ -94,7 +94,7 @@ import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Settings > Apps > Cloned apps: one clone per app in the clone profile. */
+/** Settings > Apps > Cloned apps: the clones of every app, one in each clone profile. */
 class CloneManagerFragment : SettingsPreferenceFragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -137,7 +137,7 @@ private fun CloneManagerScreen(context: Context) {
     }
 
     // Reload when an app is installed or removed while the page is open, since removing the
-    // original also removes its clone.
+    // original also removes its clones.
     var packageChanges by remember { mutableIntStateOf(0) }
     DisposableEffect(context) {
         val receiver = object : BroadcastReceiver() {
@@ -227,7 +227,7 @@ private fun CloneManagerScreen(context: Context) {
                         item(key = "header-$header") {
                             CloneSectionHeader(stringResource(header))
                         }
-                        itemsIndexed(section, key = { _, app -> app.packageName }) { index, app ->
+                        itemsIndexed(section, key = { _, app -> app.key }) { index, app ->
                             CloneAppRow(
                                 app = app,
                                 pending = pending,
@@ -277,7 +277,7 @@ private fun CloneManagerScreen(context: Context) {
 
     deleteTarget?.let { app ->
         ExpressiveConfirmDialog(
-            title = stringResource(R.string.clone_manager_delete_title, app.label),
+            title = stringResource(R.string.clone_manager_delete_title, app.numberedLabel),
             message = stringResource(R.string.clone_manager_delete_message),
             confirmText = stringResource(R.string.delete),
             destructive = true,
@@ -355,10 +355,6 @@ private fun CloneScopeNotice() {
 private val CloneHeaderHeight = 48.dp
 private val CloneHeaderTextInset = 4.dp
 
-/**
- * [cloneNumber] is the clone's 1-based number in the "package (n)" line; there is one clone per
- * app today.
- */
 @Composable
 private fun CloneAppRow(
     app: CloneableApp,
@@ -368,17 +364,16 @@ private fun CloneAppRow(
     onOpen: () -> Unit,
     onAppInfo: () -> Unit,
     onDelete: () -> Unit,
-    cloneNumber: Int = 1,
 ) {
-    val busy = pending?.packageName == app.packageName
+    val busy = pending?.key == app.key
     val locked = busy || pending?.operation == CloneOperation.DELETE_ALL
     val idle = pending == null
-    var expanded by rememberSaveable(app.packageName) { mutableStateOf(false) }
+    var expanded by rememberSaveable(app.key) { mutableStateOf(false) }
     val status = when {
         busy && pending?.operation == CloneOperation.CREATE ->
             stringResource(R.string.cloned_app_creation_summary)
         busy -> stringResource(R.string.clone_manager_deleting)
-        app.cloned -> stringResource(R.string.clone_manager_clone_package, app.packageName, cloneNumber)
+        app.cloned -> stringResource(R.string.clone_manager_clone_package, app.packageName, app.cloneNumber)
         else -> app.packageName
     }
     val headerBand = if (app.cloned) Modifier.heightIn(min = CloneHeaderHeight) else Modifier
@@ -397,7 +392,6 @@ private fun CloneAppRow(
         shapes = shapes,
         modifier = Modifier
             .fillMaxWidth()
-            .insetFocusRing(shapes.shape)
             .heightIn(min = SettingsDimension.preferenceMinHeight)
             .semantics {
                 if (app.cloned) {
@@ -434,7 +428,7 @@ private fun CloneAppRow(
                     } else Modifier,
                 ) {
                     AppIconOrPlaceholder(
-                        packageName = if (app.cloned) "${app.packageName}#clone" else app.packageName,
+                        packageName = if (app.cloned) app.key else app.packageName,
                         icon = if (app.cloned) app.cloneIcon ?: app.icon else app.icon,
                         sizeDp = APP_ICON_SIZE_CARD,
                     )
