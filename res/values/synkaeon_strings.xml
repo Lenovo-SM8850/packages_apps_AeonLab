@@ -113,7 +113,6 @@
     <string name="theme_style_title">Theme style</string>
     <string name="fidelity_title">Color fidelity</string>
     <string name="fidelity_desc">Preserve the original seed color more accurately</string>
-    <string name="contrast_level_title">Contrast level</string>
     <string name="chroma_boost_title">Chroma boost</string>
     <string name="about_color_customization_title">About color customization</string>
     <string name="about_color_customization_desc">Color changes apply system-wide to all apps that support Material You theming.\nAdjusting these colors may affect the appearance of apps across your device.</string>

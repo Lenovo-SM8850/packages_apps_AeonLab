@@ -22,6 +22,7 @@ import androidx.compose.material.icons.rounded.BatteryChargingFull
 import androidx.compose.material.icons.rounded.BatteryFull
 import androidx.compose.material.icons.rounded.BlurOn
 import androidx.compose.material.icons.rounded.CallToAction
+import androidx.compose.material.icons.rounded.Contrast
 import androidx.compose.material.icons.rounded.DataUsage
 import androidx.compose.material.icons.rounded.EmojiEmotions
 import androidx.compose.material.icons.rounded.Favorite
@@ -106,6 +107,8 @@ internal fun featureIcon(key: String?): ImageVector = when (key) {
     "system_font" -> Icons.Rounded.TextFields
     "persist.sys.ax_emoji_style" -> Icons.Rounded.EmojiEmotions
     "monet_settings" -> Icons.Rounded.Palette
+    "wallpaper_and_style" -> Icons.Rounded.Wallpaper
+    "color_contrast" -> Icons.Rounded.Contrast
     "gradient_settings" -> Icons.Rounded.Gradient
     "glass_blur_settings" -> Icons.Rounded.BlurOn
     "liquid_glass_fine_tuning" -> Icons.Rounded.WaterDrop

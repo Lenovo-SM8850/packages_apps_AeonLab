@@ -28,6 +28,7 @@ import com.android.internal.logging.nano.MetricsProto.MetricsEvent
 import org.json.JSONObject
 import org.synkaeon.settings.preferences.CustomSeekBarPreference
 import org.synkaeon.settings.preferences.colorpicker.ColorPickerPreference
+import org.synkaeon.settings.utils.WallpaperAppUtils
 import org.synkaeon.settings.utils.toArgb
 
 class ColorsSettingsFragment : SettingsPreferenceFragment(), 
@@ -39,7 +40,7 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         private const val KEY_WALLPAPER_SEED_COLOR = "wallpaper_seed_color"
         private const val KEY_THEME_STYLE = "theme_style"
         private const val KEY_FIDELITY = "fidelity_enabled"
-        private const val KEY_CONTRAST = "contrast_level"
+        private const val KEY_WALLPAPER_AND_STYLE = "wallpaper_and_style"
         private const val KEY_USE_SECONDARY_SEED = "use_secondary_seed"
         private const val KEY_SECONDARY_SEED_COLOR = "secondary_seed_color"
         private const val DEFAULT_SEED_COLOR = "6750A4"
@@ -65,7 +66,6 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
     private lateinit var wallpaperSeedColorPref: Preference
     private lateinit var themeStyle: ListPreference
     private lateinit var fidelity: SwitchPreferenceCompat
-    private var contrast: CustomSeekBarPreference? = null
     private lateinit var useSecondarySeed: SwitchPreferenceCompat
     private lateinit var secondarySeedColorPref: ColorPickerPreference
 
@@ -77,7 +77,11 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         wallpaperSeedColorPref = findPreference(KEY_WALLPAPER_SEED_COLOR)!!
         themeStyle = findPreference(KEY_THEME_STYLE)!!
         fidelity = findPreference(KEY_FIDELITY)!!
-        contrast = findPreference(KEY_CONTRAST)
+
+        findPreference<Preference>(KEY_WALLPAPER_AND_STYLE)!!.setOnPreferenceClickListener {
+            WallpaperAppUtils.open(requireContext())
+            true
+        }
 
         useWallpaperColors.onPreferenceChangeListener = this
         
@@ -90,7 +94,6 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         
         themeStyle.onPreferenceChangeListener = this
         fidelity.onPreferenceChangeListener = this
-        contrast?.onPreferenceChangeListener = this
         JSON_SLIDERS.keys.forEach {
             findPreference<CustomSeekBarPreference>(it)?.onPreferenceChangeListener = this
         }
@@ -101,7 +104,11 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         useSecondarySeed.onPreferenceChangeListener = this
 
         secondarySeedColorPref.onPreferenceChangeListener = this
+    }
 
+    override fun onResume() {
+        super.onResume()
+        // Wallpaper & style writes the same values.
         loadCurrentSettings()
         updateSeedColor()
         updateSeedColorVisibility(useWallpaperColors.isChecked)
@@ -123,11 +130,6 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
 
             val fidelityValue = json.optBoolean("_fidelity_enabled", false)
             fidelity.isChecked = fidelityValue
-
-            contrast?.let {
-                val contrastValue = (json.optDouble("_contrast_level", 0.0) * 100).toInt()
-                it.value = contrastValue
-            }
 
             JSON_SLIDERS.forEach { (key, field) ->
                 findPreference<CustomSeekBarPreference>(key)?.value =
@@ -156,10 +158,6 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
             }
             KEY_FIDELITY -> {
                 applyFidelitySetting(newValue as Boolean)
-                return true
-            }
-            KEY_CONTRAST -> {
-                applyContrastLevel(newValue as Int)
                 return true
             }
             in JSON_SLIDERS -> {
@@ -330,16 +328,6 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         try {
             val json = getCurrentSettings()
             json.put("_fidelity_enabled", enabled)
-            applySettings(json)
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }
-
-    private fun applyContrastLevel(value: Int) {
-        try {
-            val json = getCurrentSettings()
-            json.put("_contrast_level", value / 100.0)
             applySettings(json)
         } catch (e: Exception) {
             e.printStackTrace()

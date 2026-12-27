@@ -70,7 +70,6 @@
     <string name="theme_style_title">Gaya tema</string>
     <string name="fidelity_title">Keakuratan warna</string>
     <string name="fidelity_desc">Mempertahankan warna dasar asli secara lebih akurat</string>
-    <string name="contrast_level_title">Level kontras</string>
     <string name="chroma_boost_title">Peningkatan warna</string>
     <string name="about_color_customization_title">Tentang Kustomisasi Warna</string>
     <string name="about_color_customization_desc">Perubahan warna berlaku di seluruh sistem untuk semua aplikasi yang mendukung tema Material You.\nMenyesuaikan warna-warna ini dapat memengaruhi tampilan aplikasi di seluruh perangkat Anda.</string>

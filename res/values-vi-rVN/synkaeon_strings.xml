@@ -80,7 +80,6 @@
     <string name="theme_style_title">Kiểu chủ đề</string>
     <string name="fidelity_title">Độ trung thực của màu</string>
     <string name="fidelity_desc">Bám sát màu gốc hơn</string>
-    <string name="contrast_level_title">Mức tương phản</string>
     <string name="chroma_boost_title">Tăng độ rực màu</string>
     <string name="about_color_customization_title">Giới thiệu về tùy chỉnh màu sắc</string>
     <string name="about_color_customization_desc">Thay đổi màu áp dụng trên toàn hệ thống cho mọi ứng dụng hỗ trợ giao diện Material You.\nThay đổi các màu này có thể ảnh hưởng đến giao diện ứng dụng trên thiết bị.</string>

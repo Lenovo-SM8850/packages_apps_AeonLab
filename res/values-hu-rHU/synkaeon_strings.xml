@@ -64,7 +64,6 @@
     <string name="theme_style_title">Témastílus</string>
     <string name="fidelity_title">Színhűség</string>
     <string name="fidelity_desc">Pontosabban megőrzi az eredeti magszínt</string>
-    <string name="contrast_level_title">Kontraszt-erősség</string>
     <string name="chroma_boost_title">Kroma-erősítés</string>
     <string name="about_color_customization_title">A Szín-testreszabásról</string>
     <string name="about_color_customization_desc">A színváltozások rendszerszinten érvényesek minden olyan alkalmazásra, amely támogatja a Material You témát.\nEzen színek módosítása befolyásolhatja az alkalmazások megjelenését a készüléken.</string>

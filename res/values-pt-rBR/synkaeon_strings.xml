@@ -81,7 +81,6 @@
     <string name="theme_style_title">Estilo do tema</string>
     <string name="fidelity_title">Fidelidade de cor</string>
     <string name="fidelity_desc">Preservar a cor de origem com mais precisão</string>
-    <string name="contrast_level_title">Nível de contraste</string>
     <string name="chroma_boost_title">Aumento de croma</string>
     <string name="about_color_customization_title">Sobre a personalização de cor</string>
     <string name="about_color_customization_desc">As alterações de cores são aplicadas em todo o sistema a todos os apps que oferecem suporte ao tema Material You.\nO ajuste dessas cores pode afetar a aparência dos apps no seu dispositivo.</string>

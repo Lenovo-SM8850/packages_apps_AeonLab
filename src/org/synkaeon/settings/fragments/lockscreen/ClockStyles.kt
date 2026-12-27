@@ -23,12 +23,12 @@ import android.provider.Settings
 import androidx.preference.Preference
 
 import com.android.settings.R
-import com.android.settings.display.CustomizableLockScreenUtils
 import com.android.settings.preferences.BasePreferenceFragment
 import com.android.settingslib.widget.SelectorWithWidgetPreference
 
 import org.synkaeon.settings.preferences.showConfirmDialog
 import org.synkaeon.settings.utils.PreferenceUtils
+import org.synkaeon.settings.utils.WallpaperAppUtils
 
 class ClockStyles : BasePreferenceFragment(R.xml.clock_styles),
     Preference.OnPreferenceChangeListener {
@@ -55,7 +55,9 @@ class ClockStyles : BasePreferenceFragment(R.xml.clock_styles),
             ClockUtils.applyClockStyle(requireContext(), 0)
             updateClockChoice()
         }
-        mDefaultClock?.setExtraWidgetOnClickListener { openWallpaperApp() }
+        mDefaultClock?.setExtraWidgetOnClickListener {
+            WallpaperAppUtils.open(requireContext())
+        }
         mDefaultClock?.setExtraWidgetContentDescription(
             getString(R.string.style_and_wallpaper_settings_title)
         )
@@ -82,16 +84,6 @@ class ClockStyles : BasePreferenceFragment(R.xml.clock_styles),
         mCustomClock?.isChecked = style != 0
         mCustomClock?.summary = ClockUtils.clockNameForId(ctx, style).takeIf { style != 0 }
             ?: ctx.getString(R.string.lockscreen_custom_clock_style_summary)
-    }
-
-    private fun openWallpaperApp() {
-        val ctx = context ?: return
-        val intent = CustomizableLockScreenUtils.newIntent()
-        intent.setPackage(ctx.getString(R.string.config_wallpaper_picker_package))
-        if (intent.resolveActivity(ctx.packageManager) == null) {
-            intent.setPackage(null)
-        }
-        startActivity(intent)
     }
 
     override fun onPreferenceChange(preference: Preference, newValue: Any): Boolean {

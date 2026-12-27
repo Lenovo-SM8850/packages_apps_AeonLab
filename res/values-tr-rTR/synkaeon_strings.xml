@@ -80,7 +80,6 @@
     <string name="theme_style_title">Tema stili</string>
     <string name="fidelity_title">Renk Doğruluğu</string>
     <string name="fidelity_desc">Orijinal kaynak rengini daha hassas koru</string>
-    <string name="contrast_level_title">Kontrast Seviyesi</string>
     <string name="chroma_boost_title">Renk Canlandırma</string>
     <string name="about_color_customization_title">Renk Ayarları Hakkında</string>
     <string name="about_color_customization_desc">Renk değişiklikleri, Material You temasını destekleyen tüm uygulamalarda sistem genelinde geçerli olur.\nBu renkleri ayarlamak, cihazınızdaki uygulamaların görünümünü etkileyebilir.</string>

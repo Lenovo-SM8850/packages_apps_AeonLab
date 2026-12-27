@@ -80,7 +80,6 @@
     <string name="theme_style_title">نمط السمة</string>
     <string name="fidelity_title">دقة الألوان</string>
     <string name="fidelity_desc">الحفاظ على اللون الأساسي الأصلي بدقة أكبر</string>
-    <string name="contrast_level_title">مستوى التباين</string>
     <string name="chroma_boost_title">تعزيز التشبع</string>
     <string name="about_color_customization_title">حول تخصيص الألوان</string>
     <string name="about_color_customization_desc">تُطبّق تغييرات الألوان على مستوى النظام في جميع التطبيقات التي تدعم سمات Material You.\nقد يؤثر تعديل هذه الألوان في مظهر التطبيقات على جهازك.</string>

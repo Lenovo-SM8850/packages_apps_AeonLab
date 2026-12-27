@@ -82,7 +82,6 @@
     <string name="theme_style_title">Styl motywu</string>
     <string name="fidelity_title">Wierność kolorów</string>
     <string name="fidelity_desc">Dokładniej zachowuj oryginalny kolor bazowy</string>
-    <string name="contrast_level_title">Poziom kontrastu</string>
     <string name="chroma_boost_title">Wzmocnienie nasycenia</string>
     <string name="about_color_customization_title">O dostosowywaniu kolorów</string>
     <string name="about_color_customization_desc">Zmiany kolorów są stosowane w całym systemie do wszystkich aplikacji obsługujących motywy dynamiczne.\nDostosowanie tych kolorów może wpłynąć na wygląd aplikacji na twoim urządzeniu.</string>

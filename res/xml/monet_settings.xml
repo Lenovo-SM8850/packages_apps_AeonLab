@@ -29,6 +29,11 @@
         android:title="@string/color_settings_category"
         android:key="color_settings_category">
 
+        <org.synkaeon.settings.preferences.FeatureTilePreference
+            android:key="wallpaper_and_style"
+            android:title="@string/style_and_wallpaper_settings_title"
+            android:persistent="false" />
+
         <SwitchPreferenceCompat
             android:key="use_wallpaper_colors"
             android:title="@string/use_wallpaper_colors_title"
@@ -85,14 +90,10 @@
             android:summary="@string/fidelity_desc"
             android:defaultValue="false" />
 
-        <org.synkaeon.settings.preferences.CustomSeekBarPreference
-            android:key="contrast_level"
-            android:title="@string/contrast_level_title"
-            android:max="100"
-            settings:min="-100"
-            settings:interval="1"
-            settings:units="%"
-            android:defaultValue="0"
+        <org.synkaeon.settings.preferences.FeatureTilePreference
+            android:key="color_contrast"
+            android:title="@string/accessibility_color_contrast_title"
+            android:fragment="com.android.settings.display.ColorContrastFragment"
             android:persistent="false" />
 
         <org.synkaeon.settings.preferences.CustomSeekBarPreference

@@ -89,7 +89,6 @@
     <string name="theme_style_title">Стиль теми</string>
     <string name="fidelity_title">Точність кольору</string>
     <string name="fidelity_desc">Точніше збереження оригінального кольору насіння</string>
-    <string name="contrast_level_title">Рівень контрасту</string>
     <string name="chroma_boost_title">Підсилення насиченості</string>
     <string name="about_color_customization_title">Про персоналізацію кольорів</string>
     <string name="about_color_customization_desc">Зміни кольорів застосовуються до всіх програм, що підтримують тему Material You, на рівні всієї системи.\nНалаштування цих кольорів може вплинути на зовнішній вигляд програм на вашому пристрої.</string>
