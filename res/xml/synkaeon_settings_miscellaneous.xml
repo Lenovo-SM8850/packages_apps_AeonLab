@@ -91,12 +91,6 @@
         android:key="miscellaneous_general_category"
         android:title="@string/general_category_title">
 
-        <!--<org.synkaeon.settings.preferences.FeatureTilePreference
-            android:key="sensor_block_settings"
-            android:title="@string/sensor_block_title"
-            android:summary="@string/sensor_block_summary"
-            android:fragment="org.synkaeon.settings.fragments.miscellaneous.SensorBlock" />-->
-
         <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
             android:key="notification_bubble_apps"
             android:title="@string/notification_bubble_apps_title"
@@ -126,18 +120,6 @@
     <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="miscellaneous_developer_options_category"
         android:title="@string/miscellaneous_developer_options_category">
-
-        <!--<org.synkaeon.settings.preferences.SystemSettingSwitchPreference
-            android:key="block_wallpaper_dimming"
-            android:title="@string/miscellaneous_block_wallpaper_dimming_title"
-            android:summary="@string/miscellaneous_block_wallpaper_dimming_summary"
-            android:defaultValue="false" />
-
-        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
-            android:key="unlimit_screenrecord"
-            android:title="@string/miscellaneous_unlimit_screenrecord_title"
-            android:summary="@string/miscellaneous_unlimit_screenrecord_summary"
-            android:defaultValue="false" />-->
 
         <org.synkaeon.settings.preferences.GlobalSettingSwitchPreference
             android:key="screenshot_flash_enabled"
