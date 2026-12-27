@@ -10,7 +10,6 @@ import android.content.ContentResolver;
 import android.content.Context;
 import android.content.res.Resources;
 import android.os.Bundle;
-import android.os.UserHandle;
 import android.provider.Settings;
 
 import androidx.preference.ListPreference;
@@ -27,27 +26,21 @@ import com.android.settings.search.BaseSearchIndexProvider;
 
 import java.util.List;
 
-import lineageos.providers.LineageSettings;
-
 import org.synkaeon.settings.fragments.TilePageFragment;
 import org.synkaeon.settings.preferences.CustomSeekBarPreference;
 import org.synkaeon.settings.preferences.SystemSettingSwitchPreference;
 import org.synkaeon.settings.utils.TelephonyUtils;
-
-import static org.lineageos.internal.util.DeviceKeysConstants.*;
 
 public class Miscellaneous extends TilePageFragment implements
         Preference.OnPreferenceChangeListener {
 
     private static final String TAG = "Miscellaneous";
 
-    private static final String KEY_THREE_FINGERS_SWIPE = "three_fingers_swipe";
     private static final String FLASHLIGHT_CALL_PREF = "flashlight_on_call";
     private static final String FLASHLIGHT_DND_PREF = "flashlight_on_call_ignore_dnd";
     private static final String FLASHLIGHT_RATE_PREF = "flashlight_on_call_rate";
     private static final String KEY_DISABLE_FLASH_SMS = "disable_flash_sms";
 
-    private ListPreference mThreeFingersSwipeAction;
     private ListPreference mFlashOnCall;
     private SwitchPreferenceCompat mFlashOnCallIgnoreDND;
     private CustomSeekBarPreference mFlashOnCallRate;
@@ -62,10 +55,6 @@ public class Miscellaneous extends TilePageFragment implements
         final PreferenceScreen prefScreen = getPreferenceScreen();
         final Resources res = mContext.getResources();
 
-        Action threeFingersSwipeAction = Action.fromSettings(getContentResolver(),
-                LineageSettings.System.KEY_THREE_FINGERS_SWIPE_ACTION,
-                Action.NOTHING);
-        mThreeFingersSwipeAction = initList(KEY_THREE_FINGERS_SWIPE, threeFingersSwipeAction);
 
         if (!TelephonyUtils.isSmsCapable(mContext)) {
             removePreference(KEY_DISABLE_FLASH_SMS);
@@ -94,54 +83,9 @@ public class Miscellaneous extends TilePageFragment implements
         }
     }
 
-    private ListPreference initList(String key, Action value) {
-        return initList(key, value.ordinal());
-    }
-
-    private ListPreference initList(String key, int value) {
-        ListPreference list = (ListPreference) getPreferenceScreen().findPreference(key);
-        if (list == null) return null;
-        list.setValue(Integer.toString(value));
-        list.setSummary(list.getEntry());
-        list.setOnPreferenceChangeListener(this);
-        return list;
-    }
-
-    private boolean handleListChange(ListPreference pref, Object newValue, String setting) {
-        if (!(newValue instanceof String)) {
-            return false;
-        }
-        if (LaunchAppAction.isLaunchApp(newValue)) {
-            // The picker sets the action once an app is picked.
-            LaunchAppAction.openPicker(getContext(), setting, pref.getTitle(),
-                    getMetricsCategory());
-            return false;
-        }
-        String value = (String) newValue;
-        int index = pref.findIndexOfValue(value);
-        if (index < 0) {
-            return false;
-        }
-        final int intValue;
-        try {
-            intValue = Integer.parseInt(value);
-        } catch (NumberFormatException e) {
-            return false;
-        }
-        pref.setSummary(pref.getEntries()[index]);
-        LineageSettings.System.putIntForUser(
-                getContentResolver(), setting, intValue, UserHandle.USER_CURRENT);
-        return true;
-    }
-
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
-        final Context context = getContext();
-        final ContentResolver resolver = context.getContentResolver();
-        if (preference == mThreeFingersSwipeAction) {
-            return handleListChange((ListPreference) preference, newValue,
-                    LineageSettings.System.KEY_THREE_FINGERS_SWIPE_ACTION);
-        } else if (preference == mFlashOnCall) {
+        if (preference == mFlashOnCall) {
             int value = Integer.parseInt((String) newValue);
             mFlashOnCallIgnoreDND.setEnabled(value > 1);
             mFlashOnCallRate.setEnabled(value > 0);
@@ -153,19 +97,6 @@ public class Miscellaneous extends TilePageFragment implements
     @Override
     public void onResume() {
         super.onResume();
-
-        // An app picked for "Open app" changes the action setting, so reload the list.
-        if (mThreeFingersSwipeAction != null) {
-            final String setting = LineageSettings.System.KEY_THREE_FINGERS_SWIPE_ACTION;
-            mThreeFingersSwipeAction.setValue(Integer.toString(Action.fromSettings(
-                    getContentResolver(), setting, Action.NOTHING).ordinal()));
-            if (LaunchAppAction.isLaunchApp(mThreeFingersSwipeAction.getValue())) {
-                mThreeFingersSwipeAction.setSummary(
-                        LaunchAppAction.getSummary(getContext(), setting));
-            } else {
-                mThreeFingersSwipeAction.setSummary(mThreeFingersSwipeAction.getEntry());
-            }
-        }
     }
 
     @Override
