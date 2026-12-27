@@ -63,15 +63,6 @@
         android:summary="%s"
         android:defaultValue="0" />
 
-    <org.synkaeon.settings.preferences.SecureSettingListPreference
-        android:key="shade_color_style"
-        android:title="@string/shade_color_style_title"
-        android:summary="@string/shade_color_style_summary"
-        android:dialogTitle="@string/shade_color_style_title"
-        android:entries="@array/shade_color_style_entries"
-        android:entryValues="@array/shade_color_style_values"
-        android:defaultValue="0" />
-
     <org.synkaeon.settings.preferences.FeatureTilePreference
         android:key="dynamic_bar_lyrics_settings"
         android:title="@string/dynamic_bar_lyrics_title"

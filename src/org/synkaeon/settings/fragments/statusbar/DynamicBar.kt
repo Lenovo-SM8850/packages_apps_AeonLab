@@ -21,7 +21,6 @@ import androidx.preference.SwitchPreferenceCompat
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
-import org.synkaeon.settings.fragments.themes.ShadeStyleLock
 import org.synkaeon.settings.utils.DeviceUtils
 import org.json.JSONArray
 
@@ -74,7 +73,6 @@ class DynamicBar : SettingsPreferenceFragment() {
         }
 
         setupKeyguardSubPrefs()
-        setupCardStyle()
         setupEventToggles()
         updateCompactNotificationVisibility()
         registerObserver()
@@ -100,33 +98,6 @@ class DynamicBar : SettingsPreferenceFragment() {
 
     private fun updateKeyguardSubPrefsVisibility(keyguardEnabled: Boolean) {
         findPreference<Preference>(SETTINGS_KEY_BATTERY_CHIP_MODE)?.isVisible = keyguardEnabled
-    }
-
-    private fun setupCardStyle() {
-        findPreference<Preference>(SETTINGS_KEY_CARD_STYLE)?.setOnPreferenceChangeListener {
-                _, newValue ->
-            updateShadeStyleVisibility((newValue as String).toIntOrNull() ?: 0)
-            true
-        }
-        updateShadeStyleVisibility(
-            Settings.Secure.getIntForUser(
-                resolver, SETTINGS_KEY_CARD_STYLE, 0, UserHandle.USER_CURRENT
-            )
-        )
-    }
-
-    private fun updateShadeStyleVisibility(cardStyle: Int) {
-        findPreference<Preference>(SETTINGS_KEY_SHADE_COLOR_STYLE)?.isVisible =
-            cardStyle == CARD_STYLE_SHADE
-    }
-
-    override fun onResume() {
-        super.onResume()
-        // The shade cards take the shade's colors on the blur path, so a glass look that draws the
-        // shade draws them too, and the shade style is locked as on the Themes page.
-        findPreference<Preference>(SETTINGS_KEY_SHADE_COLOR_STYLE)?.let {
-            ShadeStyleLock.bind(it, blurPath = true)
-        }
     }
 
     private fun setupEventToggles() {
@@ -226,8 +197,6 @@ class DynamicBar : SettingsPreferenceFragment() {
         private const val SETTINGS_KEY_CENTER_ISLAND =
             Settings.Secure.AX_DYNAMIC_BAR_CENTER_ISLAND
         private const val SETTINGS_KEY_CARD_STYLE = Settings.Secure.AX_DYNAMIC_BAR_CARD_STYLE
-        private const val SETTINGS_KEY_SHADE_COLOR_STYLE = Settings.Secure.SHADE_COLOR_STYLE
-        private const val CARD_STYLE_SHADE = 1
 
         // Whether the camera cutout sits centred on the screen's natural top edge.
         private fun hasCenterCutout(context: Context): Boolean {
