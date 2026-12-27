@@ -44,7 +44,6 @@ import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.rounded.Power
 import androidx.compose.material.icons.rounded.PowerSettingsNew
 import androidx.compose.material.icons.rounded.Schedule
-import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.SignalCellularAlt
 import androidx.compose.material.icons.rounded.Style
 import androidx.compose.material.icons.rounded.SwapVert
@@ -121,7 +120,6 @@ internal fun featureIcon(key: String?): ImageVector = when (key) {
     "wallpaper_settings" -> Icons.Rounded.Wallpaper
     // Power menu and miscellaneous
     "power_menu_actions" -> Icons.Rounded.PowerSettingsNew
-    "spoofing" -> Icons.Rounded.Shield
     "smart_pixel_filter_enabled" -> Icons.Rounded.Grain
     "default_usb_configuration" -> Icons.Rounded.Usb
     else -> Icons.Rounded.Tune
