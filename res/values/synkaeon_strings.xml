@@ -756,6 +756,7 @@
     <string name="cutout_progress_cat_bg_ring">Background ring</string>
     <string name="cutout_progress_cat_finish">Finish animation</string>
     <string name="cutout_progress_cat_geometry">Ring geometry</string>
+    <string name="cutout_progress_text_page_title">Text</string>
     <string name="cutout_progress_cat_labels">Labels</string>
     <string name="cutout_progress_cat_badge">Download count badge</string>
     <string name="cutout_progress_cat_glow">Glow effect</string>

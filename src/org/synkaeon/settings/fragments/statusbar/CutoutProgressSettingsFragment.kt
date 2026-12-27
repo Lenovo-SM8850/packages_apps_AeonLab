@@ -16,6 +16,7 @@
 
 package org.synkaeon.settings.fragments.statusbar
 
+import android.content.Context
 import android.os.Bundle
 import android.provider.Settings
 import androidx.preference.ListPreference
@@ -27,114 +28,71 @@ import com.android.settingslib.search.SearchIndexable
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent
 
 @SearchIndexable
-class CutoutProgressSettingsFragment : SettingsPreferenceFragment(),
-    Preference.OnPreferenceChangeListener {
+class CutoutProgressSettingsFragment : SettingsPreferenceFragment() {
 
     companion object {
-        private const val KEY_MUSIC_RING_ENABLED = "cutout_progress_music_enabled"
-        private const val KEY_MUSIC_COLOR_MODE = "cutout_progress_music_color_mode"
-        private const val KEY_MUSIC_CUSTOM_COLOR = "cutout_progress_music_custom_color"
-
-        private const val KEY_RING_COLOR_MODE = "cutout_progress_ring_color_mode"
-        private const val COLOR_MODE_ACCENT = 0
-        private const val COLOR_MODE_RAINBOW = 1
-        private const val COLOR_MODE_CUSTOM = 2
-
-        private const val MUSIC_COLOR_MODE_ALBUM_ICON = 0
-        private const val MUSIC_COLOR_MODE_ACCENT = 1
-        private const val MUSIC_COLOR_MODE_ALBUM_ART = 2
-        private const val MUSIC_COLOR_MODE_CUSTOM = 3
-
-        private const val KEY_RING_COLOR = "cutout_progress_ring_color"
-        private const val KEY_FINISH_STYLE = "cutout_progress_finish_style"
-        private const val KEY_EASING = "cutout_progress_easing"
-        private const val KEY_PERCENT_POSITION = "cutout_progress_percent_position"
-        private const val KEY_FILENAME_POSITION = "cutout_progress_filename_position"
-        private const val KEY_FILENAME_TRUNCATE = "cutout_progress_filename_truncate"
-
-
-    @JvmField
-    val SEARCH_INDEX_DATA_PROVIDER =
-        BaseSearchIndexProvider(R.xml.cutout_progress_settings)
+        @JvmField
+        val SEARCH_INDEX_DATA_PROVIDER =
+            BaseSearchIndexProvider(R.xml.cutout_progress_settings)
     }
-
-    private lateinit var ringColorModePref: ListPreference
-    private lateinit var musicColorModePref: ListPreference
-
-    private lateinit var ringColorPref: Preference
-    private lateinit var musicColorPref: Preference
-
-    private lateinit var finishStylePref: ListPreference
-    private lateinit var easingPref: ListPreference
-    private lateinit var pctPosPref: ListPreference
-    private lateinit var fnamePosPref: ListPreference
-    private lateinit var fnameTruncPref: ListPreference
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         addPreferencesFromResource(R.xml.cutout_progress_settings)
+    }
 
-        ringColorModePref = findPreference(KEY_RING_COLOR_MODE)!!
-        musicColorModePref = findPreference(KEY_MUSIC_COLOR_MODE)!!
+    override fun getMetricsCategory(): Int = MetricsEvent.AEONLAB
+}
 
-        ringColorPref = findPreference(KEY_RING_COLOR)!!
-        musicColorPref = findPreference(KEY_MUSIC_CUSTOM_COLOR)!!
+private const val KEY_ENABLED = "cutout_progress_enabled"
+private const val COLOR_MODE_CUSTOM = 2
+private const val MUSIC_COLOR_MODE_CUSTOM = 3
 
-        finishStylePref = findPreference(KEY_FINISH_STYLE)!!
-        easingPref = findPreference(KEY_EASING)!!
-        pctPosPref = findPreference(KEY_PERCENT_POSITION)!!
-        fnamePosPref = findPreference(KEY_FILENAME_POSITION)!!
-        fnameTruncPref = findPreference(KEY_FILENAME_TRUNCATE)!!
+private const val KEY_RING_COLOR_MODE = "cutout_progress_ring_color_mode"
+private const val KEY_RING_COLOR = "cutout_progress_ring_color"
+private const val KEY_MUSIC_COLOR_MODE = "cutout_progress_music_color_mode"
+private const val KEY_MUSIC_CUSTOM_COLOR = "cutout_progress_music_custom_color"
 
-        syncListPreferences()
+/** The main page opens its subpages only while the ring is on, and so does search. */
+private fun subpageIndexProvider(xmlRes: Int): BaseSearchIndexProvider =
+    object : BaseSearchIndexProvider(xmlRes) {
+        override fun isPageSearchEnabled(context: Context): Boolean =
+            Settings.Secure.getInt(context.contentResolver, KEY_ENABLED, 0) != 0
+    }
 
-        val storedMode = readSecureInt(KEY_RING_COLOR_MODE, COLOR_MODE_ACCENT)
-        ringColorModePref.value = storedMode.toString()
-        updateColorPickerVisibility(storedMode, KEY_RING_COLOR_MODE)
+/** A color picker shown only while its list is set to [customMode]. */
+class CustomColor(val modeKey: String, val colorKey: String, val customMode: Int)
 
-        val storedMusicMode = readSecureInt(KEY_MUSIC_COLOR_MODE, MUSIC_COLOR_MODE_ALBUM_ICON)
-        musicColorModePref.value = storedMusicMode.toString()
-        updateColorPickerVisibility(storedMusicMode, KEY_MUSIC_COLOR_MODE)
+/** A cutout progress subpage, whose lists are stored as integers in Settings.Secure. */
+abstract class CutoutProgressPage(
+    private val xmlRes: Int,
+    // List keys with the value assumed while nothing is stored
+    private val listDefaults: Map<String, Int>,
+    private val customColor: CustomColor? = null,
+) : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListener {
 
-        ringColorModePref.onPreferenceChangeListener = this
-        musicColorModePref.onPreferenceChangeListener = this
+    override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+        addPreferencesFromResource(xmlRes)
 
-        finishStylePref.onPreferenceChangeListener = this
-        easingPref.onPreferenceChangeListener = this
-        pctPosPref.onPreferenceChangeListener = this
-        fnamePosPref.onPreferenceChangeListener = this
-        fnameTruncPref.onPreferenceChangeListener = this
+        listDefaults.forEach { (key, default) ->
+            val pref = findPreference<ListPreference>(key)!!
+            val value = readSecureInt(key, default)
+            pref.value = value.toString()
+            pref.onPreferenceChangeListener = this
+            updateColorPickerVisibility(key, value)
+        }
     }
 
     override fun onPreferenceChange(preference: Preference, newValue: Any): Boolean {
         val intValue = (newValue as? String)?.toIntOrNull() ?: return false
 
-        if (preference.key == KEY_RING_COLOR_MODE || preference.key == KEY_MUSIC_COLOR_MODE) {
-            writeSecureInt(preference.key, intValue)
-            updateColorPickerVisibility(intValue, preference.key)
-            return true
-        }
-
         writeSecureInt(preference.key, intValue)
+        updateColorPickerVisibility(preference.key, intValue)
         return true
     }
 
-    private fun updateColorPickerVisibility(mode: Int, key: String) {
-        when (key) {
-            KEY_RING_COLOR_MODE -> ringColorPref.isVisible = (mode == COLOR_MODE_CUSTOM)
-            KEY_MUSIC_COLOR_MODE -> musicColorPref.isVisible = (mode == MUSIC_COLOR_MODE_CUSTOM)
-        }
-    }
-
-    private fun syncListPreferences() {
-        listOf(
-            finishStylePref to 0,
-            easingPref to 0,
-            pctPosPref to 0,
-            fnamePosPref to 4,
-            fnameTruncPref to 0
-        ).forEach { (pref, default) ->
-            pref.value = readSecureInt(pref.key, default).toString()
-        }
+    private fun updateColorPickerVisibility(key: String, mode: Int) {
+        val color = customColor?.takeIf { it.modeKey == key } ?: return
+        findPreference<Preference>(color.colorKey)!!.isVisible = mode == color.customMode
     }
 
     private fun readSecureInt(key: String, default: Int): Int =
@@ -145,4 +103,50 @@ class CutoutProgressSettingsFragment : SettingsPreferenceFragment(),
     }
 
     override fun getMetricsCategory(): Int = MetricsEvent.AEONLAB
+}
+
+@SearchIndexable
+class CutoutProgressContentFragment : CutoutProgressPage(
+    R.xml.cutout_progress_content,
+    mapOf(KEY_MUSIC_COLOR_MODE to 0),
+    CustomColor(KEY_MUSIC_COLOR_MODE, KEY_MUSIC_CUSTOM_COLOR, MUSIC_COLOR_MODE_CUSTOM),
+) {
+    companion object {
+        @JvmField
+        val SEARCH_INDEX_DATA_PROVIDER =
+            subpageIndexProvider(R.xml.cutout_progress_content)
+    }
+}
+
+@SearchIndexable
+class CutoutProgressAppearanceFragment : CutoutProgressPage(
+    R.xml.cutout_progress_appearance,
+    mapOf(
+        KEY_RING_COLOR_MODE to 0,
+        "cutout_progress_finish_style" to 0,
+        "cutout_progress_easing" to 0,
+    ),
+    CustomColor(KEY_RING_COLOR_MODE, KEY_RING_COLOR, COLOR_MODE_CUSTOM),
+) {
+    companion object {
+        @JvmField
+        val SEARCH_INDEX_DATA_PROVIDER =
+            subpageIndexProvider(R.xml.cutout_progress_appearance)
+    }
+}
+
+@SearchIndexable
+class CutoutProgressTextFragment : CutoutProgressPage(
+    R.xml.cutout_progress_text,
+    mapOf(
+        "cutout_progress_percent_position" to 0,
+        "cutout_progress_filename_position" to 4,
+        "cutout_progress_filename_truncate" to 0,
+    ),
+) {
+    companion object {
+        @JvmField
+        val SEARCH_INDEX_DATA_PROVIDER =
+            subpageIndexProvider(R.xml.cutout_progress_text)
+    }
 }

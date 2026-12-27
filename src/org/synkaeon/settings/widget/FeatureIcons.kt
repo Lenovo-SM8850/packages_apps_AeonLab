@@ -82,6 +82,9 @@ internal fun featureIcon(key: String?): ImageVector = when (key) {
     null -> Icons.Rounded.WbSunny
     // Status bar
     "cutout_progress_enabled" -> Icons.Rounded.DataUsage
+    "cutout_progress_page_content" -> Icons.Rounded.DataUsage
+    "cutout_progress_page_appearance" -> Icons.Rounded.Palette
+    "cutout_progress_page_text" -> Icons.Rounded.TextFields
     "network_traffic_enabled" -> Icons.Rounded.SwapVert
     "dynamic_bar_settings" -> Icons.Rounded.NotificationsActive
     "dynamic_island_appearance" -> Icons.Rounded.CallToAction
