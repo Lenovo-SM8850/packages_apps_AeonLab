@@ -60,31 +60,6 @@
             android:title="@string/disable_flash_sms_title"
             android:summary="@string/disable_flash_sms_summary"
             android:defaultValue="false"/>
-
-        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
-            android:key="screenshot_clipboard_only"
-            android:title="@string/screenshot_clipboard_only_title"
-            android:summary="@string/screenshot_clipboard_only_summary"
-            android:defaultValue="false" />
-
-        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
-            android:key="hide_status_bar_in_screenshot"
-            android:title="@string/hide_status_bar_in_screenshot_title"
-            android:summary="@string/hide_status_bar_in_screenshot_summary"
-            android:defaultValue="false" />
-
-    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
-
-    <org.synkaeon.settings.preferences.SectionPreferenceCategory
-        android:key="miscellaneous_developer_options_category"
-        android:title="@string/miscellaneous_developer_options_category">
-
-        <org.synkaeon.settings.preferences.GlobalSettingSwitchPreference
-            android:key="screenshot_flash_enabled"
-            android:title="@string/miscellaneous_screenshot_flash_title"
-            android:summary="@string/miscellaneous_screenshot_flash_summary"
-            android:defaultValue="true" />
-
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
 </PreferenceScreen>
