@@ -115,12 +115,6 @@
             android:summary="@string/screenshot_clipboard_only_summary"
             android:defaultValue="false" />
 
-        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
-            android:key="show_clipboard_overlay"
-            android:title="@string/show_clipboard_overlay_title"
-            android:summary="@string/show_clipboard_overlay_summary"
-            android:defaultValue="true" />
-
         <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
             android:key="hide_status_bar_in_screenshot"
             android:title="@string/hide_status_bar_in_screenshot_title"
@@ -132,12 +126,6 @@
     <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="miscellaneous_developer_options_category"
         android:title="@string/miscellaneous_developer_options_category">
-
-        <org.synkaeon.settings.preferences.GlobalSettingSwitchPreference
-            android:key="no_storage_restrict"
-            android:title="@string/no_storage_restrict_title"
-            android:summary="@string/no_storage_restrict_summary"
-            android:defaultValue="false" />
 
         <!--<org.synkaeon.settings.preferences.SystemSettingSwitchPreference
             android:key="block_wallpaper_dimming"
