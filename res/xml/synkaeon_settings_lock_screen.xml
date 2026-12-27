@@ -245,17 +245,4 @@
 
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <org.synkaeon.settings.preferences.SectionPreferenceCategory
-        android:key="lock_screen_power_menu_category"
-        android:title="@string/power_menu_title">
-
-        <!-- Hide power menu on secure lock screen -->
-        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
-            android:key="lockscreen_enable_power_menu"
-            android:title="@string/power_menu_lock_screen_secure_title"
-            android:summary="@string/power_menu_lock_screen_secure_summary"
-            android:defaultValue="true" />
-
-    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
-
 </PreferenceScreen>

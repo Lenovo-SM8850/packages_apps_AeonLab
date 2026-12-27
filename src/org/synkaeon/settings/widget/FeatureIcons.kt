@@ -42,7 +42,6 @@ import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.rounded.Power
-import androidx.compose.material.icons.rounded.PowerSettingsNew
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.SignalCellularAlt
 import androidx.compose.material.icons.rounded.Style
@@ -118,7 +117,6 @@ internal fun featureIcon(key: String?): ImageVector = when (key) {
     "boot_animation" -> Icons.Rounded.PlayCircle
     "wallpaper_settings" -> Icons.Rounded.Wallpaper
     // Power menu and miscellaneous
-    "power_menu_actions" -> Icons.Rounded.PowerSettingsNew
     "smart_pixel_filter_enabled" -> Icons.Rounded.Grain
     else -> Icons.Rounded.Tune
 }
