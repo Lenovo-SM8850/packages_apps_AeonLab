@@ -15,11 +15,13 @@
 
         <com.android.settingslib.widget.SelectorWithWidgetPreference
             android:key="dynamic_island_choice_off"
+            settings:searchable="false"
             android:title="@string/gesture_setting_off"
             android:persistent="false" />
 
         <com.android.settingslib.widget.SelectorWithWidgetPreference
             android:key="dynamic_island_choice_island"
+            settings:searchable="false"
             android:title="@string/status_bar_dynamic_island_title"
             android:summary="@string/status_bar_dynamic_island_summary"
             android:persistent="false" />
@@ -66,6 +68,7 @@
         <!-- Same key as the media seek bar style in Quick settings -->
         <org.synkaeon.settings.preferences.MediaSeekBarStylePreference
             android:key="media_waveform_seekbar"
+            settings:searchable="false"
             android:title="@string/media_seekbar_style_title"
             android:summary="%s"
             android:entries="@array/media_seekbar_style_entries"
@@ -220,10 +223,12 @@
 
     <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="dynamic_island_footer_category"
+        settings:searchable="false"
         android:title="@string/dynamic_island_footer_title">
 
         <com.android.settingslib.widget.FooterPreference
             android:key="dynamic_island_footer"
+            settings:searchable="false"
             android:title="@string/dynamic_island_intro"
             android:icon="@drawable/ic_info"
             android:selectable="false" />

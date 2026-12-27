@@ -26,8 +26,11 @@ import com.android.internal.logging.nano.MetricsProto
 
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
+import com.android.settings.search.BaseSearchIndexProvider
+import com.android.settingslib.search.SearchIndexable
 import com.android.settingslib.widget.SelectorWithWidgetPreference
 
+@SearchIndexable
 class DynamicIslandSettings : SettingsPreferenceFragment() {
 
     override fun onCreate(icicle: Bundle?) {
@@ -74,8 +77,10 @@ class DynamicIslandSettings : SettingsPreferenceFragment() {
     override fun getMetricsCategory(): Int = MetricsProto.MetricsEvent.VIEW_UNKNOWN
 
     companion object {
+        private const val KEY_PAGE = "dynamic_island_settings"
         private const val KEY_CHOICE_BAR = "dynamic_island_choice_bar"
         private const val KEY_BAR_CATEGORY = "dynamic_bar_settings_category"
+        private const val KEY_BAR_SETTINGS = "dynamic_bar_settings"
         private const val KEY_FOOTER_CATEGORY = "dynamic_island_footer_category"
         private const val KEY_STOPWATCH = "status_bar_dynamic_island_stopwatch"
         private const val KEY_TIMER = "status_bar_dynamic_island_timer"
@@ -99,5 +104,23 @@ class DynamicIslandSettings : SettingsPreferenceFragment() {
             Settings.System.getIntForUser(
                 context.contentResolver, KEY_STOPWATCH, 1, UserHandle.USER_CURRENT
             ) != 0
+
+        @JvmField
+        val SEARCH_INDEX_DATA_PROVIDER =
+            object : BaseSearchIndexProvider(R.xml.dynamic_island_settings) {
+                override fun getNonIndexableKeys(context: Context): List<String> {
+                    val keys = super.getNonIndexableKeys(context).toMutableList()
+                    val picked = DynamicIslandChoice.get(context)
+                    if (picked != DynamicIslandChoice.ISLAND) {
+                        val shown = setOf(KEY_PAGE, KEY_CHOICE_BAR, KEY_BAR_SETTINGS)
+                        keys += getNonIndexableKeysFromXml(
+                            context, R.xml.dynamic_island_settings, true /* suppressAllPage */
+                        ).filterNot { it in shown }
+                    }
+                    if (picked != DynamicIslandChoice.BAR) keys.add(KEY_BAR_SETTINGS)
+                    if (isStopwatchOn(context)) keys.add(KEY_TIMER)
+                    return keys
+                }
+            }
     }
 }

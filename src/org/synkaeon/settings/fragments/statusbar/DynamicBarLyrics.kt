@@ -7,6 +7,7 @@ package org.synkaeon.settings.fragments.statusbar
 
 import android.app.ActivityOptions
 import android.app.PendingIntent
+import android.content.Context
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -20,7 +21,10 @@ import androidx.preference.Preference
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
+import com.android.settings.search.BaseSearchIndexProvider
+import com.android.settingslib.search.SearchIndexable
 
+@SearchIndexable
 class DynamicBarLyrics : SettingsPreferenceFragment() {
 
     private var language = LANGUAGE_ORIGINAL
@@ -122,5 +126,11 @@ class DynamicBarLyrics : SettingsPreferenceFragment() {
         private const val KEY_TRANSLATE_TO = Settings.Secure.AX_DYNAMIC_BAR_LYRICS_TRANSLATE_TO
         private const val LANGUAGE_ORIGINAL = 0
         private const val LANGUAGE_TRANSLATED = 2
+
+        @JvmField
+        val SEARCH_INDEX_DATA_PROVIDER = object : BaseSearchIndexProvider(R.xml.dynamic_bar_lyrics) {
+            override fun isPageSearchEnabled(context: Context): Boolean =
+                DynamicIslandChoice.get(context) == DynamicIslandChoice.BAR
+        }
     }
 }

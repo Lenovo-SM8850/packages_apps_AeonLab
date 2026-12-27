@@ -16,6 +16,7 @@
 -->
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
+    android:key="dynamic_bar_page"
     android:title="@string/dynamic_bar">
 
     <com.android.settingslib.widget.LayoutPreference
@@ -230,10 +231,12 @@
 
     <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="dynamic_bar_footer_category"
+        settings:searchable="false"
         android:title="@string/dynamic_bar_footer_title">
 
         <com.android.settingslib.widget.FooterPreference
             android:key="dynamic_bar_footer"
+            settings:searchable="false"
             android:title="@string/dynamic_bar_footer_body"
             android:icon="@drawable/ic_info"
             android:selectable="false" />

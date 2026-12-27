@@ -8,12 +8,14 @@ package org.synkaeon.settings.fragments.statusbar
 import android.content.ContentResolver
 import android.content.Context
 import android.database.ContentObserver
+import android.hardware.display.DisplayManager
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.UserHandle
 import android.provider.Settings
+import android.view.Display
 import android.view.Surface
 import android.view.WindowManager
 import androidx.preference.Preference
@@ -21,9 +23,12 @@ import androidx.preference.SwitchPreferenceCompat
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
+import com.android.settings.search.BaseSearchIndexProvider
+import com.android.settingslib.search.SearchIndexable
 import org.synkaeon.settings.utils.DeviceUtils
 import org.json.JSONArray
 
+@SearchIndexable
 class DynamicBar : SettingsPreferenceFragment() {
 
     private val resolver: ContentResolver
@@ -217,6 +222,24 @@ class DynamicBar : SettingsPreferenceFragment() {
             val center = if (sideways) rect.exactCenterY() else rect.exactCenterX()
             val size = if (sideways) rect.height() else rect.width()
             return edge > 0 && center / edge in 0.35f..0.65f && size <= edge * 0.4f
+        }
+
+        @JvmField
+        val SEARCH_INDEX_DATA_PROVIDER = object : BaseSearchIndexProvider(R.xml.dynamic_bar) {
+            override fun isPageSearchEnabled(context: Context): Boolean =
+                DynamicIslandChoice.get(context) == DynamicIslandChoice.BAR
+
+            override fun getNonIndexableKeys(context: Context): List<String> {
+                val keys = super.getNonIndexableKeys(context).toMutableList()
+                if (!DeviceUtils.hasVibrator(context)) keys.add(SETTINGS_KEY_HAPTICS)
+                // The context of the search provider has no display of its own.
+                val display = context.getSystemService(DisplayManager::class.java)
+                    ?.getDisplay(Display.DEFAULT_DISPLAY)
+                if (display == null || !hasCenterCutout(context.createDisplayContext(display))) {
+                    keys.add(SETTINGS_KEY_CENTER_ISLAND)
+                }
+                return keys
+            }
         }
 
         @JvmStatic
