@@ -15,8 +15,8 @@
  */
 package org.synkaeon.settings.fragments.themes;
 
-import android.content.Context;
 import android.os.Bundle;
+import android.os.SystemProperties;
 
 import androidx.preference.Preference;
 
@@ -26,7 +26,6 @@ import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
-import org.synkaeon.settings.preferences.CustomSeekBarPreference;
 import org.synkaeon.settings.utils.SystemUtils;
 
 @SearchIndexable
@@ -80,9 +79,12 @@ public class Wallpaper extends SettingsPreferenceFragment
         mDimLvlPref = findPreference("persist.sys.wallpaper.dim_level");
         mDimLvlPref.setOnPreferenceChangeListener(this);
         
-        updateEffectDependencies();
-        updateBlurDependencies();
-        updateDimDependencies();
+        updateEffectDependencies(
+                SystemProperties.getInt("persist.sys.wallpaper.effect_type", 0));
+        updateBlurDependencies(
+                SystemProperties.getInt("persist.sys.wallpaper.blur_enabled", 0));
+        updateDimDependencies(
+                SystemProperties.getInt("persist.sys.wallpaper.dim_enabled", 0));
     }
     
     public boolean onPreferenceChange(Preference preference, Object newValue) {
@@ -97,24 +99,12 @@ public class Wallpaper extends SettingsPreferenceFragment
                 || preference == mDimPref 
                 || preference == mDimLvlPref) {
             
-            if (preference == mDimLvlPref) {
-                android.os.SystemProperties.set("persist.sys.wallpaper.dim_level", newValue.toString());
-            } else if (preference == mSaturationPref) {
-                android.os.SystemProperties.set("persist.sys.wallpaper.saturation_level", newValue.toString());
-            } else if (preference == mPixelationPref) {
-                android.os.SystemProperties.set("persist.sys.wallpaper.pixelation_size", newValue.toString());
-            } else if (preference == mVignettePref) {
-                android.os.SystemProperties.set("persist.sys.wallpaper.vignette_intensity", newValue.toString());
-            } else if (preference == mPosterizePref) {
-                android.os.SystemProperties.set("persist.sys.wallpaper.posterize_levels", newValue.toString());
-            }
-            
             if (preference == mEffectTypePref) {
-                updateEffectDependencies();
+                updateEffectDependencies(Integer.parseInt((String) newValue));
             } else if (preference == mBlurWpPref) {
-                updateBlurDependencies();
+                updateBlurDependencies(Integer.parseInt((String) newValue));
             } else if (preference == mDimPref) {
-                updateDimDependencies();
+                updateDimDependencies(Integer.parseInt((String) newValue));
             }
             
             SystemUtils.showSystemUiRestartDialog(getContext());
@@ -123,8 +113,7 @@ public class Wallpaper extends SettingsPreferenceFragment
         return false;
     }
     
-    private void updateEffectDependencies() {
-        int effectType = android.os.SystemProperties.getInt("persist.sys.wallpaper.effect_type", 0);
+    private void updateEffectDependencies(int effectType) {
         mEffectTargetPref.setVisible(effectType > 0);
         mVignettePref.setVisible(effectType == 3);
         mPixelationPref.setVisible(effectType == 4);
@@ -132,13 +121,11 @@ public class Wallpaper extends SettingsPreferenceFragment
         mPosterizePref.setVisible(effectType == 11);
     }
     
-    private void updateBlurDependencies() {
-        int blurEnabled = android.os.SystemProperties.getInt("persist.sys.wallpaper.blur_enabled", 0);
+    private void updateBlurDependencies(int blurEnabled) {
         mBlurWpStylePref.setVisible(blurEnabled > 0);
     }
     
-    private void updateDimDependencies() {
-        int dimEnabled = android.os.SystemProperties.getInt("persist.sys.wallpaper.dim_enabled", 0);
+    private void updateDimDependencies(int dimEnabled) {
         mDimLvlPref.setVisible(dimEnabled > 0);
     }
     
