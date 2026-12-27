@@ -150,6 +150,11 @@ public class CustomSeekBarPreference extends SliderPreference {
         updateSummaryNow();
     }
 
+    public void setUnits(@Nullable String units) {
+        mUnits = units;
+        updateSummaryNow();
+    }
+
     /** Shows the default of an absent setting without storing it. */
     @Override
     protected void onSetInitialValue(@Nullable Object defaultValue) {
