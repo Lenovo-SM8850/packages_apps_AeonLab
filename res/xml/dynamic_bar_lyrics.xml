@@ -37,10 +37,4 @@
         android:summary="@string/dynamic_bar_lyrics_keep_screen_on_summary"
         android:defaultValue="false" />
 
-    <EditTextPreference
-        android:key="ax_dynamic_bar_lyrics_sources"
-        android:title="@string/dynamic_bar_lyrics_sources"
-        android:dialogMessage="@string/dynamic_bar_lyrics_sources_message"
-        android:persistent="false" />
-
 </PreferenceScreen>

@@ -73,12 +73,6 @@
             android:defaultValue="0" />
 
         <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
-            android:key="status_bar_dynamic_island_lyrics"
-            android:title="@string/dynamic_island_lyrics_title"
-            android:summary="@string/dynamic_island_lyrics_summary"
-            android:defaultValue="false" />
-
-        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
             android:key="status_bar_dynamic_island_calls"
             android:title="@string/dynamic_island_calls_title"
             android:summary="@string/dynamic_island_calls_summary"

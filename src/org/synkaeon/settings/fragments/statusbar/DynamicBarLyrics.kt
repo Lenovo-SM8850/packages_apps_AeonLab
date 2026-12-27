@@ -15,7 +15,6 @@ import android.provider.Settings
 import android.util.Log
 import android.view.translation.TranslationManager
 import java.util.Locale
-import androidx.preference.EditTextPreference
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import com.android.internal.logging.nano.MetricsProto
@@ -33,7 +32,6 @@ class DynamicBarLyrics : SettingsPreferenceFragment() {
         setupLanguage()
         setupTranslateTo()
         setupDeviceLanguages()
-        setupSources()
     }
 
     // The translation service's own screen, where its languages are downloaded.
@@ -114,33 +112,6 @@ class DynamicBarLyrics : SettingsPreferenceFragment() {
             translated && languagesIntent != null
     }
 
-    private fun setupSources() {
-        val pref = findPreference<EditTextPreference>(KEY_SOURCES) ?: return
-        val resolver = requireContext().contentResolver
-        val current = Settings.Secure.getStringForUser(
-            resolver, KEY_SOURCES, UserHandle.USER_CURRENT
-        ).orEmpty()
-        pref.text = current
-        updateSourcesSummary(pref, current)
-        pref.setOnPreferenceChangeListener { _, newValue ->
-            val sources = (newValue as String).split(';', '\n')
-                .map { it.trim() }
-                .filter { it.startsWith("https://", ignoreCase = true) }
-                .distinct()
-                .joinToString(";")
-            Settings.Secure.putStringForUser(resolver, KEY_SOURCES, sources, UserHandle.USER_CURRENT)
-            pref.text = sources
-            updateSourcesSummary(pref, sources)
-            false
-        }
-    }
-
-    private fun updateSourcesSummary(pref: Preference, sources: String) {
-        pref.summary = sources.replace(";", "\n").ifEmpty {
-            getString(R.string.dynamic_bar_lyrics_sources_none)
-        }
-    }
-
     override fun getMetricsCategory(): Int = MetricsProto.MetricsEvent.AEONLAB
 
     companion object {
@@ -148,7 +119,6 @@ class DynamicBarLyrics : SettingsPreferenceFragment() {
         private const val KEY_DEVICE_LANGUAGES = "dynamic_bar_lyrics_device_languages"
         private const val KEY_LANGUAGE = Settings.Secure.AX_DYNAMIC_BAR_LYRICS_LANGUAGE
         private const val KEY_ONLINE = Settings.Secure.AX_DYNAMIC_BAR_LYRICS_ONLINE_TRANSLATION
-        private const val KEY_SOURCES = Settings.Secure.AX_DYNAMIC_BAR_LYRICS_SOURCES
         private const val KEY_TRANSLATE_TO = Settings.Secure.AX_DYNAMIC_BAR_LYRICS_TRANSLATE_TO
         private const val LANGUAGE_ORIGINAL = 0
         private const val LANGUAGE_TRANSLATED = 2

@@ -83,6 +83,7 @@ internal fun featureIcon(key: String?): ImageVector = when (key) {
     "network_traffic_enabled" -> Icons.Rounded.SwapVert
     "dynamic_bar_settings" -> Icons.Rounded.NotificationsActive
     "dynamic_island_appearance" -> Icons.Rounded.CallToAction
+    "status_bar_lyrics" -> Icons.Rounded.Lyrics
     "signal_icons" -> Icons.Rounded.SignalCellularAlt
     "wifi_icons" -> Icons.Rounded.Wifi
     "clock" -> Icons.Rounded.AccessTime
