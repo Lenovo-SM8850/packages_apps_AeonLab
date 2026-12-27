@@ -20,6 +20,7 @@ import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BatteryChargingFull
 import androidx.compose.material.icons.rounded.BatteryFull
+import androidx.compose.material.icons.rounded.CallToAction
 import androidx.compose.material.icons.rounded.DataUsage
 import androidx.compose.material.icons.rounded.EmojiEmotions
 import androidx.compose.material.icons.rounded.Favorite
@@ -81,6 +82,7 @@ internal fun featureIcon(key: String?): ImageVector = when (key) {
     "cutout_progress_enabled" -> Icons.Rounded.DataUsage
     "network_traffic_enabled" -> Icons.Rounded.SwapVert
     "dynamic_bar_settings" -> Icons.Rounded.NotificationsActive
+    "dynamic_island_appearance" -> Icons.Rounded.CallToAction
     "signal_icons" -> Icons.Rounded.SignalCellularAlt
     "wifi_icons" -> Icons.Rounded.Wifi
     "clock" -> Icons.Rounded.AccessTime

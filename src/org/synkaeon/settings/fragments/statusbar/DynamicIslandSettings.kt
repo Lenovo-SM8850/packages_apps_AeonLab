@@ -15,7 +15,10 @@
  */
 package org.synkaeon.settings.fragments.statusbar
 
+import android.content.Context
 import android.os.Bundle
+import android.os.UserHandle
+import android.provider.Settings
 
 import androidx.preference.Preference
 
@@ -37,6 +40,12 @@ class DynamicIslandSettings : SettingsPreferenceFragment() {
                 updateChoice()
             }
         }
+
+        findPreference<Preference>(KEY_STOPWATCH)?.setOnPreferenceChangeListener { _, newValue ->
+            updateTimer(newValue as Boolean)
+            true
+        }
+        updateTimer(isStopwatchOn(requireContext()))
     }
 
     override fun onResume() {
@@ -57,12 +66,19 @@ class DynamicIslandSettings : SettingsPreferenceFragment() {
             picked != DynamicIslandChoice.BAR
     }
 
+    // The stopwatch card shows the timers too, so SystemUI ignores the timer switch while it is on.
+    private fun updateTimer(stopwatchOn: Boolean) {
+        findPreference<Preference>(KEY_TIMER)?.isVisible = !stopwatchOn
+    }
+
     override fun getMetricsCategory(): Int = MetricsProto.MetricsEvent.VIEW_UNKNOWN
 
     companion object {
         private const val KEY_CHOICE_BAR = "dynamic_island_choice_bar"
         private const val KEY_BAR_CATEGORY = "dynamic_bar_settings_category"
         private const val KEY_FOOTER_CATEGORY = "dynamic_island_footer_category"
+        private const val KEY_STOPWATCH = "status_bar_dynamic_island_stopwatch"
+        private const val KEY_TIMER = "status_bar_dynamic_island_timer"
 
         private val CHOICES = mapOf(
             "dynamic_island_choice_off" to DynamicIslandChoice.OFF,
@@ -71,9 +87,17 @@ class DynamicIslandSettings : SettingsPreferenceFragment() {
         )
 
         private val ISLAND_CATEGORIES = listOf(
-            "dynamic_island_customization_category",
-            "dynamic_island_cards_category",
-            "dynamic_island_features_category",
+            "dynamic_island_appearance_category",
+            "dynamic_island_media_category",
+            "dynamic_island_clock_category",
+            "dynamic_island_connectivity_category",
+            "dynamic_island_notifications_category",
+            "dynamic_island_system_category",
         )
+
+        private fun isStopwatchOn(context: Context): Boolean =
+            Settings.System.getIntForUser(
+                context.contentResolver, KEY_STOPWATCH, 1, UserHandle.USER_CURRENT
+            ) != 0
     }
 }

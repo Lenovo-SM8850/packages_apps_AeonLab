@@ -1933,6 +1933,10 @@
     <string name="dynamic_island_footer_title">About Dynamic Island</string>
     <string name="dynamic_island_intro">Turn on Dynamic island and choose the features you want in the centered chip.</string>
     <string name="dynamic_island_features_title">Features</string>
+    <string name="dynamic_island_appearance_summary">Size, position, spacing, background and animation</string>
+    <string name="dynamic_island_media_category_title">Media &amp; calls</string>
+    <string name="dynamic_island_connectivity_category_title">Connectivity</string>
+    <string name="dynamic_island_notifications_category_title">Notifications &amp; activities</string>
     <string name="dynamic_island_media_controls_title">Media controls</string>
     <string name="dynamic_island_media_controls_summary">Show playback controls and artwork in the island</string>
     <string name="dynamic_island_screen_recording_title">Screen recording</string>
@@ -1951,8 +1955,8 @@
     <string name="dynamic_island_calls_summary">Show incoming and ongoing calls in the island</string>
     <string name="dynamic_island_flashlight_title">Flashlight</string>
     <string name="dynamic_island_flashlight_summary">Show flashlight status in the island when it is enabled</string>
-    <string name="dynamic_island_stopwatch_title">Stopwatch</string>
-    <string name="dynamic_island_stopwatch_summary">Show stopwatch progress and controls in the island</string>
+    <string name="dynamic_island_stopwatch_title">Stopwatch and timer</string>
+    <string name="dynamic_island_stopwatch_summary">Show stopwatch and timer progress and controls in the island</string>
     <string name="dynamic_island_live_updates_title">Live updates</string>
     <string name="dynamic_island_live_updates_summary">Show apps\u2019 live updates, like timers, navigation and deliveries, in the island</string>
     <string name="dynamic_island_live_scores_title">Live scores</string>
