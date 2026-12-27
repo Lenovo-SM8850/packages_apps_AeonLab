@@ -7,7 +7,6 @@ package org.synkaeon.settings.fragments.themes;
 
 import android.content.ContentResolver;
 import android.content.Context;
-import android.hardware.fingerprint.FingerprintManager;
 import android.os.Bundle;
 import android.os.SystemProperties;
 import android.os.UserHandle;
@@ -97,10 +96,7 @@ public class Themes extends TilePageFragment {
         mAnimationsCategory = findPreference(KEY_ANIMATIONS_CATEGORY);
         mUdfpsAnimation = findPreference(KEY_UDFPS_ANIMATION);
 
-        FingerprintManager fingerprintManager = (FingerprintManager)
-                getActivity().getSystemService(Context.FINGERPRINT_SERVICE);
-
-        if (fingerprintManager == null || !fingerprintManager.isHardwareDetected()) {
+        if (!DeviceUtils.hasUdfps(context)) {
             mIconsCategory.removePreference(mUdfpsIcon);
             mAnimationsCategory.removePreference(mUdfpsAnimation);
         } else {
@@ -184,10 +180,7 @@ public class Themes extends TilePageFragment {
                 public List<String> getNonIndexableKeys(Context context) {
                     List<String> keys = super.getNonIndexableKeys(context);
 
-                    FingerprintManager fingerprintManager = (FingerprintManager)
-                            context.getSystemService(Context.FINGERPRINT_SERVICE);
-
-                    if (fingerprintManager == null || !fingerprintManager.isHardwareDetected()) {
+                    if (!DeviceUtils.hasUdfps(context)) {
                         keys.add(KEY_UDFPS_ICON);
                         keys.add(KEY_UDFPS_ANIMATION);
                     } else {

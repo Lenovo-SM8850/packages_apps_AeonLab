@@ -9,6 +9,7 @@ import android.bluetooth.BluetoothManager;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.hardware.fingerprint.FingerprintManager;
+import android.hardware.fingerprint.FingerprintSensorPropertiesInternal;
 import android.graphics.Point;
 import android.graphics.Rect;
 import android.os.Vibrator;
@@ -72,5 +73,19 @@ public class DeviceUtils {
             return false;
         }
         return true;
+    }
+
+    /* returns whether the device has an under-display fingerprint sensor. */
+    public static boolean hasUdfps(Context context) {
+        FingerprintManager fp = context.getSystemService(FingerprintManager.class);
+        if (fp == null) {
+            return false;
+        }
+        for (FingerprintSensorPropertiesInternal props : fp.getSensorPropertiesInternal()) {
+            if (props.isAnyUdfpsType()) {
+                return true;
+            }
+        }
+        return false;
     }
 }
