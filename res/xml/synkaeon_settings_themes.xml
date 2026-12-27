@@ -145,22 +145,4 @@
 
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <org.synkaeon.settings.preferences.SectionPreferenceCategory
-        android:key="themes_audio_category"
-        android:title="@string/themes_audio_category">
-
-        <!-- Lock sound -->
-        <org.synkaeon.settings.preferences.SoundPickerPreference
-            android:key="lock_sound"
-            android:title="@string/themes_lock_sound_title"
-            android:defaultValue="/product/media/audio/ui/Lock.ogg" />
-
-        <!-- Unlock sound -->
-        <org.synkaeon.settings.preferences.SoundPickerPreference
-            android:key="unlock_sound"
-            android:title="@string/themes_unlock_sound_title"
-            android:defaultValue="/product/media/audio/ui/Unlock.ogg" />
-
-    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
-
 </PreferenceScreen>

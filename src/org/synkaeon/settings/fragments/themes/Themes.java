@@ -29,7 +29,6 @@ import java.util.List;
 import org.synkaeon.settings.fragments.TilePageFragment;
 import org.synkaeon.settings.fragments.themes.fonts.EmojiController;
 import org.synkaeon.settings.fragments.themes.fonts.FontController;
-import org.synkaeon.settings.preferences.SoundPickerPreference;
 import org.synkaeon.settings.preferences.SystemPropertySwitchPreference;
 import org.synkaeon.settings.utils.DeviceUtils;
 import org.synkaeon.settings.utils.PreferenceUtils;
@@ -44,19 +43,15 @@ public class Themes extends TilePageFragment {
     private static final String KEY_EMOJI = "persist.sys.ax_emoji_style";
     private static final String KEY_FONT = "system_font";
     private static final String KEY_ICONS_CATEGORY = "themes_icons_category";
-    private static final String KEY_LOCK_SOUND = "lock_sound";
     private static final String KEY_NAVBAR_ICONS = "android.theme.customization.navbar";
     private static final String KEY_UDFPS_ANIMATION = "udfps_animation";
     private static final String KEY_UDFPS_ICON = "udfps_icon";
-    private static final String KEY_UNLOCK_SOUND = "unlock_sound";
 
     private Preference mNavbarIcons;
     private Preference mUdfpsAnimation;
     private Preference mUdfpsIcon;
     private PreferenceCategory mAnimationsCategory;
     private PreferenceCategory mIconsCategory;
-    private SoundPickerPreference mLockSound;
-    private SoundPickerPreference mUnlockSound;
     private SystemPropertySwitchPreference mSearchBar;
     private ThemeUtils mThemeUtils;
 
@@ -68,24 +63,6 @@ public class Themes extends TilePageFragment {
 
         final Context context = getContext();
         final PreferenceScreen prefScreen = getPreferenceScreen();
-
-        mLockSound = findPreference(KEY_LOCK_SOUND);
-        if (mLockSound != null) {
-            mLockSound.entries = getResources().getTextArray(R.array.themes_lock_unlock_sounds_entries);
-            mLockSound.entryValues = getResources().getTextArray(R.array.themes_lock_sounds_values);
-            mLockSound.settingKey = "lock_sound";
-            mLockSound.defaultValue = "/product/media/audio/ui/Lock.ogg";
-            mLockSound.applyConfig();
-        }
-
-        mUnlockSound = findPreference(KEY_UNLOCK_SOUND);
-        if (mUnlockSound != null) {
-            mUnlockSound.entries = getResources().getTextArray(R.array.themes_lock_unlock_sounds_entries);
-            mUnlockSound.entryValues = getResources().getTextArray(R.array.themes_unlock_sounds_values);
-            mUnlockSound.settingKey = "unlock_sound";
-            mUnlockSound.defaultValue = "/product/media/audio/ui/Unlock.ogg";
-            mUnlockSound.applyConfig();
-        }
 
         mIconsCategory = findPreference(KEY_ICONS_CATEGORY);
         mNavbarIcons = findPreference(KEY_NAVBAR_ICONS);
