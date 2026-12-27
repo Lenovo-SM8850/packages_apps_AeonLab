@@ -18,7 +18,7 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
-    android:title="@string/charging_animation_title">
+    android:title="@string/lock_screen_charging_effects_category">
 
     <!-- Enable/Disable -->
     <lineageos.preference.SystemSettingMainSwitchPreference
@@ -106,8 +106,10 @@
         android:key="charging_plug_animation_category"
         android:title="@string/charging_plug_animation_category_title">
 
-        <org.synkaeon.settings.preferences.SystemSettingListPreference
+        <!-- Drawn styles and theme store overlays; the fragment stores the choice -->
+        <ListPreference
             android:key="charging_plug_animation"
+            android:persistent="false"
             android:title="@string/charging_plug_animation_title"
             android:summary="%s"
             android:entries="@array/charging_plug_animation_entries"
@@ -123,6 +125,25 @@
                 android:targetPackage="com.crdroid.themestore"
                 android:targetClass="com.crdroid.themestore.charging.ChargingAnimationsActivity" />
         </org.synkaeon.settings.preferences.FeatureTilePreference>
+
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
+        android:key="charging_lockscreen_category"
+        android:title="@string/lock_screen_title">
+
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+            android:key="lock_screen_custom_clock_wobble_on_charge"
+            android:title="@string/lockscreen_custom_clock_wobble_on_charge_title"
+            android:summary="@string/lockscreen_custom_clock_wobble_on_charge_summary"
+            android:defaultValue="true" />
+
+        <!-- Charging stats -->
+        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
+            android:key="lockscreen_battery_info"
+            android:title="@string/lock_screen_charging_stats_title"
+            android:summary="@string/lock_screen_charging_stats_summary"
+            android:defaultValue="true" />
 
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 

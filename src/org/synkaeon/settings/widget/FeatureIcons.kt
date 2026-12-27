@@ -73,7 +73,7 @@ internal fun featureIcon(key: String?): ImageVector = when (key) {
     "edge_light_enabled" -> Icons.Rounded.Flare
     "ls_media_art_enabled" -> Icons.Rounded.Album
     "lockscreen_pulse_enabled" -> Icons.Rounded.GraphicEq
-    "charging_animation_enabled" -> Icons.Rounded.BatteryChargingFull
+    "charging_effects" -> Icons.Rounded.BatteryChargingFull
     "charging_plug_theme" -> Icons.Rounded.Power
     "lockscreen_custom_clock_style" -> Icons.Rounded.Watch
     "lockscreen_double_line_clock_link" -> Icons.Rounded.Schedule

@@ -37,6 +37,7 @@ import androidx.preference.Preference
 import androidx.preference.ListPreference
 import com.android.internal.logging.nano.MetricsProto
 import com.android.internal.util.synkaeon.VibrationUtils
+import com.android.internal.util.synkaeon.ThemeUtils
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.search.BaseSearchIndexProvider
@@ -100,6 +101,11 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
         private const val KEY_GLOW_INTENSITY = "charging_glow_intensity"
         private const val KEY_ARC_COUNT = "charging_arc_count"
         private const val KEY_PLUG = "charging_plug_animation"
+        private const val KEY_WOBBLE = "lock_screen_custom_clock_wobble_on_charge"
+        // Where the theme store puts its plug-in animations
+        private const val PLUG_THEME_CATEGORY =
+            "android.theme.customization.charging_animation"
+        private const val PLUG_THEME_TARGET = "com.android.systemui"
         private const val PREVIEW_RESTART_MS = 350L
         private const val PLUG_REPLAY_MS = 900L
 
@@ -159,6 +165,8 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
         plugAnimationPref = findPreference(KEY_PLUG)
 
         animationStylePref?.onPreferenceChangeListener = this
+        plugAnimationPref?.onPreferenceChangeListener = this
+        updatePlugChoices()
 
         updatePreferenceVisibility()
     }
@@ -227,7 +235,8 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
 
     private fun syncChips() {
         val group = styleChips ?: return
-        val current = if (plugMode) readInt(KEY_PLUG, PLUG_DEFAULT).coerceIn(0, 4)
+        // A theme has no chip
+        val current = if (plugMode) effectivePlugValue().toIntOrNull()?.coerceIn(0, 4)
         else readInt(KEY_STYLE, 0).coerceIn(0, 7)
         for (i in 0 until group.childCount) {
             val chip = group.getChildAt(i)
@@ -254,6 +263,10 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
             val style = readInt(KEY_PLUG, PLUG_DEFAULT)
             val view = plugStyleView(style)
             plugHint?.visibility = if (view == null) View.VISIBLE else View.GONE
+            if (view == null) {
+                plugHint?.text = enabledPlugTheme()?.let { plugThemeLabel(it) }
+                    ?: getString(R.string.charging_plug_default_hint)
+            }
             if (view == null || stage.height <= 0) return@post
 
             val density = resources.displayMetrics.density
@@ -307,8 +320,9 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
         previewStyle = -1
         previewColorMode = -1
         previewPlug = readInt(KEY_PLUG, PLUG_DEFAULT)
-        // The theme store resets it when a charging overlay is applied there.
-        plugAnimationPref?.value = previewPlug.toString()
+        // Themes are installed and applied in the theme store
+        updatePlugChoices()
+        updateWobblePref()
         started = true
         syncPreview()
         if (plugMode) startPlug() else preview?.show()
@@ -360,6 +374,73 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
         }
     }
 
+    private fun enabledPlugTheme(): String? =
+        ThemeUtils.getInstance(requireContext())
+            .getOverlayInfos(PLUG_THEME_CATEGORY, PLUG_THEME_TARGET)
+            .firstOrNull { it.isEnabled }?.packageName
+
+    private fun plugThemeLabel(packageName: String): CharSequence {
+        val pm = requireContext().packageManager
+        return runCatching { pm.getApplicationInfo(packageName, 0).loadLabel(pm) }
+            .getOrDefault(packageName)
+    }
+
+    // What SystemUI plays: a drawn style comes first, then an enabled theme.
+    private fun effectivePlugValue(): String {
+        val drawn = readInt(KEY_PLUG, PLUG_DEFAULT)
+        if (drawn != PLUG_DEFAULT) return drawn.toString()
+        return enabledPlugTheme() ?: PLUG_DEFAULT.toString()
+    }
+
+    private fun updatePlugChoices() {
+        val pref = plugAnimationPref ?: return
+        // The list starts with the target itself, which stands for no theme.
+        val themes = ThemeUtils.getInstance(requireContext())
+            .getOverlayPackagesForCategory(PLUG_THEME_CATEGORY, PLUG_THEME_TARGET)
+            .drop(1)
+        pref.entries = (resources.getTextArray(R.array.charging_plug_animation_entries).toList() +
+            themes.map { plugThemeLabel(it) }).toTypedArray()
+        pref.entryValues =
+            (resources.getTextArray(R.array.charging_plug_animation_values).toList() + themes)
+                .toTypedArray()
+        pref.value = effectivePlugValue()
+    }
+
+    private fun applyPlugChoice(value: String) {
+        val drawn = value.toIntOrNull()
+        val themeUtils = ThemeUtils.getInstance(requireContext())
+        if (drawn == null) {
+            themeUtils.setOverlayEnabled(PLUG_THEME_CATEGORY, value, PLUG_THEME_TARGET)
+        } else if (drawn == PLUG_DEFAULT && enabledPlugTheme() != null) {
+            // Passing the target as the package turns the theme off
+            themeUtils.setOverlayEnabled(
+                PLUG_THEME_CATEGORY, PLUG_THEME_TARGET, PLUG_THEME_TARGET
+            )
+        }
+        Settings.System.putIntForUser(
+            contentResolver, KEY_PLUG, drawn ?: PLUG_DEFAULT, UserHandle.USER_CURRENT
+        )
+        updatePlugChoices()
+        syncChips()
+        if (plugMode && started) startPlug()
+    }
+
+    // Only the custom lock screen clocks wobble
+    private fun updateWobblePref() {
+        val pref = findPreference<Preference>(KEY_WOBBLE) ?: return
+        val customClock = Settings.Secure.getIntForUser(
+            contentResolver,
+            Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE,
+            0,
+            UserHandle.USER_CURRENT
+        ) != 0
+        pref.isEnabled = customClock
+        pref.setSummary(
+            if (customClock) R.string.lockscreen_custom_clock_wobble_on_charge_summary
+            else R.string.lockscreen_custom_clock_required_summary
+        )
+    }
+
     private fun readInt(key: String, default: Int): Int =
         Settings.System.getIntForUser(contentResolver, key, default, UserHandle.USER_CURRENT)
 
@@ -371,6 +452,11 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
     }
 
     override fun onPreferenceChange(preference: Preference, newValue: Any): Boolean {
+        if (preference.key == KEY_PLUG) {
+            applyPlugChoice(newValue as String)
+            // Already stored, and the list now shows what is in effect
+            return false
+        }
         if (preference.key == "charging_animation_style") {
             updatePreferenceVisibility()
         }

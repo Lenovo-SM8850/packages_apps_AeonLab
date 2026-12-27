@@ -157,12 +157,6 @@
         android:title="@string/lockscreen_custom_clock_animation_category_title">
 
         <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
-            android:key="lock_screen_custom_clock_wobble_on_charge"
-            android:title="@string/lockscreen_custom_clock_wobble_on_charge_title"
-            android:summary="@string/lockscreen_custom_clock_wobble_on_charge_summary"
-            android:defaultValue="true" />
-
-        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
             android:key="lock_screen_custom_clock_aod_anim"
             android:title="@string/lockscreen_custom_clock_aod_anim_title"
             android:summary="@string/lockscreen_custom_clock_aod_anim_summary"
