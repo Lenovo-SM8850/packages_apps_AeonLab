@@ -24,7 +24,6 @@ import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.internal.util.synkaeon.Utils;
 import com.android.settings.R;
 import com.android.settings.search.BaseSearchIndexProvider;
-import com.android.settingslib.search.SearchIndexable;
 
 import java.util.List;
 
@@ -37,7 +36,6 @@ import org.synkaeon.settings.utils.TelephonyUtils;
 
 import static org.lineageos.internal.util.DeviceKeysConstants.*;
 
-@SearchIndexable
 public class Miscellaneous extends TilePageFragment implements
         Preference.OnPreferenceChangeListener {
 

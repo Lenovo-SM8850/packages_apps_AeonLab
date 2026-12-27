@@ -16,6 +16,7 @@
             android:key="about"
             android:title="@string/about_title"
             android:summary="@string/about_summary"
+            settings:searchable="false"
             android:icon="@drawable/ic_aeonlab_about"
             android:fragment="org.synkaeon.settings.fragments.about.About"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
@@ -76,39 +77,7 @@
             settings:accentColor="@color/homepage_pink_bg"
             settings:onAccentColor="@color/homepage_pink_fg"
             settings:morphShape="clover4"
+            settings:wide="true"
             android:fragment="org.synkaeon.settings.fragments.quicksettings.QuickSettings"/>
-
-        <!-- Notifications -->
-        <org.synkaeon.settings.preferences.CategoryCardPreference
-            android:key="notifications"
-            android:title="@string/notifications_title"
-            android:summary="@string/notifications_summary"
-            android:icon="@drawable/ic_notifications"
-            settings:accentColor="@color/homepage_orange_bg"
-            settings:onAccentColor="@color/homepage_orange_fg"
-            settings:morphShape="cookie7"
-            android:fragment="org.synkaeon.settings.fragments.notifications.Notifications"/>
-
-        <!-- Power menu -->
-        <org.synkaeon.settings.preferences.CategoryCardPreference
-            android:key="power_menu"
-            android:title="@string/power_menu_title"
-            android:summary="@string/power_menu_summary"
-            android:icon="@drawable/ic_power_menu"
-            settings:accentColor="@color/homepage_orange_bg"
-            settings:onAccentColor="@color/homepage_orange_fg"
-            settings:morphShape="cookie6"
-            android:fragment="org.synkaeon.settings.fragments.powermenu.PowerMenu"/>
-
-        <!-- Miscellaneous -->
-        <org.synkaeon.settings.preferences.CategoryCardPreference
-            android:key="miscellaneous"
-            android:title="@string/miscellaneous_title"
-            android:summary="@string/miscellaneous_summary"
-            android:icon="@drawable/ic_miscellaneous"
-            settings:accentColor="@color/homepage_yellow_bg"
-            settings:onAccentColor="@color/homepage_yellow_fg"
-            settings:morphShape="cookie12"
-            android:fragment="org.synkaeon.settings.fragments.miscellaneous.Miscellaneous"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 </PreferenceScreen>
