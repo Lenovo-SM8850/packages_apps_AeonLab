@@ -76,6 +76,7 @@ internal fun featureIcon(key: String?): ImageVector = when (key) {
     "charging_animation_enabled" -> Icons.Rounded.BatteryChargingFull
     "charging_plug_theme" -> Icons.Rounded.Power
     "lockscreen_custom_clock_style" -> Icons.Rounded.Watch
+    "lockscreen_double_line_clock_link" -> Icons.Rounded.Schedule
     "depth_wallpaper_enabled" -> Icons.Rounded.Layers
     // The settings of the weather service have no key
     null -> Icons.Rounded.WbSunny

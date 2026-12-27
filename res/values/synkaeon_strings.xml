@@ -222,6 +222,7 @@
     <string name="clock_styles_disclaimer_message">For the best experience with clock faces and widgets, please make sure to:\n\n• Disable lock screen Smartspace\n• Disable lock screen weather\n• Disable the large clock style\n\nYou can find these options in the lock screen settings.</string>
 
     <!-- Lock screen/Custom clock -->
+    <string name="lockscreen_clock_default_title">Default clock</string>
     <string name="lockscreen_custom_clock_style_title">Custom clock style</string>
     <string name="lockscreen_custom_clock_style_summary">Configure lock screen clock styles</string>
     <string name="lockscreen_custom_clock_required_summary">Available with a custom clock style</string>

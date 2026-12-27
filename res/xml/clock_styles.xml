@@ -9,11 +9,19 @@
     xmlns:lineage="http://schemas.android.com/apk/res-auto"
     android:title="@string/ls_clock_title">
 
+    <!-- Default clock, set up in the wallpaper app -->
+    <com.android.settingslib.widget.SelectorWithWidgetPreference
+        android:key="lockscreen_clock_default"
+        android:title="@string/lockscreen_clock_default_title"
+        android:summary="@string/style_and_wallpaper_settings_title"
+        android:persistent="false" />
+
     <!-- Custom clock style -->
-    <org.synkaeon.settings.preferences.FeatureTilePreference
+    <com.android.settingslib.widget.SelectorWithWidgetPreference
         android:key="lockscreen_custom_clock_style"
         android:title="@string/lockscreen_custom_clock_style_title"
         android:summary="@string/lockscreen_custom_clock_style_summary"
+        android:persistent="false"
         android:fragment="org.synkaeon.settings.fragments.lockscreen.CustomClockPreview" />
 
     <!-- Depth wallpaper -->

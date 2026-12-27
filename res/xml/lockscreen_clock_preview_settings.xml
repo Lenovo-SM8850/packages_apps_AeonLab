@@ -116,12 +116,12 @@
             settings:min="50"
             settings:units="%" />
 
-        <!-- Same setting as the AOSP double-line clock toggle -->
-        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
-            android:key="lockscreen_use_double_line_clock"
-            android:title="@string/lockscreen_custom_clock_dynamic_size_title"
-            android:summary="@string/lockscreen_custom_clock_dynamic_size_summary"
-            android:defaultValue="true" />
+        <!-- The double-line clock toggle is in Settings > Lock screen -->
+        <org.synkaeon.settings.preferences.FeatureTilePreference
+            android:key="lockscreen_double_line_clock_link"
+            android:title="@string/lockscreen_double_line_clock_setting_toggle"
+            android:summary="@string/lockscreen_settings_title"
+            android:fragment="com.android.settings.security.LockscreenDashboardFragment" />
 
         <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
             android:key="lock_screen_custom_clock_opacity"
