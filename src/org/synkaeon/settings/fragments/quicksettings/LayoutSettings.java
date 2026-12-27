@@ -29,13 +29,21 @@ import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
+import java.util.Collections;
+import java.util.List;
+
 @SearchIndexable
 public class LayoutSettings extends SettingsPreferenceFragment {
 
     public static final String TAG = "LayoutSettings";
 
+    private static final String KEY_HERO = "qs_layout_hero";
     private static final String KEY_COLUMNS = "qs_tiles_columns";
     private static final String KEY_ROWS = "qs_tiles_rows";
+
+    /** The counts of the AOSP grid. The modular panel styles have a layout of their own. */
+    private static final String[] AOSP_GRID_KEYS = {
+            "qs_tiles_columns", "qs_tiles_columns_landscape", "qqs_tiles_rows"};
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -56,8 +64,34 @@ public class LayoutSettings extends SettingsPreferenceFragment {
     }
 
     private void showLayout(int columns, int rows) {
-        final PageHeroPreference hero = findPreference("qs_layout_hero");
+        final PageHeroPreference hero = findPreference(KEY_HERO);
         hero.setValue(getString(R.string.qs_layout_hero_value, columns, rows));
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        final boolean visible = usesAospGrid(getContext());
+        // It shows the columns, which only this grid has.
+        findPreference(KEY_HERO).setVisible(visible);
+        for (String key : AOSP_GRID_KEYS) {
+            findPreference(key).setVisible(visible);
+        }
+    }
+
+    private static boolean usesAospGrid(Context context) {
+        switch (Settings.System.getIntForUser(context.getContentResolver(),
+                Settings.System.QS_PANEL_STYLE, QsPanelStyleSettings.PANEL_STYLE_AOSP,
+                UserHandle.USER_CURRENT)) {
+            case QsPanelStyleSettings.PANEL_STYLE_COLOROS:
+            case QsPanelStyleSettings.PANEL_STYLE_NOTHINGOS:
+            case QsPanelStyleSettings.PANEL_STYLE_MYUI:
+            case QsPanelStyleSettings.PANEL_STYLE_HARMONY:
+            case QsPanelStyleSettings.PANEL_STYLE_ONEUI:
+                return false;
+            default:
+                return true;
+        }
     }
 
     @Override
@@ -69,5 +103,15 @@ public class LayoutSettings extends SettingsPreferenceFragment {
      * For search
      */
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
-            new BaseSearchIndexProvider(R.xml.qs_layout_settings);
+            new BaseSearchIndexProvider(R.xml.qs_layout_settings) {
+
+                @Override
+                public List<String> getNonIndexableKeys(Context context) {
+                    final List<String> keys = super.getNonIndexableKeys(context);
+                    if (!usesAospGrid(context)) {
+                        Collections.addAll(keys, AOSP_GRID_KEYS);
+                    }
+                    return keys;
+                }
+            };
 }

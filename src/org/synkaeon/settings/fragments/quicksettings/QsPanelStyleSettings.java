@@ -45,14 +45,14 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
     private static final String KEY_QS_REMIX_STYLE = "qs_remix_style";
     private static final String KEY_QS_TILE_SHAPE = "qs_tile_shape";
 
-    private static final int PANEL_STYLE_AOSP = 0;
+    static final int PANEL_STYLE_AOSP = 0;
     private static final int PANEL_STYLE_CLASSIC = 1; // Dropped
-    private static final int PANEL_STYLE_COLOROS = 2;
-    private static final int PANEL_STYLE_NOTHINGOS = 3;
+    static final int PANEL_STYLE_COLOROS = 2;
+    static final int PANEL_STYLE_NOTHINGOS = 3;
     private static final int PANEL_STYLE_REMIX = 4;
-    private static final int PANEL_STYLE_MYUI = 5;
-    private static final int PANEL_STYLE_HARMONY = 6;
-    private static final int PANEL_STYLE_ONEUI = 7;
+    static final int PANEL_STYLE_MYUI = 5;
+    static final int PANEL_STYLE_HARMONY = 6;
+    static final int PANEL_STYLE_ONEUI = 7;
 
     private ListPreference mQsPanelStyle;
     private QsStylePreviewView mQsStylePreview;
