@@ -15,11 +15,13 @@ import android.util.AttributeSet;
 import android.util.Log;
 import android.view.WindowManager;
 
+import org.synkaeon.settings.preferences.SystemSettingSeekBarPreference;
+
 /**
  * The columns of the Quick Settings grid in one orientation. The default is the count SystemUI has
  * for this screen in that orientation.
  */
-public class QsTileColumnsPreference extends QsTileCountPreference {
+public class QsTileColumnsPreference extends SystemSettingSeekBarPreference {
 
     private static final String TAG = "QsTileColumnsPreference";
     private static final String SYSTEMUI = "com.android.systemui";
