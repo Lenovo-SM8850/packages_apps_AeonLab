@@ -116,13 +116,6 @@
         android:key="lock_screen_interface_category"
         android:title="@string/lock_screen_interface_category">
 
-        <!-- Ambient Wallpaper -->
-        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
-            android:key="doze_always_on_wallpaper_enabled"
-            android:title="@string/ambient_wallpaper_title"
-            android:summary="@string/doze_always_on_wallpaper_summary"
-            android:defaultValue="false" />
-
         <!-- Face unlock animation -->
         <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
             android:key="face_unlock_animation"
