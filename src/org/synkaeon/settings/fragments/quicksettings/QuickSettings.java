@@ -35,7 +35,6 @@ import lineageos.providers.LineageSettings;
 
 import org.synkaeon.settings.fragments.TilePageFragment;
 import org.synkaeon.settings.preferences.SecureSettingListPreference;
-import org.synkaeon.settings.preferences.SystemSettingSwitchPreference;
 import org.synkaeon.settings.utils.DeviceUtils;
 import org.synkaeon.settings.utils.PreferenceUtils;
 import org.synkaeon.settings.utils.SystemUtils;
@@ -51,7 +50,6 @@ public class QuickSettings extends TilePageFragment implements
 
     private static final String KEY_BRIGHTNESS_SLIDER_HAPTIC = "qs_brightness_slider_haptic";
     private static final String KEY_BRIGHTNESS_SLIDER_POSITION = "qs_brightness_slider_position";
-    private static final String KEY_COMPACT_MEDIA_PLAYER_ENABLED = "qs_compact_media_player_mode";
     private static final String KEY_MEDIA_WAVEFORM_SEEKBAR = "media_waveform_seekbar";
     private static final String KEY_QS_PANEL_STYLE_PAGE = "qs_panel_style_page";
     private static final String KEY_SHADE_LAYOUT = "shade_layout";
@@ -80,7 +78,6 @@ public class QuickSettings extends TilePageFragment implements
     private SwitchPreferenceCompat mQsTileHaptic;
     private SwitchPreferenceCompat mShowAutoBrightness;
     private SwitchPreferenceCompat mShowRingerMode;
-    private SystemSettingSwitchPreference mCompactMediaPlayer;
     private Preference mMediaWaveformSeekBar;
 //    private SystemSettingSwitchPreference mQsWidgetIosMusic;
 //    private SystemSettingSwitchPreference mQsWidgetPanel;
@@ -147,9 +144,6 @@ public class QuickSettings extends TilePageFragment implements
 
         mShowRingerMode = findPreference(KEY_SHOW_RINGER_MODE);
         mShowRingerMode.setEnabled(showSlider);
-
-        mCompactMediaPlayer = findPreference(KEY_COMPACT_MEDIA_PLAYER_ENABLED);
-        mCompactMediaPlayer.setOnPreferenceChangeListener(this);
 
 //        mQsShowMediaPlayer = findPreference(KEY_QS_SHOW_MEDIA_PLAYER);
 //        mQsShowMediaPlayer.setOnPreferenceChangeListener(this);
@@ -254,8 +248,7 @@ public class QuickSettings extends TilePageFragment implements
             int value = Integer.parseInt((String) newValue);
             updateSliderDependencies(value > 0);
             return true;
-        } else if (preference == mCompactMediaPlayer
-                || preference == mBrightnessSliderHaptic
+        } else if (preference == mBrightnessSliderHaptic
                 || preference == mMediaWaveformSeekBar) {
             SystemUtils.showSystemUiRestartDialog(getActivity());
             return true;

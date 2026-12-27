@@ -71,12 +71,6 @@
             android:title="@string/media_squiggle_animation_title"
             android:summary="@string/media_squiggle_animation_summary"
             android:defaultValue="true" />
-
-        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
-            android:key="qs_compact_media_player_mode"
-            android:title="@string/qs_compact_media_player_mode_title"
-            android:summary="@string/qs_compact_media_player_mode_summary"
-            android:defaultValue="false" />
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <org.synkaeon.settings.preferences.SectionPreferenceCategory
