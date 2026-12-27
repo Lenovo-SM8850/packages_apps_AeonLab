@@ -16,12 +16,6 @@
         android:summary="@string/lockscreen_custom_clock_style_summary"
         android:fragment="org.synkaeon.settings.fragments.lockscreen.CustomClockPreview" />
 
-    <org.synkaeon.settings.preferences.SystemSettingPrimarySwitchPreference
-        android:key="lockscreen_widgets_enabled"
-        android:title="@string/lockscreen_widgets_title"
-        android:summary="@string/lockscreen_widgets_enabled_summary"
-        android:fragment="org.synkaeon.settings.fragments.lockscreen.LockScreenWidgets"/>
-
     <!-- Depth wallpaper -->
     <org.synkaeon.settings.preferences.SystemSettingPrimarySwitchPreference
         android:key="depth_wallpaper_enabled"

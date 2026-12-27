@@ -48,7 +48,6 @@ public class LockScreen extends TilePageFragment implements
     private static final String KEY_SMARTSPACE = "lockscreen_smartspace";
     private static final String KEY_WEATHER = "lockscreen_weather_enabled";
     private static final String LOCKSCREEN_GESTURES_CATEGORY = "lockscreen_gestures_category";
-    private static final String KEY_WIDGETS_CATEGORY = "lock_screen_widgets_category";
     private static final String KEY_CREATE_MY_WIDGET = "create_my_widget";
 
     private static final String CREATE_MY_WIDGET_PACKAGE = "com.google.android.apps.yourwidget";
@@ -141,9 +140,9 @@ public class LockScreen extends TilePageFragment implements
     }
 
     private void updateCreateMyWidget() {
-        final PreferenceCategory category = findPreference(KEY_WIDGETS_CATEGORY);
-        if (category != null) {
-            category.setVisible(isCreateMyWidgetAvailable(getContext()));
+        final Preference createMyWidget = findPreference(KEY_CREATE_MY_WIDGET);
+        if (createMyWidget != null) {
+            createMyWidget.setVisible(isCreateMyWidgetAvailable(getContext()));
         }
     }
 
