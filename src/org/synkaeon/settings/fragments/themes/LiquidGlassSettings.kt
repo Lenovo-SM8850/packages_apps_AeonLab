@@ -36,10 +36,13 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
         // The ColorOS style is frosted and does not refract.
         val refraction = findPreference<Preference>(KEY_REFRACTION)
         stylePref = findPreference<ListPreference>(KEY_STYLE)
+        val dispersion = findPreference<Preference>(KEY_DISPERSION)
         refraction?.isVisible = readStyle() == STYLE_IOS
+        dispersion?.isVisible = readStyle() == STYLE_IOS
         stylePref?.setOnPreferenceChangeListener { _, newValue ->
             val style = newValue.toString().toIntOrNull() ?: STYLE_IOS
             refraction?.isVisible = style == STYLE_IOS
+            dispersion?.isVisible = style == STYLE_IOS
             applyToPreviews { it.setGlassStyle(style) }
             thumbs.forEachIndexed { i, thumb -> thumb?.let { StyleThumbs.setSelected(it, i == style) } }
             true
@@ -148,6 +151,7 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
         const val KEY_SHADE_BLUR = "qs_blur_enabled"
         const val KEY_STYLE = "liquid_glass_style"
         const val KEY_REFRACTION = "liquid_glass_refraction"
+        const val KEY_DISPERSION = "liquid_glass_dispersion"
         const val KEY_DUAL_TONE = "liquid_glass_dual_tone"
         const val KEY_SLIDER_STYLE = "liquid_glass_slider_style"
         const val SLIDER_IOS = 1
