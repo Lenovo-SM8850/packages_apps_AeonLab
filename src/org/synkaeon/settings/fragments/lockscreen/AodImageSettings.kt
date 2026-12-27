@@ -29,6 +29,7 @@ import org.synkaeon.settings.utils.ImageUtils
 class AodImageSettings : BasePreferenceFragment(R.xml.aod_image_settings) {
 
     companion object {
+        private const val KEY_CUSTOM_AOD_IMAGE_ENABLED = "custom_aod_image_enabled"
         private const val KEY_CUSTOM_AOD_IMAGE = "lockscreen_custom_image"
         private const val CUSTOM_IMAGE_REQUEST_CODE = 1001
 
@@ -40,12 +41,14 @@ class AodImageSettings : BasePreferenceFragment(R.xml.aod_image_settings) {
             }
     }
 
+    private var mEnabledPreference: Preference? = null
     private var mCustomImagePreference: Preference? = null
 
     // BasePreferenceFragment adds the XML in onCreate, after onCreatePreferences has run.
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        mEnabledPreference = findPreference(KEY_CUSTOM_AOD_IMAGE_ENABLED)
         mCustomImagePreference = findPreference(KEY_CUSTOM_AOD_IMAGE)
 
         updateCustomImagePreference()
@@ -105,7 +108,25 @@ class AodImageSettings : BasePreferenceFragment(R.xml.aod_image_settings) {
         val pref = mCustomImagePreference ?: return
         val ctx = context ?: return
 
+        // SystemUI draws the image only along with a custom clock. Disabling the switch
+        // also disables the picker, which depends on it.
+        val customClock = Settings.Secure.getIntForUser(
+            ctx.contentResolver,
+            Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE,
+            0,
+            UserHandle.USER_CURRENT
+        ) != 0
+        mEnabledPreference?.isEnabled = customClock
+        mEnabledPreference?.setSummary(
+            if (customClock) R.string.lockscreen_custom_image_summary
+            else R.string.lockscreen_custom_clock_required_summary
+        )
+
         val imagePath = Settings.System.getString(ctx.contentResolver, "custom_aod_image_uri")
-        pref.summary = imagePath ?: ctx.getString(R.string.lockscreen_custom_image_pick_summary)
+        pref.summary = if (customClock) {
+            imagePath ?: ctx.getString(R.string.lockscreen_custom_image_pick_summary)
+        } else {
+            ctx.getString(R.string.lockscreen_custom_clock_required_summary)
+        }
     }
 }
