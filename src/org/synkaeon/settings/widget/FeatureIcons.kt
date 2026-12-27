@@ -49,7 +49,6 @@ import androidx.compose.material.icons.rounded.Style
 import androidx.compose.material.icons.rounded.SwapVert
 import androidx.compose.material.icons.rounded.TextFields
 import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material.icons.rounded.Usb
 import androidx.compose.material.icons.rounded.ViewAgenda
 import androidx.compose.material.icons.rounded.Wallpaper
 import androidx.compose.material.icons.rounded.Watch
@@ -121,7 +120,6 @@ internal fun featureIcon(key: String?): ImageVector = when (key) {
     // Power menu and miscellaneous
     "power_menu_actions" -> Icons.Rounded.PowerSettingsNew
     "smart_pixel_filter_enabled" -> Icons.Rounded.Grain
-    "default_usb_configuration" -> Icons.Rounded.Usb
     else -> Icons.Rounded.Tune
 }
 

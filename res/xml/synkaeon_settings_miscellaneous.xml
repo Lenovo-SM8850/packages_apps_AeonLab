@@ -146,18 +146,6 @@
         android:key="miscellaneous_developer_options_category"
         android:title="@string/miscellaneous_developer_options_category">
 
-        <org.synkaeon.settings.preferences.FeatureTilePreference
-            android:key="default_usb_configuration"
-            android:title="@string/usb_default_config_title"
-            android:summary="@string/usb_default_config_summary"
-            android:fragment="com.android.settings.connecteddevice.usb.UsbDefaultFragment" />
-
-        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
-            android:key="usb_mode_picker_enabled"
-            android:title="@string/usb_mode_picker_enabled_title"
-            android:summary="@string/usb_mode_picker_enabled_summary"
-            android:defaultValue="true" />
-
         <org.synkaeon.settings.preferences.GlobalSettingSwitchPreference
             android:key="no_storage_restrict"
             android:title="@string/no_storage_restrict_title"
