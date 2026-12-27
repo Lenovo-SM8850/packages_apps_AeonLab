@@ -37,7 +37,6 @@ import org.synkaeon.settings.fragments.TilePageFragment;
 import org.synkaeon.settings.preferences.SystemSettingListPreference;
 import org.synkaeon.settings.preferences.ExpressiveDialogs;
 import org.synkaeon.settings.preferences.SecureSettingListPreference;
-import org.synkaeon.settings.preferences.SystemSettingSeekBarPreference;
 import org.synkaeon.settings.preferences.SystemSettingSwitchPreference;
 import org.synkaeon.settings.preferences.colorpicker.SystemSettingColorPickerPreference;
 import org.synkaeon.settings.utils.DeviceUtils;
@@ -53,11 +52,9 @@ public class StatusBar extends TilePageFragment implements
     private static final String TAG = "StatusBar";
 
     private static final String KEY_BLUETOOTH_BATTERY_STATUS = "bluetooth_show_battery";
-    private static final String KEY_CLOCK_CHIP = "statusbar_clock_chip";
     private static final String KEY_ICONS_CATEGORY = "status_bar_icons_category";
     private static final String KEY_SIGNAL_ICONS = "signal_icons";
     private static final String QUICK_PULLDOWN = "qs_quick_pulldown";
-    private static final String STATUS_BAR_CLOCK_STYLE = "status_bar_clock";
     private static final String STATUS_BAR_CARRIER_KEY = "status_bar_carrier_key";
     private static final String CARRIER_NAME = "lockscreen_show_carrier";
     private static final String CUSTOM_CARRIER_LABEL = "lockscreen_show_custom_carrier_text";
@@ -77,19 +74,6 @@ public class StatusBar extends TilePageFragment implements
     private static final int HD_CALLING_SIGNAL = 1;
     private static final int HD_CALLING_BADGE = 2;
 
-    private static final String KEY_CLOCK_CHIP_GRADIENT_COLOR_MODE =
-            "statusbar_clock_chip_gradient_color_mode";
-    private static final String KEY_CLOCK_CHIP_GRADIENT_START_COLOR =
-            "statusbar_clock_chip_gradient_start_color";
-    private static final String KEY_CLOCK_CHIP_GRADIENT_END_COLOR =
-            "statusbar_clock_chip_gradient_end_color";
-    private static final String KEY_CLOCK_CHIP_GRADIENT_ANGLE =
-            "statusbar_clock_chip_gradient_angle";
-    private static final String KEY_CLOCK_CHIP_GRADIENT_MASK_TEXT =
-            "statusbar_clock_chip_gradient_mask_text";
-
-    private static final int CLOCK_CHIP_STYLE_CUSTOM_GRADIENT = 13;
-    private static final int CLOCK_CHIP_GRADIENT_COLOR_MODE_CUSTOM = 1;
     private static final int LOGO_COLOR_MODE_CUSTOM = 2;
 
     private static final int CARRIER_MODE_NEVER = 0;
@@ -102,7 +86,6 @@ public class StatusBar extends TilePageFragment implements
     private static final int PULLDOWN_DIR_ALWAYS = 3;
 
     private LineageSystemSettingListPreference mQuickPulldown;
-    private LineageSystemSettingListPreference mStatusBarClock;
     private PreferenceCategory mIconsCategory;
     private SystemSettingSwitchPreference mBluetoothBatteryStatus;
     private SystemSettingSwitchPreference mLogo;
@@ -112,13 +95,6 @@ public class StatusBar extends TilePageFragment implements
     private int mLogoColorMode;
     private Preference mLogoCustomImage;
     private Preference mLogoStyle;
-
-    private Preference mClockChip;
-    private SystemSettingListPreference mClockChipGradientColorMode;
-    private SystemSettingColorPickerPreference mClockChipGradientStartColor;
-    private SystemSettingColorPickerPreference mClockChipGradientEndColor;
-    private SystemSettingSeekBarPreference mClockChipGradientAngle;
-    private Preference mClockChipGradientMaskText;
 
     private SecureSettingListPreference mHdCallingIndicator;
 
@@ -134,22 +110,6 @@ public class StatusBar extends TilePageFragment implements
         ContentResolver resolver = getActivity().getContentResolver();
         final Context context = getContext();
         final PreferenceScreen prefScreen = getPreferenceScreen();
-
-        mStatusBarClock = findPreference(STATUS_BAR_CLOCK_STYLE);
-
-        // Adjust status bar preferences for RTL
-        if (getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) {
-            if (DeviceUtils.hasCenteredCutout(context)) {
-                mStatusBarClock.setEntries(R.array.status_bar_clock_position_entries_notch_rtl);
-                mStatusBarClock.setEntryValues(R.array.status_bar_clock_position_values_notch_rtl);
-            } else {
-                mStatusBarClock.setEntries(R.array.status_bar_clock_position_entries_rtl);
-                mStatusBarClock.setEntryValues(R.array.status_bar_clock_position_values_rtl);
-            }
-        } else if (DeviceUtils.hasCenteredCutout(context)) {
-            mStatusBarClock.setEntries(R.array.status_bar_clock_position_entries_notch);
-            mStatusBarClock.setEntryValues(R.array.status_bar_clock_position_values_notch);
-        }
 
         mQuickPulldown =
                 (LineageSystemSettingListPreference) findPreference(QUICK_PULLDOWN);
@@ -178,33 +138,6 @@ public class StatusBar extends TilePageFragment implements
         if (!TelephonyUtils.isDataCapable(context)) {
             mIconsCategory.removePreference(findPreference(KEY_SIGNAL_ICONS));
         }
-
-        mClockChip = findPreference(KEY_CLOCK_CHIP);
-        updateClockChipSummary();
-
-        mClockChipGradientColorMode = (SystemSettingListPreference)
-                findPreference(KEY_CLOCK_CHIP_GRADIENT_COLOR_MODE);
-        mClockChipGradientColorMode.setOnPreferenceChangeListener(this);
-
-        mClockChipGradientStartColor = (SystemSettingColorPickerPreference)
-                findPreference(KEY_CLOCK_CHIP_GRADIENT_START_COLOR);
-        mClockChipGradientEndColor = (SystemSettingColorPickerPreference)
-                findPreference(KEY_CLOCK_CHIP_GRADIENT_END_COLOR);
-
-        mClockChipGradientAngle = (SystemSettingSeekBarPreference)
-                findPreference(KEY_CLOCK_CHIP_GRADIENT_ANGLE);
-        mClockChipGradientAngle.setOnPreferenceChangeListener(this);
-
-        mClockChipGradientMaskText = findPreference(KEY_CLOCK_CHIP_GRADIENT_MASK_TEXT);
-        mClockChipGradientMaskText.setOnPreferenceChangeListener(this);
-
-        int currentChipStyle = Settings.System.getIntForUser(
-                resolver,
-                Settings.System.STATUSBAR_CLOCK_CHIP,
-                0,
-                UserHandle.USER_CURRENT);
-        updateClockChipGradientPrefsVisibility(currentChipStyle,
-                getClockChipGradientColorMode());
 
         mHdCallingIndicator = findPreference(KEY_HD_CALLING_INDICATOR);
         if (!TelephonyUtils.isVoiceCapable(context)) {
@@ -289,40 +222,6 @@ public class StatusBar extends TilePageFragment implements
         } else if (preference == mLogo) {
             boolean enabled = (boolean) newValue;
             updateLogoPrefsVisibility(enabled);
-            return true;
-        } else if (preference == mClockChip) {
-            if (!(newValue instanceof Integer)) {
-                return false;
-            }
-            int style = (Integer) newValue;
-            updateClockChipGradientPrefsVisibility(style, getClockChipGradientColorMode());
-            updateClockChipSummary(style);
-            return true;
-        } else if (preference == mClockChipGradientColorMode) {
-            Integer mode = parseIntegerValue(newValue);
-            if (mode == null) {
-                return false;
-            }
-            updateClockChipGradientPrefsVisibility(getClockChipStyle(), mode);
-            return true;
-        } else if (preference == mClockChipGradientAngle) {
-            int angle = (int) newValue;
-            Settings.System.putIntForUser(
-                    resolver,
-                    Settings.System.STATUSBAR_CLOCK_CHIP_GRADIENT_ANGLE,
-                    angle,
-                    UserHandle.USER_CURRENT);
-            return true;
-        } else if (preference == mClockChipGradientMaskText) {
-            Integer value = parseIntegerValue(newValue);
-            if (value == null) {
-                return false;
-            }
-            Settings.System.putIntForUser(
-                    resolver,
-                    KEY_CLOCK_CHIP_GRADIENT_MASK_TEXT,
-                    value,
-                    UserHandle.USER_CURRENT);
             return true;
         } else if (preference == mCarrierMode) {
             Integer value = parseIntegerValue(newValue);
@@ -476,63 +375,6 @@ public class StatusBar extends TilePageFragment implements
         }
     }
 
-    private int getClockChipStyle() {
-        return Settings.System.getIntForUser(
-                requireContext().getContentResolver(),
-                Settings.System.STATUSBAR_CLOCK_CHIP,
-                0,
-                UserHandle.USER_CURRENT);
-    }
-
-    private int getClockChipGradientColorMode() {
-        return Settings.System.getIntForUser(
-                requireContext().getContentResolver(),
-                Settings.System.STATUSBAR_CLOCK_CHIP_GRADIENT_COLOR_MODE,
-                0,
-                UserHandle.USER_CURRENT);
-    }
-
-    // The picked colors only matter in custom mode, so hide them otherwise.
-    private void updateClockChipGradientPrefsVisibility(int chipStyle, int colorMode) {
-        boolean isGradient = (chipStyle == CLOCK_CHIP_STYLE_CUSTOM_GRADIENT);
-        boolean isCustomColors = isGradient
-                && colorMode == CLOCK_CHIP_GRADIENT_COLOR_MODE_CUSTOM;
-        if (mClockChipGradientColorMode != null) {
-            mClockChipGradientColorMode.setVisible(isGradient);
-        }
-        if (mClockChipGradientStartColor != null) {
-            mClockChipGradientStartColor.setVisible(isCustomColors);
-        }
-        if (mClockChipGradientEndColor != null) {
-            mClockChipGradientEndColor.setVisible(isCustomColors);
-        }
-        if (mClockChipGradientAngle != null) {
-            mClockChipGradientAngle.setVisible(isGradient);
-        }
-        if (mClockChipGradientMaskText != null) {
-            mClockChipGradientMaskText.setVisible(isGradient);
-        }
-    }
-
-    private void updateClockChipSummary() {
-        int index = Settings.System.getIntForUser(
-                requireContext().getContentResolver(),
-                Settings.System.STATUSBAR_CLOCK_CHIP,
-                0, UserHandle.USER_CURRENT);
-        updateClockChipSummary(index);
-    }
-
-    private void updateClockChipSummary(int index) {
-        if (mClockChip == null) return;
-        String[] labels = getResources().getStringArray(R.array.statusbar_clock_chip_labels);
-        if (index == 0 || labels.length == 0) {
-            mClockChip.setSummary(R.string.gesture_setting_off);
-            return;
-        }
-        String label = (index >= 0 && index < labels.length) ? labels[index] : labels[0];
-        mClockChip.setSummary(getString(R.string.gesture_setting_on) + " / " + label);
-    }
-
     private void updateCustomCarrierTextPrefVisibility(int carrierMode) {
         if (mCustomCarrierTextPref != null) {
             mCustomCarrierTextPref.setVisible(carrierMode != CARRIER_MODE_NEVER);
@@ -613,7 +455,6 @@ public class StatusBar extends TilePageFragment implements
     @Override
     public void onResume() {
         super.onResume();
-        updateClockChipSummary();
         updateHdCallingIndicator();
         PreferenceUtils.reloadCustomPrimarySwitches(getPreferenceScreen());
     }

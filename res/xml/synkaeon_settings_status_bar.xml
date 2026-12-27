@@ -122,69 +122,12 @@
             android:entryValues="@array/status_bar_hd_calling_indicator_values"
             android:persistent="false" />
 
-        <org.synkaeon.settings.preferences.LineageSystemSettingPickerListPreference
-            android:key="status_bar_clock"
-            android:title="@string/status_bar_clock_position_title"
-            android:summary="%s"
-            android:dialogTitle="@string/status_bar_clock_position_title"
-            android:entries="@array/status_bar_clock_position_entries"
-            android:entryValues="@array/status_bar_clock_position_values"
-            android:defaultValue="2" />
-
         <!-- Clock & date -->
         <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="clock"
             android:title="@string/status_bar_clock_and_date_title"
             android:summary="@string/status_bar_clock_and_date_summary"
             android:fragment="org.synkaeon.settings.fragments.statusbar.Clock" />
-
-        <!-- Statusbar Clock background chip -->
-        <org.synkaeon.settings.preferences.ClockBackgroundChipPreference
-            android:key="statusbar_clock_chip"
-            android:title="@string/statusbar_clock_chip_title" />
-
-        <org.synkaeon.settings.preferences.SystemSettingListPreference
-            android:key="statusbar_clock_chip_gradient_color_mode"
-            android:title="@string/custom_gradient_color_mode_title"
-            android:summary="%s"
-            android:entries="@array/custom_gradient_color_mode_entries"
-            android:entryValues="@array/custom_gradient_color_mode_values"
-            android:defaultValue="0"
-            android:visible="false" />
-
-        <org.synkaeon.settings.preferences.colorpicker.SystemSettingColorPickerPreference
-            android:key="statusbar_clock_chip_gradient_start_color"
-            android:title="@string/clock_chip_gradient_start_color_title"
-            android:summary="@string/clock_chip_gradient_start_color_summary"
-            android:defaultValue="0xFFFF6B6B"
-            android:visible="false" />
-
-        <org.synkaeon.settings.preferences.colorpicker.SystemSettingColorPickerPreference
-            android:key="statusbar_clock_chip_gradient_end_color"
-            android:title="@string/clock_chip_gradient_end_color_title"
-            android:summary="@string/clock_chip_gradient_end_color_summary"
-            android:defaultValue="0xFF4ECDC4"
-            android:visible="false" />
-
-        <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
-            android:key="statusbar_clock_chip_gradient_angle"
-            android:title="@string/clock_chip_gradient_angle_title"
-            android:summary="@string/clock_chip_gradient_angle_summary"
-            android:defaultValue="0"
-            android:max="360"
-            settings:min="0"
-            settings:interval="1"
-            settings:units="°"
-            android:visible="false" />
-
-        <org.synkaeon.settings.preferences.SystemSettingListPreference
-            android:key="statusbar_clock_chip_gradient_mask_text"
-            android:title="@string/clock_chip_gradient_mask_text_title"
-            android:summary="%s"
-            android:entries="@array/clock_chip_gradient_mask_text_entries"
-            android:entryValues="@array/clock_chip_gradient_mask_text_values"
-            android:defaultValue="0"
-            android:visible="false" />
 
         <!-- Bluetooth battery status -->
         <org.synkaeon.settings.preferences.SystemSettingSwitchPreference

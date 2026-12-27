@@ -23,6 +23,7 @@ import android.os.UserHandle;
 import android.provider.Settings;
 import android.text.format.DateFormat;
 import android.view.Menu;
+import android.view.View;
 
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
@@ -43,6 +44,9 @@ import lineageos.providers.LineageSettings;
 import org.synkaeon.settings.preferences.PageHeroPreference;
 import org.synkaeon.settings.preferences.ExpressiveDialogs;
 import org.synkaeon.settings.preferences.SystemSettingListPreference;
+import org.synkaeon.settings.preferences.SystemSettingSeekBarPreference;
+import org.synkaeon.settings.preferences.colorpicker.SystemSettingColorPickerPreference;
+import org.synkaeon.settings.utils.DeviceUtils;
 
 @SearchIndexable
 public class Clock extends SettingsPreferenceFragment
@@ -50,6 +54,8 @@ public class Clock extends SettingsPreferenceFragment
 
     private static final String TAG = "Clock";
 
+    private static final String KEY_CLOCK_CHIP = "statusbar_clock_chip";
+    private static final String STATUS_BAR_CLOCK_STYLE = "status_bar_clock";
     private static final String STATUS_BAR_AM_PM = "status_bar_am_pm";
     private static final String CLOCK_DATE_DISPLAY = "status_bar_clock_date_display";
     private static final String CLOCK_DATE_POSITION = "status_bar_clock_date_position";
@@ -60,11 +66,33 @@ public class Clock extends SettingsPreferenceFragment
     private static final int CLOCK_DATE_STYLE_UPPERCASE = 2;
     private static final int CUSTOM_CLOCK_DATE_FORMAT_INDEX = 18;
 
+    private static final String KEY_CLOCK_CHIP_GRADIENT_COLOR_MODE =
+            "statusbar_clock_chip_gradient_color_mode";
+    private static final String KEY_CLOCK_CHIP_GRADIENT_START_COLOR =
+            "statusbar_clock_chip_gradient_start_color";
+    private static final String KEY_CLOCK_CHIP_GRADIENT_END_COLOR =
+            "statusbar_clock_chip_gradient_end_color";
+    private static final String KEY_CLOCK_CHIP_GRADIENT_ANGLE =
+            "statusbar_clock_chip_gradient_angle";
+    private static final String KEY_CLOCK_CHIP_GRADIENT_MASK_TEXT =
+            "statusbar_clock_chip_gradient_mask_text";
+
+    private static final int CLOCK_CHIP_STYLE_CUSTOM_GRADIENT = 13;
+    private static final int CLOCK_CHIP_GRADIENT_COLOR_MODE_CUSTOM = 1;
+
     private LineageSystemSettingListPreference mStatusBarAmPm;
     private SystemSettingListPreference mClockDateDisplay;
     private SystemSettingListPreference mClockDatePosition;
     private SystemSettingListPreference mClockDateStyle;
     private ListPreference mClockDateFormat;
+    private LineageSystemSettingListPreference mStatusBarClock;
+
+    private Preference mClockChip;
+    private SystemSettingListPreference mClockChipGradientColorMode;
+    private SystemSettingColorPickerPreference mClockChipGradientStartColor;
+    private SystemSettingColorPickerPreference mClockChipGradientEndColor;
+    private SystemSettingSeekBarPreference mClockChipGradientAngle;
+    private Preference mClockChipGradientMaskText;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -73,6 +101,50 @@ public class Clock extends SettingsPreferenceFragment
         addPreferencesFromResource(R.xml.status_bar_clock);
 
         ContentResolver resolver = getActivity().getContentResolver();
+        final Context context = getContext();
+
+        mStatusBarClock = findPreference(STATUS_BAR_CLOCK_STYLE);
+
+        // Adjust status bar preferences for RTL
+        if (getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) {
+            if (DeviceUtils.hasCenteredCutout(context)) {
+                mStatusBarClock.setEntries(R.array.status_bar_clock_position_entries_notch_rtl);
+                mStatusBarClock.setEntryValues(R.array.status_bar_clock_position_values_notch_rtl);
+            } else {
+                mStatusBarClock.setEntries(R.array.status_bar_clock_position_entries_rtl);
+                mStatusBarClock.setEntryValues(R.array.status_bar_clock_position_values_rtl);
+            }
+        } else if (DeviceUtils.hasCenteredCutout(context)) {
+            mStatusBarClock.setEntries(R.array.status_bar_clock_position_entries_notch);
+            mStatusBarClock.setEntryValues(R.array.status_bar_clock_position_values_notch);
+        }
+
+        mClockChip = findPreference(KEY_CLOCK_CHIP);
+        updateClockChipSummary();
+
+        mClockChipGradientColorMode = (SystemSettingListPreference)
+                findPreference(KEY_CLOCK_CHIP_GRADIENT_COLOR_MODE);
+        mClockChipGradientColorMode.setOnPreferenceChangeListener(this);
+
+        mClockChipGradientStartColor = (SystemSettingColorPickerPreference)
+                findPreference(KEY_CLOCK_CHIP_GRADIENT_START_COLOR);
+        mClockChipGradientEndColor = (SystemSettingColorPickerPreference)
+                findPreference(KEY_CLOCK_CHIP_GRADIENT_END_COLOR);
+
+        mClockChipGradientAngle = (SystemSettingSeekBarPreference)
+                findPreference(KEY_CLOCK_CHIP_GRADIENT_ANGLE);
+        mClockChipGradientAngle.setOnPreferenceChangeListener(this);
+
+        mClockChipGradientMaskText = findPreference(KEY_CLOCK_CHIP_GRADIENT_MASK_TEXT);
+        mClockChipGradientMaskText.setOnPreferenceChangeListener(this);
+
+        int currentChipStyle = Settings.System.getIntForUser(
+                resolver,
+                Settings.System.STATUSBAR_CLOCK_CHIP,
+                0,
+                UserHandle.USER_CURRENT);
+        updateClockChipGradientPrefsVisibility(currentChipStyle,
+                getClockChipGradientColorMode());
 
         mStatusBarAmPm =
                 (LineageSystemSettingListPreference) findPreference(STATUS_BAR_AM_PM);
@@ -111,12 +183,47 @@ public class Clock extends SettingsPreferenceFragment
         final PageHeroPreference hero = findPreference("clock_hero");
         hero.setValue(DateFormat.getTimeFormat(getContext()).format(new Date()));
         hero.setSummary(DateFormat.getLongDateFormat(getContext()).format(new Date()));
+        updateClockChipSummary();
     }
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
       ContentResolver resolver = getActivity().getContentResolver();
-      if (preference == mClockDateDisplay) {
+      if (preference == mClockChip) {
+            if (!(newValue instanceof Integer)) {
+                return false;
+            }
+            int style = (Integer) newValue;
+            updateClockChipGradientPrefsVisibility(style, getClockChipGradientColorMode());
+            updateClockChipSummary(style);
+            return true;
+        } else if (preference == mClockChipGradientColorMode) {
+            Integer mode = parseIntegerValue(newValue);
+            if (mode == null) {
+                return false;
+            }
+            updateClockChipGradientPrefsVisibility(getClockChipStyle(), mode);
+            return true;
+        } else if (preference == mClockChipGradientAngle) {
+            int angle = (int) newValue;
+            Settings.System.putIntForUser(
+                    resolver,
+                    Settings.System.STATUSBAR_CLOCK_CHIP_GRADIENT_ANGLE,
+                    angle,
+                    UserHandle.USER_CURRENT);
+            return true;
+        } else if (preference == mClockChipGradientMaskText) {
+            Integer value = parseIntegerValue(newValue);
+            if (value == null) {
+                return false;
+            }
+            Settings.System.putIntForUser(
+                    resolver,
+                    KEY_CLOCK_CHIP_GRADIENT_MASK_TEXT,
+                    value,
+                    UserHandle.USER_CURRENT);
+            return true;
+        } else if (preference == mClockDateDisplay) {
           int val = Integer.parseInt((String) newValue);
           if (val == 0) {
               mClockDatePosition.setEnabled(false);
@@ -190,6 +297,74 @@ public class Clock extends SettingsPreferenceFragment
             }
         }
         mClockDateFormat.setEntries(parsedDateEntries);
+    }
+
+    private static Integer parseIntegerValue(Object value) {
+        if (value == null) {
+            return null;
+        }
+        try {
+            return Integer.valueOf(String.valueOf(value));
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    private int getClockChipStyle() {
+        return Settings.System.getIntForUser(
+                requireContext().getContentResolver(),
+                Settings.System.STATUSBAR_CLOCK_CHIP,
+                0,
+                UserHandle.USER_CURRENT);
+    }
+
+    private int getClockChipGradientColorMode() {
+        return Settings.System.getIntForUser(
+                requireContext().getContentResolver(),
+                Settings.System.STATUSBAR_CLOCK_CHIP_GRADIENT_COLOR_MODE,
+                0,
+                UserHandle.USER_CURRENT);
+    }
+
+    // The picked colors only matter in custom mode, so hide them otherwise.
+    private void updateClockChipGradientPrefsVisibility(int chipStyle, int colorMode) {
+        boolean isGradient = (chipStyle == CLOCK_CHIP_STYLE_CUSTOM_GRADIENT);
+        boolean isCustomColors = isGradient
+                && colorMode == CLOCK_CHIP_GRADIENT_COLOR_MODE_CUSTOM;
+        if (mClockChipGradientColorMode != null) {
+            mClockChipGradientColorMode.setVisible(isGradient);
+        }
+        if (mClockChipGradientStartColor != null) {
+            mClockChipGradientStartColor.setVisible(isCustomColors);
+        }
+        if (mClockChipGradientEndColor != null) {
+            mClockChipGradientEndColor.setVisible(isCustomColors);
+        }
+        if (mClockChipGradientAngle != null) {
+            mClockChipGradientAngle.setVisible(isGradient);
+        }
+        if (mClockChipGradientMaskText != null) {
+            mClockChipGradientMaskText.setVisible(isGradient);
+        }
+    }
+
+    private void updateClockChipSummary() {
+        int index = Settings.System.getIntForUser(
+                requireContext().getContentResolver(),
+                Settings.System.STATUSBAR_CLOCK_CHIP,
+                0, UserHandle.USER_CURRENT);
+        updateClockChipSummary(index);
+    }
+
+    private void updateClockChipSummary(int index) {
+        if (mClockChip == null) return;
+        String[] labels = getResources().getStringArray(R.array.statusbar_clock_chip_labels);
+        if (index == 0 || labels.length == 0) {
+            mClockChip.setSummary(R.string.gesture_setting_off);
+            return;
+        }
+        String label = (index >= 0 && index < labels.length) ? labels[index] : labels[0];
+        mClockChip.setSummary(getString(R.string.gesture_setting_on) + " / " + label);
     }
 
     @Override
