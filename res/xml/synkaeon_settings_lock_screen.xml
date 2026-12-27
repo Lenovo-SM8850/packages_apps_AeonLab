@@ -86,14 +86,6 @@
             android:summary="@string/nowplaying_saved_summary"
             android:fragment="org.synkaeon.settings.fragments.lockscreen.NowPlayingSavedSongs" />
 
-        <!-- Edge light -->
-        <org.synkaeon.settings.preferences.SystemSettingPrimarySwitchPreference
-            android:key="edge_light_enabled"
-            android:title="@string/edge_light_title"
-            android:summary="@string/edge_light_summary"
-            android:fragment="org.synkaeon.settings.fragments.lockscreen.EdgeLightSettings"
-            android:defaultValue="false" />
-
         <!-- Lockscreen Media Art -->
         <org.synkaeon.settings.preferences.SystemSettingPrimarySwitchPreference
             android:key="ls_media_art_enabled"
