@@ -8,7 +8,11 @@ package org.synkaeon.settings.fragments.quicksettings;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.res.Resources;
+import android.database.ContentObserver;
+import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.UserHandle;
 import android.provider.Settings;
 
@@ -57,6 +61,7 @@ public class QuickSettings extends TilePageFragment implements
 //    private static final String KEY_QS_WIDGET_IOS_MUSIC = "qs_widget_ios_music";
 //    private static final String KEY_QS_WIDGET_PANEL = "qs_widget_panel";
 //    private static final String KEY_QS_WIDGET_SLIDER_CORNER = "qs_widget_slider_corner";
+    private static final String KEY_BRIGHTNESS_SLIDER_SHAPE = "qs_brightness_slider_shape";
     private static final String KEY_SHOW_AUTO_BRIGHTNESS = "qs_show_auto_brightness";
     private static final String KEY_SHOW_VOLUME_SLIDER = "qs_show_volume_slider";
     private static final String KEY_SHOW_RINGER_MODE = "qs_show_ringer_mode";
@@ -64,6 +69,7 @@ public class QuickSettings extends TilePageFragment implements
 //    private static final String KEY_SINGLE_QS_TONE_ENABLED = "single_qs_tone_enabled";
 
     private ListPreference mBrightnessSliderPosition;
+    private ListPreference mBrightnessSliderShape;
     private Preference mQsPanelStylePage;
     private Preference mShadeLayout;
     private ListPreference mShowBrightnessSlider;
@@ -80,6 +86,14 @@ public class QuickSettings extends TilePageFragment implements
 //    private SystemSettingSwitchPreference mQsWidgetPanel;
 //    private SystemSettingSwitchPreference mQsWidgetSliderCorner;
 //    private SystemSettingSwitchPreference mSingleQsToneEnabled;
+
+    private final ContentObserver mSliderObserver =
+            new ContentObserver(new Handler(Looper.getMainLooper())) {
+                @Override
+                public void onChange(boolean selfChange) {
+                    if (isResumed()) updateSliderPreferences();
+                }
+            };
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -107,6 +121,8 @@ public class QuickSettings extends TilePageFragment implements
 
         mBrightnessSliderPosition = findPreference(KEY_BRIGHTNESS_SLIDER_POSITION);
         mBrightnessSliderPosition.setEnabled(showSlider);
+
+        mBrightnessSliderShape = findPreference(KEY_BRIGHTNESS_SLIDER_SHAPE);
 
         mBrightnessSliderHaptic = findPreference(KEY_BRIGHTNESS_SLIDER_HAPTIC);
         mQsTileHaptic = findPreference(KEY_QS_TILE_HAPTIC);
@@ -158,10 +174,52 @@ public class QuickSettings extends TilePageFragment implements
     public void onResume() {
         super.onResume();
         updatePanelStyleSummary();
+        updateSliderPreferences();
         final ShadePanelsPreferenceController shadePanels =
                 new ShadePanelsPreferenceController(getContext(), KEY_SHADE_LAYOUT);
         mShadeLayout.setVisible(shadePanels.isAvailable());
         mShadeLayout.setSummary(shadePanels.getSummary());
+        // SystemUI writes the defaults of a new panel style a moment after the choice.
+        final ContentResolver resolver = getContext().getContentResolver();
+        for (Uri uri : new Uri[] {
+                LineageSettings.Secure.getUriFor(LineageSettings.Secure.QS_SHOW_BRIGHTNESS_SLIDER),
+                LineageSettings.Secure.getUriFor(
+                        LineageSettings.Secure.QS_BRIGHTNESS_SLIDER_POSITION),
+                Settings.System.getUriFor(KEY_SHOW_VOLUME_SLIDER),
+                Settings.System.getUriFor(KEY_BRIGHTNESS_SLIDER_SHAPE)}) {
+            resolver.registerContentObserver(uri, false, mSliderObserver);
+        }
+    }
+
+    @Override
+    public void onPause() {
+        getContext().getContentResolver().unregisterContentObserver(mSliderObserver);
+        super.onPause();
+    }
+
+    /** Shows the slider settings again, which change to the defaults of a panel style with it. */
+    private void updateSliderPreferences() {
+        final ContentResolver resolver = getContext().getContentResolver();
+        final int visibility = LineageSettings.Secure.getIntForUser(resolver,
+                LineageSettings.Secure.QS_SHOW_BRIGHTNESS_SLIDER, 1, UserHandle.USER_CURRENT);
+        mShowBrightnessSlider.setValue(String.valueOf(visibility));
+        mBrightnessSliderPosition.setValue(String.valueOf(
+                LineageSettings.Secure.getIntForUser(resolver,
+                        LineageSettings.Secure.QS_BRIGHTNESS_SLIDER_POSITION, 0,
+                        UserHandle.USER_CURRENT)));
+        mVolumeSliderMode.setValue(String.valueOf(Settings.System.getIntForUser(resolver,
+                KEY_SHOW_VOLUME_SLIDER, 0, UserHandle.USER_CURRENT)));
+        mBrightnessSliderShape.setValue(String.valueOf(Settings.System.getIntForUser(resolver,
+                KEY_BRIGHTNESS_SLIDER_SHAPE, 0, UserHandle.USER_CURRENT)));
+        updateSliderDependencies(visibility > 0);
+    }
+
+    private void updateSliderDependencies(boolean showSlider) {
+        mBrightnessSliderPosition.setEnabled(showSlider);
+        mVolumeSliderMode.setEnabled(showSlider);
+        mBrightnessSliderHaptic.setEnabled(showSlider);
+        mShowAutoBrightness.setEnabled(showSlider);
+        mShowRingerMode.setEnabled(showSlider);
     }
 
     /** Shows the panel style that is picked on its own page. */
@@ -194,13 +252,7 @@ public class QuickSettings extends TilePageFragment implements
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         if (preference == mShowBrightnessSlider) {
             int value = Integer.parseInt((String) newValue);
-            mBrightnessSliderPosition.setEnabled(value > 0);
-            mVolumeSliderMode.setEnabled(value > 0);
-            if (mBrightnessSliderHaptic != null)
-                mBrightnessSliderHaptic.setEnabled(value > 0);
-            if (mShowAutoBrightness != null)
-                mShowAutoBrightness.setEnabled(value > 0);
-            mShowRingerMode.setEnabled(value > 0);
+            updateSliderDependencies(value > 0);
             return true;
         } else if (preference == mCompactMediaPlayer
                 || preference == mBrightnessSliderHaptic
