@@ -30,20 +30,6 @@
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <org.synkaeon.settings.preferences.SectionPreferenceCategory
-        android:key="miscellaneous_multitasking_category"
-        android:title="@string/miscellaneous_multitasking_category">
-
-        <org.synkaeon.settings.preferences.SystemSettingListPreference
-            android:key="app_handle_mode"
-            android:title="@string/app_handle_mode_title"
-            android:summary="%s"
-            android:entries="@array/app_handle_mode_entries"
-            android:entryValues="@array/app_handle_mode_values"
-            android:defaultValue="0" />
-
-    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
-
-    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="miscellaneous_gestures_category"
         android:title="@string/gestures_category_title">
 
@@ -123,12 +109,6 @@
             android:summary="@string/sensor_block_summary"
             android:fragment="org.synkaeon.settings.fragments.miscellaneous.SensorBlock" />-->
 
-        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
-            android:key="show_rotation_suggestions"
-            android:title="@string/floating_rotation_button_title"
-            android:summary="@string/floating_rotation_button_summary"
-            android:defaultValue="true" />
-
         <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
             android:key="notification_bubble_apps"
             android:title="@string/notification_bubble_apps_title"
@@ -140,13 +120,6 @@
             android:title="@string/disable_flash_sms_title"
             android:summary="@string/disable_flash_sms_summary"
             android:defaultValue="false"/>
-
-        <org.synkaeon.settings.preferences.SecureSettingPrimarySwitchPreference
-            android:key="smart_pixel_filter_enabled"
-            android:title="@string/smart_pixels_title"
-            android:summary="@string/smart_pixels_summary"
-            android:fragment="org.synkaeon.settings.fragments.miscellaneous.SmartPixels"
-            android:defaultValue="false" />
 
         <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
             android:key="screenshot_clipboard_only"
