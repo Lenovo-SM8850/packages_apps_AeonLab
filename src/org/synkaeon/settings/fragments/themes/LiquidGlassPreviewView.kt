@@ -15,6 +15,8 @@ import android.graphics.Path
 import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
+import android.os.UserHandle
+import android.provider.Settings
 import android.util.AttributeSet
 import android.view.View
 import android.view.ViewOutlineProvider
@@ -75,6 +77,15 @@ class LiquidGlassPreviewView @JvmOverloads constructor(
     fun setDualTone(on: Boolean) = update { dualTone = on }
 
     fun setIosSliders(on: Boolean) = update { iosSliders = on }
+
+    /** Follows the stored settings. */
+    fun applySettings() {
+        setGlassStyle(readStyle(context))
+        setGlassOn(readInt(context, ShadeLook.KEY_LIQUID_GLASS, 0) == 1)
+        setRefraction(readRefraction(context))
+        setDualTone(readInt(context, KEY_DUAL_TONE, 0) == 1)
+        setIosSliders(readInt(context, KEY_SLIDER_STYLE, 0) == SLIDER_IOS)
+    }
 
     fun setMini(value: Boolean) {
         mini = value
@@ -280,7 +291,22 @@ class LiquidGlassPreviewView @JvmOverloads constructor(
     companion object {
         const val STYLE_IOS = 0
         const val STYLE_COLOR_OS = 1
+        const val SLIDER_IOS = 1
+        const val KEY_STYLE = "liquid_glass_style"
+        const val KEY_REFRACTION = "liquid_glass_refraction"
+        const val KEY_DUAL_TONE = "liquid_glass_dual_tone"
+        const val KEY_SLIDER_STYLE = "liquid_glass_slider_style"
+        private const val DEFAULT_REFRACTION = 60
         private const val AREA_WIDTH = 200f
         private const val AREA_HEIGHT = 240f
+
+        fun readStyle(context: Context): Int = readInt(context, KEY_STYLE, STYLE_IOS)
+
+        fun readRefraction(context: Context): Int =
+            readInt(context, KEY_REFRACTION, DEFAULT_REFRACTION)
+
+        private fun readInt(context: Context, key: String, default: Int): Int =
+            Settings.Secure.getIntForUser(context.contentResolver, key, default,
+                UserHandle.USER_CURRENT)
     }
 }

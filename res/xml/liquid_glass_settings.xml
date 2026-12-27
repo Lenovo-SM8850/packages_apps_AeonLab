@@ -6,35 +6,11 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
-    android:title="@string/liquid_glass_title">
-
-    <com.android.settingslib.widget.LayoutPreference
-        android:key="liquid_glass_style_thumbs"
-        android:layout="@layout/liquid_glass_style_thumbs"
-        android:selectable="false"
-        settings:searchable="false" />
+    android:title="@string/liquid_glass_fine_tuning_title">
 
     <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="liquid_glass_category"
         android:title="@string/liquid_glass_title">
-
-        <!-- Liquid Glass -->
-        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
-            android:key="liquid_glass"
-            android:title="@string/liquid_glass_use_title"
-            android:summary="@string/liquid_glass_use_summary"
-            android:defaultValue="false" />
-
-        <!-- Style -->
-        <org.synkaeon.settings.preferences.SecureSettingListPreference
-            android:key="liquid_glass_style"
-            android:title="@string/liquid_glass_style_title"
-            android:summary="@string/liquid_glass_style_summary"
-            android:dialogTitle="@string/liquid_glass_style_title"
-            android:entries="@array/liquid_glass_style_entries"
-            android:entryValues="@array/liquid_glass_style_values"
-            android:dependency="liquid_glass"
-            android:defaultValue="0" />
 
         <!-- Refraction, only for the iOS style -->
         <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
@@ -45,7 +21,6 @@
             settings:min="0"
             settings:interval="1"
             settings:units="%"
-            android:dependency="liquid_glass"
             android:defaultValue="60" />
 
         <!-- Dispersion, only for the iOS style -->
@@ -57,7 +32,6 @@
             settings:min="0"
             settings:interval="1"
             settings:units="%"
-            android:dependency="liquid_glass"
             android:defaultValue="0" />
 
         <!-- Slider colors, for the stock Quick Settings style -->
@@ -68,7 +42,6 @@
             android:dialogTitle="@string/liquid_glass_slider_style_title"
             android:entries="@array/liquid_glass_slider_style_entries"
             android:entryValues="@array/liquid_glass_slider_style_values"
-            android:dependency="liquid_glass"
             android:defaultValue="0" />
 
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
@@ -82,7 +55,6 @@
             android:key="liquid_glass_dual_tone"
             android:title="@string/liquid_glass_dual_tone_title"
             android:summary="@string/liquid_glass_dual_tone_summary"
-            android:dependency="liquid_glass"
             android:defaultValue="false" />
 
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
@@ -99,7 +71,6 @@
             settings:min="-100"
             settings:interval="5"
             settings:units="%"
-            android:dependency="liquid_glass"
             android:defaultValue="0" />
 
         <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
@@ -110,7 +81,6 @@
             settings:min="0"
             settings:interval="5"
             settings:units="%"
-            android:dependency="liquid_glass"
             android:defaultValue="100" />
 
         <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
@@ -121,7 +91,6 @@
             settings:min="0"
             settings:interval="5"
             settings:units="%"
-            android:dependency="liquid_glass"
             android:defaultValue="100" />
 
         <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
@@ -132,7 +101,6 @@
             settings:min="0"
             settings:interval="5"
             settings:units="%"
-            android:dependency="liquid_glass"
             android:defaultValue="100" />
 
         <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
@@ -143,7 +111,6 @@
             settings:min="0"
             settings:interval="5"
             settings:units="%"
-            android:dependency="liquid_glass"
             android:defaultValue="100" />
 
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
@@ -160,7 +127,6 @@
             settings:min="0"
             settings:interval="5"
             settings:units="%"
-            android:dependency="liquid_glass"
             android:defaultValue="100" />
 
         <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
@@ -171,7 +137,6 @@
             settings:min="-100"
             settings:interval="5"
             settings:units="%"
-            android:dependency="liquid_glass"
             android:defaultValue="0" />
 
         <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
@@ -182,7 +147,6 @@
             settings:min="80"
             settings:interval="5"
             settings:units="%"
-            android:dependency="liquid_glass"
             android:defaultValue="100" />
 
         <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
@@ -192,7 +156,6 @@
             android:max="900"
             settings:min="300"
             settings:interval="50"
-            android:dependency="liquid_glass"
             android:defaultValue="650" />
 
         <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
@@ -202,7 +165,6 @@
             android:max="900"
             settings:min="300"
             settings:interval="50"
-            android:dependency="liquid_glass"
             android:defaultValue="650" />
 
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
@@ -219,98 +181,7 @@
             settings:min="0"
             settings:interval="5"
             settings:units="%"
-            android:dependency="liquid_glass"
             android:defaultValue="100" />
-
-    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
-
-    <org.synkaeon.settings.preferences.SectionPreferenceCategory
-        android:key="blur_edge_category"
-        android:title="@string/blur_edge_category">
-
-        <org.synkaeon.settings.preferences.GlobalSettingSwitchPreference
-            android:key="ax_blur_rim_enabled"
-            android:title="@string/blur_edge_title"
-            android:summary="@string/blur_edge_summary"
-            android:defaultValue="false" />
-
-        <org.synkaeon.settings.preferences.GlobalSettingListPreference
-            android:key="ax_blur_rim_style"
-            android:title="@string/blur_edge_style_title"
-            android:summary="%s"
-            android:dialogTitle="@string/blur_edge_style_title"
-            android:entries="@array/blur_edge_style_entries"
-            android:entryValues="@array/blur_edge_style_values"
-            android:dependency="ax_blur_rim_enabled"
-            android:defaultValue="0" />
-
-        <org.synkaeon.settings.preferences.GlobalSettingSeekBarPreference
-            android:key="ax_blur_rim_strength"
-            android:title="@string/blur_edge_strength_title"
-            android:max="100"
-            settings:min="0"
-            settings:interval="5"
-            settings:units="%"
-            android:dependency="ax_blur_rim_enabled"
-            android:defaultValue="100" />
-
-        <org.synkaeon.settings.preferences.GlobalSettingSeekBarPreference
-            android:key="ax_blur_rim_light_angle"
-            android:title="@string/blur_edge_angle_title"
-            android:summary="@string/blur_edge_angle_summary"
-            android:max="355"
-            settings:min="0"
-            settings:interval="1"
-            settings:units="°"
-            android:dependency="ax_blur_rim_enabled"
-            android:defaultValue="131" />
-
-        <org.synkaeon.settings.preferences.GlobalSettingSwitchPreference
-            android:key="ax_blur_tint_override_enabled"
-            android:title="@string/blur_tint_title"
-            android:summary="@string/blur_tint_summary"
-            android:defaultValue="false" />
-
-        <org.synkaeon.settings.preferences.GlobalSettingListPreference
-            android:key="ax_blur_tint_override_mode"
-            android:title="@string/blur_tint_color_title"
-            android:summary="%s"
-            android:dialogTitle="@string/blur_tint_color_title"
-            android:entries="@array/blur_tint_color_entries"
-            android:entryValues="@array/blur_tint_color_values"
-            android:dependency="ax_blur_tint_override_enabled"
-            android:defaultValue="0" />
-
-        <org.synkaeon.settings.preferences.GlobalSettingSeekBarPreference
-            android:key="ax_blur_tint_override_alpha"
-            android:title="@string/blur_tint_strength_title"
-            android:max="100"
-            settings:min="0"
-            settings:interval="5"
-            settings:units="%"
-            android:dependency="ax_blur_tint_override_enabled"
-            android:defaultValue="50" />
-
-    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
-
-    <org.synkaeon.settings.preferences.SectionPreferenceCategory
-        android:key="liquid_glass_tab_bars_category"
-        android:title="@string/liquid_glass_tab_bars_category">
-
-        <!-- Glass tab bars -->
-        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
-            android:key="liquid_glass_tab_bars"
-            android:title="@string/liquid_glass_tab_bars_title"
-            android:summary="@string/liquid_glass_tab_bars_summary"
-            android:defaultValue="false" />
-
-        <!-- Apps -->
-        <org.synkaeon.settings.preferences.FeatureTilePreference
-            android:key="liquid_glass_tab_bars_apps"
-            android:title="@string/liquid_glass_tab_bars_apps_title"
-            android:summary="@string/liquid_glass_tab_bars_apps_summary"
-            android:dependency="liquid_glass_tab_bars"
-            android:fragment="org.synkaeon.settings.fragments.themes.LiquidGlassTabBarApps" />
 
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 

@@ -20,6 +20,7 @@ import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BatteryChargingFull
 import androidx.compose.material.icons.rounded.BatteryFull
+import androidx.compose.material.icons.rounded.BlurOn
 import androidx.compose.material.icons.rounded.CallToAction
 import androidx.compose.material.icons.rounded.DataUsage
 import androidx.compose.material.icons.rounded.EmojiEmotions
@@ -101,7 +102,8 @@ internal fun featureIcon(key: String?): ImageVector = when (key) {
     "persist.sys.ax_emoji_style" -> Icons.Rounded.EmojiEmotions
     "monet_settings" -> Icons.Rounded.Palette
     "gradient_settings" -> Icons.Rounded.Gradient
-    "liquid_glass_settings" -> Icons.Rounded.WaterDrop
+    "glass_blur_settings" -> Icons.Rounded.BlurOn
+    "liquid_glass_fine_tuning" -> Icons.Rounded.WaterDrop
     "coloros_experience_settings" -> Icons.Rounded.AutoAwesome
     "volume_panel_style_settings" -> Icons.AutoMirrored.Rounded.VolumeUp
     "icon_pack", "liquid_glass_tab_bars_apps" -> Icons.Rounded.Apps

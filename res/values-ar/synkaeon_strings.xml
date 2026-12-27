@@ -1417,7 +1417,6 @@
     <string name="dynamic_island_popup_color_mode_entry_solid_black">أسود صلب</string>
     <string name="shade_color_style_title">نمط الستارة</string>
     <string name="shade_color_style_summary">اختيار مظهر ستارة الإشعارات وواجهة فتح شاشة القفل</string>
-    <string name="shade_color_style_summary_coloros">شبه شفاف دائمًا أثناء اختيار نمط لوحة الإعدادات السريعة ColorOS</string>
     <string name="shade_color_style_aosp">ألوان Android الأصلية</string>
     <string name="shade_color_style_glass">لوحة شبه شفافة سترتها تسمح بظهور خلفيتك من خلالها</string>
     <string name="shade_color_style_tinted">لوحة مظللة بلون التمييز لديك، مع ضبابية أو بدونها</string>
@@ -1470,7 +1469,6 @@
 
     <!-- Liquid Glass -->
     <string name="liquid_glass_title">Liquid Glass</string>
-    <string name="liquid_glass_summary">عرض الأسطح الضبابية كزجاج بحافة مضيئة</string>
     <string name="liquid_glass_use_title">استخدام Liquid Glass</string>
     <string name="liquid_glass_use_summary">حوّل أسطح النظام الضبابية، مثل بطاقات الجزيرة الديناميكية، إلى زجاج</string>
     <string name="liquid_glass_style_title">النمط</string>

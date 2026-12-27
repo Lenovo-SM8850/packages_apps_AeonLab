@@ -1349,10 +1349,8 @@
     <string name="custom_gradient_angle_summary">Обертає градієнт проти годинникової стрілки. На 0° він тече від початку до кінця, вздовж напрямку заповнення слайдерів</string>
     <!-- Liquid Glass -->
     <string name="liquid_glass_title">Рідке скло</string>
-    <string name="liquid_glass_summary">Відображайте розмиті поверхні як скло з підсвіченим краєм</string>
     <string name="liquid_glass_use_title">Використовуйте рідке скло</string>
     <string name="liquid_glass_use_summary">Перетворіть матові поверхні в системі — наприклад картки в Dynamic Island — на скляні.</string>
-    <string name="liquid_glass_use_summary_no_blur">Потрібне розмиття шторки — у розділі «Швидкі налаштування»</string>
     <string name="liquid_glass_style_title">Стиль</string>
     <string name="liquid_glass_style_ios">iOS</string>
     <string name="liquid_glass_style_coloros">ColorOS</string>
@@ -1380,10 +1378,7 @@
     <string name="coloros_experience_all_summary">Увімкніть або вимкніть усі наведені нижче елементи одночасно</string>
     <string name="coloros_experience_media_title">Медіа-освітлення</string>
     <string name="coloros_experience_media_summary">Світіння, підсвічування медіакартки та індикатора відтворення на «острові»</string>
-    <string name="coloros_experience_shade_title">Тінь</string>
     <string name="coloros_experience_shade_summary">Скло ColorOS для фону шторки та карток сповіщень ColorOS незалежно від вибраного стилю Liquid Glass</string>
-    <string name="coloros_experience_volume_title">Панель гучності</string>
-    <string name="coloros_experience_volume_summary">Напівпрозорі повзунки гучності в стилі ColorOS</string>
     <string name="coloros_experience_mobile_icons_title">Значки мобільної мережі</string>
     <string name="coloros_experience_mobile_icons_summary">Індикатор рівня сигналу та позначка типу мережі в рядку стану в стилі ColorOS</string>
     <string name="coloros_experience_lockscreen_glass_title">Скло екрана блокування</string>
@@ -1753,8 +1748,6 @@
     <!-- Shade style -->
     <string name="shade_color_style_title">Стиль штор</string>
     <string name="shade_color_style_summary">Виберіть, як виглядатимуть панель сповіщень та елементи на екрані блокування</string>
-    <string name="shade_color_style_summary_coloros">Завжди прозорий, коли вибрано стиль панелі швидких налаштувань ColorOS</string>
-    <string name="shade_color_style_summary_liquid_glass">Завжди прозоре, поки нанесено «рідке скло»</string>
     <string name="shade_color_style_aosp">Кольори стандартного Android</string>
     <string name="shade_color_style_glass">Прозора матова панель, крізь яку видно шпалери</string>
     <string name="shade_color_style_tinted">Панель, тонована вашим акцентним кольором, — з розмиттям або без нього</string>

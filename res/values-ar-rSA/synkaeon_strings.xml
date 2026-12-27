@@ -1316,10 +1316,8 @@
     <string name="custom_gradient_angle_summary">يدوّر التدرّج عكس اتجاه عقارب الساعة. عند 0° يتدفق من البداية إلى النهاية، وفق اتجاه التعبئة في أشرطة التمرير</string>
     <!-- Liquid Glass -->
     <string name="liquid_glass_title">Liquid Glass</string>
-    <string name="liquid_glass_summary">عرض الأسطح الضبابية كزجاج بحافة مضيئة</string>
     <string name="liquid_glass_use_title">استخدام Liquid Glass</string>
     <string name="liquid_glass_use_summary">حوّل أسطح النظام الضبابية، مثل بطاقات الجزيرة الديناميكية، إلى زجاج</string>
-    <string name="liquid_glass_use_summary_no_blur">يتطلب تمويه لوحة الإشعارات، ضمن الإعدادات السريعة</string>
     <string name="liquid_glass_style_title">النمط</string>
     <string name="liquid_glass_style_ios">iOS</string>
     <string name="liquid_glass_style_coloros">ColorOS</string>
@@ -1347,10 +1345,7 @@
     <string name="coloros_experience_all_summary">تفعيل أو إيقاف كل قسم أدناه دفعة واحدة</string>
     <string name="coloros_experience_media_title">أضواء الوسائط</string>
     <string name="coloros_experience_media_summary">توهّج وإضاءة بطاقة الوسائط وإضاءة شريط التقدّم في الجزيرة</string>
-    <string name="coloros_experience_shade_title">لوحة الإشعارات</string>
     <string name="coloros_experience_shade_summary">زجاج ColorOS خلف لوحة الإشعارات وبطاقات إشعارات ColorOS، أيًا كان نمط الزجاج السائل</string>
-    <string name="coloros_experience_volume_title">لوحة التحكم بالصوت</string>
-    <string name="coloros_experience_volume_summary">أشرطة تمرير مستوى الصوت الزجاجية بأسلوب ColorOS</string>
     <string name="coloros_experience_mobile_icons_title">أيقونات الشبكة</string>
     <string name="coloros_experience_mobile_icons_summary">أشرطة الإشارة وملصق نوع الشبكة في شريط الحالة بأسلوب ColorOS</string>
     <string name="coloros_experience_lockscreen_glass_title">زجاج شاشة القفل</string>
@@ -1718,8 +1713,6 @@
     <!-- Shade style -->
     <string name="shade_color_style_title">نمط الستارة</string>
     <string name="shade_color_style_summary">اختيار مظهر ستارة الإشعارات وواجهة فتح شاشة القفل</string>
-    <string name="shade_color_style_summary_coloros">شبه شفاف دائمًا أثناء اختيار نمط لوحة الإعدادات السريعة ColorOS</string>
-    <string name="shade_color_style_summary_liquid_glass">دائمًا شفاف أثناء تفعيل الزجاج السائل</string>
     <string name="shade_color_style_aosp">ألوان Android الأصلية</string>
     <string name="shade_color_style_glass">لوحة شبه شفافة سترتها تسمح بظهور خلفيتك من خلالها</string>
     <string name="shade_color_style_tinted">لوحة مظللة بلون التمييز لديك، مع ضبابية أو بدونها</string>

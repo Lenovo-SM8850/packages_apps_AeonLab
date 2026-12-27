@@ -25,7 +25,8 @@ class ColorOSExperienceSettings : SettingsPreferenceFragment() {
 
         master = findPreference(KEY_MASTER)!!
         master.isChecked = PARTS.any { readPart(it) }
-        // The master switch writes every part, so each part shows its own state.
+        // The master switch writes every part, so each part shows its own state. The shade and the
+        // volume panel are picked on other pages, and have no row here.
         master.setOnPreferenceChangeListener { _, newValue ->
             val on = newValue == true
             putInt(KEY_MASTER, if (on) 1 else 0)
@@ -50,7 +51,7 @@ class ColorOSExperienceSettings : SettingsPreferenceFragment() {
 
     override fun onResume() {
         super.onResume()
-        // The island part can be switched from the Dynamic Island page too.
+        // The shade is switched on the Glass & blur page and the volume panel on its style page.
         PARTS.forEach { part ->
             findPreference<SwitchPreferenceCompat>(part.key)?.isChecked = readPart(part)
         }
@@ -78,7 +79,6 @@ class ColorOSExperienceSettings : SettingsPreferenceFragment() {
     private companion object {
         const val KEY_MASTER = "cos_experience"
         const val UNSET = -1
-
 
         val PARTS = listOf(
             Part("cos_media"),

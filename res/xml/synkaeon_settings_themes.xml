@@ -44,29 +44,12 @@
         android:key="themes_monet_colors_category"
         android:title="@string/themes_monet_colors_category">
 
-        <!-- Dialog and toast blur -->
-        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
-            android:key="dialog_blur_enabled"
-            android:title="@string/dialog_blur_title"
-            android:summary="@string/dialog_blur_summary"
-            android:defaultValue="true" />
-
         <!-- Monet settings -->
         <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="monet_settings"
             android:title="@string/themes_monet_title"
             android:summary="@string/themes_monet_summary"
             android:fragment="org.synkaeon.settings.fragments.themes.ColorsSettingsFragment" />
-
-        <!-- Shade style -->
-        <org.synkaeon.settings.preferences.SecureSettingListPreference
-            android:key="shade_color_style"
-            android:title="@string/shade_color_style_title"
-            android:summary="@string/shade_color_style_summary"
-            android:dialogTitle="@string/shade_color_style_title"
-            android:entries="@array/shade_color_style_entries"
-            android:entryValues="@array/shade_color_style_values"
-            android:defaultValue="0" />
 
         <!-- Gradient Customization -->
         <org.synkaeon.settings.preferences.FeatureTilePreference
@@ -75,12 +58,12 @@
             android:summary="@string/gradient_settings_summary"
             android:fragment="org.synkaeon.settings.fragments.themes.GradientSettings" />
 
-        <!-- Liquid Glass -->
+        <!-- Glass and blur -->
         <org.synkaeon.settings.preferences.FeatureTilePreference
-            android:key="liquid_glass_settings"
-            android:title="@string/liquid_glass_title"
-            android:summary="@string/liquid_glass_summary"
-            android:fragment="org.synkaeon.settings.fragments.themes.LiquidGlassSettings" />
+            android:key="glass_blur_settings"
+            android:title="@string/glass_blur_title"
+            android:summary="@string/glass_blur_summary"
+            android:fragment="org.synkaeon.settings.fragments.themes.GlassBlurSettings" />
 
         <!-- ColorOS experience -->
         <org.synkaeon.settings.preferences.FeatureTilePreference

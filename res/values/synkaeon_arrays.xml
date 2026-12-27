@@ -1790,6 +1790,12 @@
         <item>@string/shade_color_style_tinted</item>
     </string-array>
  
+    <string-array name="shade_look_solid_entries">
+        <item>@string/shade_look_solid_aosp</item>
+        <item>@string/shade_look_solid_glass</item>
+        <item>@string/shade_look_solid_tinted</item>
+    </string-array>
+
     <string-array name="shade_color_style_values" translatable="false">
         <item>0</item>
         <item>1</item>

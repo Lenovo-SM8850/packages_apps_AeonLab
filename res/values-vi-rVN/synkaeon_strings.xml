@@ -1337,10 +1337,8 @@
     <string name="custom_gradient_angle_summary">Xoay dải chuyển màu ngược chiều kim đồng hồ. Ở 0°, màu chuyển từ đầu đến cuối, cùng hướng tô màu của thanh trượt.</string>
     <!-- Liquid Glass -->
     <string name="liquid_glass_title">Liquid Glass</string>
-    <string name="liquid_glass_summary">Hiển thị các bề mặt làm mờ như kính có viền sáng</string>
     <string name="liquid_glass_use_title">Dùng Liquid Glass</string>
     <string name="liquid_glass_use_summary">Áp dụng hiệu ứng kính cho các bề mặt trong mờ của hệ thống, chẳng hạn thẻ Dynamic Island</string>
-    <string name="liquid_glass_use_summary_no_blur">Cần bật làm mờ bảng thông báo trong mục Cài đặt nhanh</string>
     <string name="liquid_glass_style_title">Kiểu biểu tượng</string>
     <string name="liquid_glass_style_ios">iOS</string>
     <string name="liquid_glass_style_coloros">ColorOS</string>
@@ -1368,10 +1366,7 @@
     <string name="coloros_experience_all_summary">Bật hoặc tắt đồng thời mọi mục bên dưới</string>
     <string name="coloros_experience_media_title">Ánh sáng phương tiện</string>
     <string name="coloros_experience_media_summary">Hiệu ứng sáng, ánh sáng thẻ phương tiện và thanh tìm kiếm trên Dynamic Island</string>
-    <string name="coloros_experience_shade_title">Bảng thông báo</string>
     <string name="coloros_experience_shade_summary">Hiệu ứng kính ColorOS phía sau bảng và thẻ thông báo ColorOS, bất kể kiểu Liquid Glass là gì</string>
-    <string name="coloros_experience_volume_title">Bảng điều chỉnh âm lượng</string>
-    <string name="coloros_experience_volume_summary">Thanh trượt âm lượng hiệu ứng kính theo phong cách ColorOS</string>
     <string name="coloros_experience_mobile_icons_title">Biểu tượng mạng di động</string>
     <string name="coloros_experience_mobile_icons_summary">Cột sóng và nhãn loại mạng trên thanh trạng thái theo phong cách ColorOS</string>
     <string name="coloros_experience_lockscreen_glass_title">Hiệu ứng kính màn hình khóa</string>
@@ -1734,8 +1729,6 @@
     <!-- Shade style -->
     <string name="shade_color_style_title">Kiểu bảng thông báo</string>
     <string name="shade_color_style_summary">Chọn giao diện bảng thông báo và màn hình nhập mã mở khóa</string>
-    <string name="shade_color_style_summary_coloros">Luôn dùng kiểu Trong suốt khi bảng Cài đặt nhanh ở chế độ ColorOS</string>
-    <string name="shade_color_style_summary_liquid_glass">Luôn dùng kiểu Trong suốt khi Liquid Glass được bật</string>
     <string name="shade_color_style_aosp">Màu Android mặc định</string>
     <string name="shade_color_style_glass">Bảng trong mờ kiểu kính phủ sương, vẫn thấy hình nền</string>
     <string name="shade_color_style_tinted">Bảng phủ màu nhấn, có thể bật hoặc tắt làm mờ</string>

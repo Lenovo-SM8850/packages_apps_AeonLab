@@ -863,7 +863,7 @@
     <string name="qs_panel_style_card">Card</string>
     <string name="qs_panel_style_coloros" translatable="false">ColorOS</string>
     <string name="qs_panel_style_coloros_shade_title">Use the ColorOS shade too?</string>
-    <string name="qs_panel_style_coloros_shade_message">The ColorOS panel works on any shade. The ColorOS shade adds its glass behind the shade and its notification cards. You can change this later under Themes, ColorOS experience.</string>
+    <string name="qs_panel_style_coloros_shade_message">The ColorOS panel works on any shade. The ColorOS shade adds its glass behind the shade and its notification cards. You can change this later under Themes, Glass &amp; blur.</string>
     <string name="qs_panel_style_coloros_shade_use">Use it</string>
     <string name="qs_panel_style_nothingos" translatable="false">NothingOS</string>
     <string name="qs_panel_style_remix" translatable="false">Remix</string>
@@ -1492,16 +1492,32 @@
     <string name="custom_gradient_angle_title">Gradient angle</string>
     <string name="custom_gradient_angle_summary">Rotates the gradient counter-clockwise. At 0° it flows from start to end, along the fill direction for sliders</string>
 
+    <!-- Glass and blur -->
+    <string name="glass_blur_title">Glass &amp; blur</string>
+    <string name="glass_blur_summary">Shade look, Liquid Glass and blur</string>
+    <string name="shade_look_title">Shade look in use</string>
+    <string name="shade_look_nothing">Nothing panel, flat and solid</string>
+    <string name="shade_look_coloros">ColorOS shade</string>
+    <string name="shade_look_coloros_liquid_glass">ColorOS shade with Liquid Glass</string>
+    <string name="shade_look_solid_aosp">Solid, stock Android colors</string>
+    <string name="shade_look_solid_glass">Solid, neutral colors</string>
+    <string name="shade_look_solid_tinted">Solid, tinted with your accent color</string>
+    <string name="shade_look_not_nothing">Not on the shade: the Nothing panel is used</string>
+    <string name="shade_look_not_coloros">Not on the shade: the ColorOS shade is used</string>
+    <string name="shade_look_not_liquid_glass">Not on the shade: Liquid Glass is used</string>
+    <string name="shade_look_not_blurred">Not on the shade: blur is off</string>
+    <string name="shade_look_coloros_needs">Needs the ColorOS QS panel style or Liquid Glass</string>
+    <string name="shade_look_no_window_blur">Window blur is off, for example with Battery Saver on</string>
+
     <!-- Liquid Glass -->
     <string name="liquid_glass_title">Liquid Glass</string>
-    <string name="liquid_glass_summary">Draw blurred surfaces as glass with a lit rim</string>
     <string name="liquid_glass_use_title">Use Liquid Glass</string>
     <string name="liquid_glass_use_summary">Turn the frosted surfaces of the system, such as the Dynamic Island cards, into glass</string>
-    <string name="liquid_glass_use_summary_no_blur">Needs the shade blur, under Quick Settings</string>
     <string name="liquid_glass_style_title">Style</string>
     <string name="liquid_glass_style_ios">iOS</string>
     <string name="liquid_glass_style_coloros">ColorOS</string>
-    <string name="liquid_glass_style_summary">%s look for the glass surfaces. The ColorOS shade is its own switch, under ColorOS experience</string>
+    <string name="liquid_glass_style_summary">%s look for the glass surfaces. The ColorOS shade is its own switch</string>
+    <string name="liquid_glass_fine_tuning_title">Fine tuning</string>
     <string name="liquid_glass_refraction_title">Refraction</string>
     <string name="liquid_glass_refraction_summary">How far the rim of the glass bends what lies behind it</string>
     <string name="liquid_glass_dispersion_title">Dispersion</string>
@@ -1537,7 +1553,6 @@
     <string name="liquid_glass_lock_category">Lock screen</string>
     <string name="liquid_glass_lock_blur_title">Lock screen blur</string>
     <string name="liquid_glass_lock_blur_summary">Blur behind the notifications, lock icon and shortcuts</string>
-    <string name="blur_edge_category">Edge highlight and blur tint</string>
     <string name="blur_edge_title">Edge highlight</string>
     <string name="blur_edge_summary">A lit rim around glass and blurred surfaces, in place of the rim of the glass</string>
     <string name="blur_edge_style_title">Edge style</string>
@@ -1565,14 +1580,11 @@
     <string name="coloros_experience_title">ColorOS experience</string>
     <string name="coloros_experience_summary">Lights and motion in the ColorOS style</string>
     <string name="coloros_experience_all_title">Use all ColorOS features</string>
-    <string name="coloros_experience_all_summary">Turn every part below on or off at once</string>
+    <string name="coloros_experience_all_summary">Turn every part below, the shade and the volume panel on or off at once</string>
     <string name="coloros_experience_media_title">Media lights</string>
     <string name="coloros_experience_media_summary">Glow, media card light and seek bar light on the island</string>
-    <string name="coloros_experience_shade_title">Shade</string>
     <string name="coloros_experience_shade_summary">ColorOS glass behind the shade and ColorOS notification cards, whatever the Liquid Glass style is</string>
 
-    <string name="coloros_experience_volume_title">Volume panel</string>
-    <string name="coloros_experience_volume_summary">Glass volume sliders in the ColorOS style</string>
     <string name="coloros_experience_mobile_icons_title">Mobile and Wi-Fi icons</string>
     <string name="coloros_experience_mobile_icons_summary">Signal bars, network type label and Wi-Fi icon in the status bar in the ColorOS style</string>
     <string name="coloros_experience_lockscreen_glass_title">Lock screen glass</string>
@@ -2014,8 +2026,6 @@
     <!-- Shade style -->
     <string name="shade_color_style_title">Shade style</string>
     <string name="shade_color_style_summary">Choose how the notification shade and lock screen bouncer look</string>
-    <string name="shade_color_style_summary_coloros">Always Clear while the ColorOS QS panel style is selected</string>
-    <string name="shade_color_style_summary_liquid_glass">Always Clear while Liquid Glass is on</string>
     <string name="shade_color_style_aosp">Stock Android colors</string>
     <string name="shade_color_style_glass">Clear, frosted panel that lets your wallpaper show through</string>
     <string name="shade_color_style_tinted">Panel tinted with your accent color, with or without blur</string>

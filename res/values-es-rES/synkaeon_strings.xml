@@ -1365,10 +1365,8 @@ Suplantación avanzada (spoofing):
     <string name="custom_gradient_angle_summary">Gira el degradado en sentido antihorario. A 0° va del inicio al final, siguiendo la dirección de llenado en los controles</string>
     <!-- Liquid Glass -->
     <string name="liquid_glass_title">Liquid Glass</string>
-    <string name="liquid_glass_summary">Dibuja las superficies desenfocadas como cristal con un borde iluminado</string>
     <string name="liquid_glass_use_title">Usar Liquid Glass</string>
     <string name="liquid_glass_use_summary">Convierte en cristal las superficies esmeriladas del sistema, como las tarjetas de Dynamic Island</string>
-    <string name="liquid_glass_use_summary_no_blur">Requiere el desenfoque del panel, en Ajustes rápidos</string>
     <string name="liquid_glass_style_title">Estilo</string>
     <string name="liquid_glass_style_ios">iOS</string>
     <string name="liquid_glass_style_coloros">ColorOS</string>
@@ -1396,10 +1394,7 @@ Suplantación avanzada (spoofing):
     <string name="coloros_experience_all_summary">Activa o desactiva a la vez todas las opciones de abajo</string>
     <string name="coloros_experience_media_title">Luces multimedia</string>
     <string name="coloros_experience_media_summary">Brillo, luz de la tarjeta multimedia y de la barra de progreso en la isla</string>
-    <string name="coloros_experience_shade_title">Panel</string>
     <string name="coloros_experience_shade_summary">Cristal de ColorOS detrás del panel y en las tarjetas de notificación de ColorOS, sea cual sea el estilo de Liquid Glass</string>
-    <string name="coloros_experience_volume_title">Panel de volumen</string>
-    <string name="coloros_experience_volume_summary">Controles de volumen de cristal al estilo ColorOS</string>
     <string name="coloros_experience_mobile_icons_title">Iconos de red móvil</string>
     <string name="coloros_experience_mobile_icons_summary">Barras de señal y etiqueta del tipo de red en la barra de estado, al estilo ColorOS</string>
     <string name="coloros_experience_lockscreen_glass_title">Cristal de la pantalla de bloqueo</string>
@@ -1766,8 +1761,6 @@ Suplantación avanzada (spoofing):
     <!-- Shade style -->
     <string name="shade_color_style_title">Estilo del panel</string>
     <string name="shade_color_style_summary">Elige cómo se ven el panel de notificaciones y el desbloqueo de la pantalla de bloqueo</string>
-    <string name="shade_color_style_summary_coloros">Siempre transparente mientras esté elegido el estilo de panel de Ajustes rápidos de ColorOS</string>
-    <string name="shade_color_style_summary_liquid_glass">Siempre transparente mientras Liquid Glass esté activo</string>
     <string name="shade_color_style_aosp">Colores estándar de Android</string>
     <string name="shade_color_style_glass">Panel transparente y esmerilado que deja ver el fondo</string>
     <string name="shade_color_style_tinted">Panel con tu color de acento, con o sin desenfoque</string>

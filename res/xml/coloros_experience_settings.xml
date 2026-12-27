@@ -34,20 +34,6 @@
             android:summary="@string/coloros_experience_media_summary"
             android:persistent="false" />
 
-        <!-- Shade -->
-        <androidx.preference.SwitchPreferenceCompat
-            android:key="cos_shade"
-            android:title="@string/coloros_experience_shade_title"
-            android:summary="@string/coloros_experience_shade_summary"
-            android:persistent="false" />
-
-        <!-- Volume panel -->
-        <androidx.preference.SwitchPreferenceCompat
-            android:key="cos_volume"
-            android:title="@string/coloros_experience_volume_title"
-            android:summary="@string/coloros_experience_volume_summary"
-            android:persistent="false" />
-
         <!-- Mobile icons -->
         <androidx.preference.SwitchPreferenceCompat
             android:key="cos_mobile_icons"

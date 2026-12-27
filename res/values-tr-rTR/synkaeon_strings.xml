@@ -1341,10 +1341,8 @@
     <string name="custom_gradient_angle_summary">Gradyanı saat yönünün tersine döndürür. 0°\'de baştan sona akar, kaydırıcılar için dolum yönü üzeri</string>
     <!-- Liquid Glass -->
     <string name="liquid_glass_title">Sıvı Cam</string>
-    <string name="liquid_glass_summary">Bulanık yüzeyleri ışıklı kenarlı cam olarak çiz</string>
     <string name="liquid_glass_use_title">Sıvı Cam kullan</string>
     <string name="liquid_glass_use_summary">Dynamic Island kartları gibi sistemin buzlu yüzeylerini cama dönüştür</string>
-    <string name="liquid_glass_use_summary_no_blur">Hızlı Ayarlar altındaki gölge bulanıklığı gerekir</string>
     <string name="liquid_glass_style_title">Stil</string>
     <string name="liquid_glass_style_ios">iOS</string>
     <string name="liquid_glass_style_coloros">ColorOS</string>
@@ -1372,10 +1370,7 @@
     <string name="coloros_experience_all_summary">Aşağıdaki her şeyi tek seferde aç veya kapat</string>
     <string name="coloros_experience_media_title">Medya ışıkları</string>
     <string name="coloros_experience_media_summary">Adada parıltı, medya kartı ışığı ve ilerleme çubuğu ışığı</string>
-    <string name="coloros_experience_shade_title">Gölge</string>
     <string name="coloros_experience_shade_summary">Liquid Glass stili ne olursa olsun, gölgenin arkasında ColorOS camı ve ColorOS bildirim kartları</string>
-    <string name="coloros_experience_volume_title">Ses paneli</string>
-    <string name="coloros_experience_volume_summary">ColorOS tarzında cam ses kaydırıcıları</string>
     <string name="coloros_experience_mobile_icons_title">Mobil simgeler</string>
     <string name="coloros_experience_mobile_icons_summary">Durum çubuğunda ColorOS tarzında sinyal çubukları ve ağ türü etiketi</string>
     <string name="coloros_experience_lockscreen_glass_title">Kilit ekranı camı</string>
@@ -1742,8 +1737,6 @@
     <!-- Shade style -->
     <string name="shade_color_style_title">Gölge stili</string>
     <string name="shade_color_style_summary">Bildirim gölgesinin ve kilit ekranı bouncer\'ının görünümünü seçin</string>
-    <string name="shade_color_style_summary_coloros">ColorOS HA paneli stili seçiliyken her zaman Şeffaf</string>
-    <string name="shade_color_style_summary_liquid_glass">Liquid Glass açıkken her zaman Şeffaf</string>
     <string name="shade_color_style_aosp">Stok Android renkleri</string>
     <string name="shade_color_style_glass">Duvar kâğıdınızın görünmesine izin veren şeffaf, buzlu panel</string>
     <string name="shade_color_style_tinted">Vurgu renginizle tonlanmış panel, bulanıklıkla veya bulanıklıksız</string>

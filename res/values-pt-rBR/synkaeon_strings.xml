@@ -1336,10 +1336,8 @@
     <string name="custom_gradient_angle_summary">Gira o gradiente no sentido anti-horário. Em 0° ele flui do início ao fim, na direção de preenchimento dos controles deslizantes</string>
     <!-- Liquid Glass -->
     <string name="liquid_glass_title">Vidro líquido</string>
-    <string name="liquid_glass_summary">Desenha superfícies desfocadas como vidro, com uma borda iluminada</string>
     <string name="liquid_glass_use_title">Usar Liquid Glass</string>
     <string name="liquid_glass_use_summary">Transforma as superfícies foscas do sistema, como os cartões da Dynamic Island, em vidro</string>
-    <string name="liquid_glass_use_summary_no_blur">Requer o desfoque do painel, em Configurações rápidas</string>
     <string name="liquid_glass_style_title">Estilo</string>
     <string name="liquid_glass_style_ios">iOS</string>
     <string name="liquid_glass_style_coloros">ColorOS</string>
@@ -1367,10 +1365,7 @@
     <string name="coloros_experience_all_summary">Ativar ou desativar de uma só vez todas as partes abaixo</string>
     <string name="coloros_experience_media_title">Luzes de mídia</string>
     <string name="coloros_experience_media_summary">Halo, luz do cartão de mídia e luz da barra de busca na ilha</string>
-    <string name="coloros_experience_shade_title">Painel</string>
     <string name="coloros_experience_shade_summary">Vidro do ColorOS atrás do painel e cartões de notificação do ColorOS, seja qual for o estilo do Liquid Glass</string>
-    <string name="coloros_experience_volume_title">Painel de volume</string>
-    <string name="coloros_experience_volume_summary">Controles deslizantes de volume de vidro no estilo ColorOS</string>
     <string name="coloros_experience_mobile_icons_title">Ícones de rede móvel</string>
     <string name="coloros_experience_mobile_icons_summary">Barras de sinal e rótulo do tipo de rede na barra de status no estilo ColorOS</string>
     <string name="coloros_experience_lockscreen_glass_title">Vidro na tela de bloqueio</string>
@@ -1738,8 +1733,6 @@
     <!-- Shade style -->
     <string name="shade_color_style_title">Estilo do painel</string>
     <string name="shade_color_style_summary">Escolha a aparência do painel de notificações e da tela de desbloqueio</string>
-    <string name="shade_color_style_summary_coloros">Sempre translúcido enquanto o estilo ColorOS do painel de Configurações rápidas estiver selecionado</string>
-    <string name="shade_color_style_summary_liquid_glass">Sempre translúcido enquanto o Liquid Glass estiver ativado</string>
     <string name="shade_color_style_aosp">Cores padrão do Android</string>
     <string name="shade_color_style_glass">Painel translúcido e fosco que deixa o papel de parede aparecer</string>
     <string name="shade_color_style_tinted">Painel com tom da cor de destaque, com ou sem desfoque</string>

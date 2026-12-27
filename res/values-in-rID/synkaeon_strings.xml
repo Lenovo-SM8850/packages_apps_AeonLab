@@ -1390,7 +1390,6 @@
     <!-- Shade style -->
     <string name="shade_color_style_title">Gaya shade</string>
     <string name="shade_color_style_summary">Pilih tampilan shade notifikasi dan bouncer lock screen</string>
-    <string name="shade_color_style_summary_coloros">Selalu Bening jika menggunakan gaya panel cepat ColorOS</string>
     <string name="shade_color_style_aosp">Warna Stock Android</string>
     <string name="shade_color_style_glass">Jernih, panel frosted yang biarkan wallpaper Anda terlihat</string>
     <string name="shade_color_style_tinted">Panel berwarna aksen pilihan Anda, dengan atau tanpa blur</string>

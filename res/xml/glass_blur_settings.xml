@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Evolution X
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
+    android:title="@string/glass_blur_title">
+
+    <!-- Worked out from the settings below and the QS panel style, see ShadeLook. -->
+    <Preference
+        android:key="shade_look"
+        android:title="@string/shade_look_title"
+        android:selectable="false"
+        settings:searchable="false" />
+
+    <!-- In the order SystemUI puts them in. -->
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
+        android:key="glass_blur_shade_category"
+        android:title="@string/liquid_glass_shade_category">
+
+        <!-- ColorOS shade -->
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="cos_shade"
+            android:title="@string/shade_look_coloros"
+            android:summary="@string/coloros_experience_shade_summary"
+            android:persistent="false" />
+
+        <!-- Liquid Glass -->
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+            android:key="liquid_glass"
+            android:title="@string/liquid_glass_use_title"
+            android:summary="@string/liquid_glass_use_summary"
+            android:defaultValue="false" />
+
+        <!-- Shade style -->
+        <org.synkaeon.settings.preferences.SecureSettingListPreference
+            android:key="shade_color_style"
+            android:title="@string/shade_color_style_title"
+            android:summary="@string/shade_color_style_summary"
+            android:dialogTitle="@string/shade_color_style_title"
+            android:entries="@array/shade_color_style_entries"
+            android:entryValues="@array/shade_color_style_values"
+            android:defaultValue="0" />
+
+        <!-- Shade blur -->
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+            android:key="qs_blur_enabled"
+            android:title="@string/qs_shade_blur_title"
+            android:summary="@string/qs_shade_blur_summary"
+            android:defaultValue="true" />
+
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
+        android:key="glass_blur_liquid_glass_category"
+        android:title="@string/liquid_glass_title">
+
+        <com.android.settingslib.widget.LayoutPreference
+            android:key="liquid_glass_style_thumbs"
+            android:layout="@layout/liquid_glass_style_thumbs"
+            android:selectable="false"
+            settings:searchable="false" />
+
+        <!-- Style -->
+        <org.synkaeon.settings.preferences.SecureSettingListPreference
+            android:key="liquid_glass_style"
+            android:title="@string/liquid_glass_style_title"
+            android:summary="@string/liquid_glass_style_summary"
+            android:dialogTitle="@string/liquid_glass_style_title"
+            android:entries="@array/liquid_glass_style_entries"
+            android:entryValues="@array/liquid_glass_style_values"
+            android:dependency="liquid_glass"
+            android:defaultValue="0" />
+
+        <!-- Fine tuning -->
+        <org.synkaeon.settings.preferences.FeatureTilePreference
+            android:key="liquid_glass_fine_tuning"
+            android:title="@string/liquid_glass_fine_tuning_title"
+            android:dependency="liquid_glass"
+            android:fragment="org.synkaeon.settings.fragments.themes.LiquidGlassSettings" />
+
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
+        android:key="glass_blur_blur_category"
+        android:title="@string/ls_media_art_filter_blur">
+
+        <!-- Dialog and toast blur -->
+        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
+            android:key="dialog_blur_enabled"
+            android:title="@string/dialog_blur_title"
+            android:summary="@string/dialog_blur_summary"
+            android:defaultValue="true" />
+
+        <org.synkaeon.settings.preferences.GlobalSettingSwitchPreference
+            android:key="ax_blur_rim_enabled"
+            android:title="@string/blur_edge_title"
+            android:summary="@string/blur_edge_summary"
+            android:defaultValue="false" />
+
+        <org.synkaeon.settings.preferences.GlobalSettingListPreference
+            android:key="ax_blur_rim_style"
+            android:title="@string/blur_edge_style_title"
+            android:summary="%s"
+            android:dialogTitle="@string/blur_edge_style_title"
+            android:entries="@array/blur_edge_style_entries"
+            android:entryValues="@array/blur_edge_style_values"
+            android:dependency="ax_blur_rim_enabled"
+            android:defaultValue="0" />
+
+        <org.synkaeon.settings.preferences.GlobalSettingSeekBarPreference
+            android:key="ax_blur_rim_strength"
+            android:title="@string/blur_edge_strength_title"
+            android:max="100"
+            settings:min="0"
+            settings:interval="5"
+            settings:units="%"
+            android:dependency="ax_blur_rim_enabled"
+            android:defaultValue="100" />
+
+        <org.synkaeon.settings.preferences.GlobalSettingSeekBarPreference
+            android:key="ax_blur_rim_light_angle"
+            android:title="@string/blur_edge_angle_title"
+            android:summary="@string/blur_edge_angle_summary"
+            android:max="355"
+            settings:min="0"
+            settings:interval="1"
+            settings:units="°"
+            android:dependency="ax_blur_rim_enabled"
+            android:defaultValue="131" />
+
+        <org.synkaeon.settings.preferences.GlobalSettingSwitchPreference
+            android:key="ax_blur_tint_override_enabled"
+            android:title="@string/blur_tint_title"
+            android:summary="@string/blur_tint_summary"
+            android:defaultValue="false" />
+
+        <org.synkaeon.settings.preferences.GlobalSettingListPreference
+            android:key="ax_blur_tint_override_mode"
+            android:title="@string/blur_tint_color_title"
+            android:summary="%s"
+            android:dialogTitle="@string/blur_tint_color_title"
+            android:entries="@array/blur_tint_color_entries"
+            android:entryValues="@array/blur_tint_color_values"
+            android:dependency="ax_blur_tint_override_enabled"
+            android:defaultValue="0" />
+
+        <org.synkaeon.settings.preferences.GlobalSettingSeekBarPreference
+            android:key="ax_blur_tint_override_alpha"
+            android:title="@string/blur_tint_strength_title"
+            android:max="100"
+            settings:min="0"
+            settings:interval="5"
+            settings:units="%"
+            android:dependency="ax_blur_tint_override_enabled"
+            android:defaultValue="50" />
+
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
+        android:key="liquid_glass_tab_bars_category"
+        android:title="@string/liquid_glass_tab_bars_category">
+
+        <!-- Glass tab bars -->
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+            android:key="liquid_glass_tab_bars"
+            android:title="@string/liquid_glass_tab_bars_title"
+            android:summary="@string/liquid_glass_tab_bars_summary"
+            android:defaultValue="false" />
+
+        <!-- Apps -->
+        <org.synkaeon.settings.preferences.FeatureTilePreference
+            android:key="liquid_glass_tab_bars_apps"
+            android:title="@string/liquid_glass_tab_bars_apps_title"
+            android:summary="@string/liquid_glass_tab_bars_apps_summary"
+            android:dependency="liquid_glass_tab_bars"
+            android:fragment="org.synkaeon.settings.fragments.themes.LiquidGlassTabBarApps" />
+
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
+</PreferenceScreen>

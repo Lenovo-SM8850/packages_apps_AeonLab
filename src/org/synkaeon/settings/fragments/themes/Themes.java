@@ -46,7 +46,6 @@ public class Themes extends TilePageFragment {
     private static final String KEY_ICONS_CATEGORY = "themes_icons_category";
     private static final String KEY_LOCK_SOUND = "lock_sound";
     private static final String KEY_NAVBAR_ICONS = "android.theme.customization.navbar";
-    private static final String KEY_SHADE_COLOR_STYLE = "shade_color_style";
     private static final String KEY_UDFPS_ANIMATION = "udfps_animation";
     private static final String KEY_UDFPS_ICON = "udfps_icon";
     private static final String KEY_UNLOCK_SOUND = "unlock_sound";
@@ -113,16 +112,6 @@ public class Themes extends TilePageFragment {
         updateBootAnimationSummary();
         updateFontSummary();
         updateEmojiSummary();
-        updateShadeStyleState();
-    }
-
-    private void updateShadeStyleState() {
-        Preference pref = findPreference(KEY_SHADE_COLOR_STYLE);
-        if (pref == null) return;
-        // The ColorOS shade and Liquid Glass draw the shade themselves, so the style is locked
-        // while either does.
-        ShadeStyleLock.bind(pref,
-                ShadeStyleLock.isShadeBlurOn(getContext().getContentResolver()));
     }
 
     private void updateBootAnimationSummary() {
@@ -149,7 +138,6 @@ public class Themes extends TilePageFragment {
         updateBootAnimationSummary();
         updateFontSummary();
         updateEmojiSummary();
-        updateShadeStyleState();
         PreferenceUtils.reloadCustomPrimarySwitches(getPreferenceScreen());
     }
 
