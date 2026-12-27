@@ -771,8 +771,6 @@
     <!-- Quick settings -->
     <string name="quick_settings_interface_category">Інтерфейс</string>
     <string name="qs_panel_style_title">Стиль панелі швидких налаштувань</string>
-    <string name="qs_style_preview_on">Увімкнути</string>
-    <string name="qs_style_preview_off">Вимкнути</string>
     <string name="qs_panel_style_card">Картка</string>
     <string name="qs_panel_style_coloros_shade_title">Використовувати також шторку ColorOS?</string>
     <string name="qs_panel_style_coloros_shade_message">Панель ColorOS працює з будь-якою темою оформлення. Вона додає ефект скла під панеллю та картками сповіщень. Згодом це можна змінити в розділі «Теми» — «ColorOS experience».</string>

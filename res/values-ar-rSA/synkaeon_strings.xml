@@ -754,8 +754,6 @@
     <!-- Quick settings -->
     <string name="quick_settings_interface_category">واجهة</string>
     <string name="qs_panel_style_title">نمط لوحة الإعدادات السريعة</string>
-    <string name="qs_style_preview_on">مفعل</string>
-    <string name="qs_style_preview_off">متوقف</string>
     <string name="qs_panel_style_card">بطاقة</string>
     <string name="qs_panel_style_coloros_shade_title">هل تريد استخدام لوحة إشعارات ColorOS أيضًا؟</string>
     <string name="qs_panel_style_coloros_shade_message">تعمل لوحة ColorOS مع أي لوحة إشعارات. تضيف لوحة ColorOS زجاجها خلف لوحة الإشعارات وبطاقات إشعاراتها. يمكنك تغيير ذلك لاحقًا ضمن السمات، تجربة ColorOS.</string>

@@ -771,8 +771,6 @@
     <!-- Quick settings -->
     <string name="quick_settings_interface_category">Интерфейс</string>
     <string name="qs_panel_style_title">Стиль панели быстрых настроек</string>
-    <string name="qs_style_preview_on">Вкл.</string>
-    <string name="qs_style_preview_off">Выкл.</string>
     <string name="qs_panel_style_card">Карточки</string>
     <string name="qs_panel_style_coloros_shade_title">Также использовать шторку ColorOS?</string>
     <string name="qs_panel_style_coloros_shade_message">Панель ColorOS работает с любой шторкой. Шторка ColorOS добавляет стеклянный фон и карточки уведомлений в своём стиле. Это можно изменить позже в разделе «Темы», «Стиль ColorOS».</string>

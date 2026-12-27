@@ -766,8 +766,6 @@
     <!-- Quick settings -->
     <string name="quick_settings_interface_category">Interfejs</string>
     <string name="qs_panel_style_title">Styl panelu szybkich ustawień</string>
-    <string name="qs_style_preview_on">Włącz</string>
-    <string name="qs_style_preview_off">Wyłącz</string>
     <string name="qs_panel_style_card">Karta</string>
     <string name="qs_panel_style_coloros_shade_title">Użyć również cienia ColorOS?</string>
     <string name="qs_panel_style_coloros_shade_message">Panel ColorOS działa z każdym cieniem.\nWygląd ColorOS dodaje szkliste tło za cieniem i jego kartami powiadomień.\nMożesz to później zmienić w Motywy, doświadczenie ColorOS.</string>

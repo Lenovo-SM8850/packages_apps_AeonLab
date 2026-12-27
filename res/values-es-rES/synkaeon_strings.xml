@@ -771,8 +771,6 @@
     <!-- Quick settings -->
     <string name="quick_settings_interface_category">Interfaz</string>
     <string name="qs_panel_style_title">Estilo del panel QS</string>
-    <string name="qs_style_preview_on">Activado</string>
-    <string name="qs_style_preview_off">Desactivado</string>
     <string name="qs_panel_style_card">Tarjeta</string>
     <string name="qs_panel_style_coloros_shade_title">¿Usar también la cortina de ColorOS?</string>
     <string name="qs_panel_style_coloros_shade_message">El panel de ColorOS funciona en cualquier cortina. La cortina de ColorOS añade su efecto cristal detrás de la cortina y sus tarjetas de notificación. Puedes cambiar esto más tarde en Temas, experiencia ColorOS.</string>
