@@ -21,7 +21,6 @@ import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BatteryChargingFull
 import androidx.compose.material.icons.rounded.BatteryFull
 import androidx.compose.material.icons.rounded.CallToAction
-import androidx.compose.material.icons.rounded.Collections
 import androidx.compose.material.icons.rounded.DataUsage
 import androidx.compose.material.icons.rounded.EmojiEmotions
 import androidx.compose.material.icons.rounded.Favorite
@@ -108,7 +107,6 @@ internal fun featureIcon(key: String?): ImageVector = when (key) {
     "android.theme.customization.navbar" -> Icons.Rounded.Navigation
     "udfps_icon", "udfps_animation" -> Icons.Rounded.Fingerprint
     "boot_animation" -> Icons.Rounded.PlayCircle
-    "lock_glymps_enabled" -> Icons.Rounded.Collections
     "wallpaper_settings" -> Icons.Rounded.Wallpaper
     // Power menu and miscellaneous
     "power_menu_actions" -> Icons.Rounded.PowerSettingsNew

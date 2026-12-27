@@ -1395,7 +1395,7 @@
     <string name="ts_fetch_keybox_suspended_refetch">Keybox suspended, fetching a newer one…</string>
 
     <!-- Wallpaper styles -->
-    <string name="wallpaper_styles_title">Wallpaper styles</string>
+    <string name="wallpaper_styles_title">Wallpaper effects</string>
     <string name="wallpaper_settings_summary">Configure wallpaper styles and effects</string>
     <string name="wallpaper_blur_title">Blur effect</string>
     <string name="wallpaper_blur_filter">Blur type</string>
@@ -1407,7 +1407,7 @@
     <string name="glass_blur">Glass blur</string>
     <string name="frosted_blur">Frosted blur</string>
     <string name="wallpaper_dim_level_summary">Configure wallpaper dim level</string>
-    <string name="wallpaper_styles_footer">For wallpaper styles to work effectively, set the lock screen and home screen wallpapers separately. Using the same image is fine, but avoid applying it to both at the same time. This is not required when using the "Both" option for blur or dim styles.</string>
+    <string name="wallpaper_styles_footer">For wallpaper effects to work properly, set the lock screen and home screen wallpapers separately. Using the same image is fine, but avoid applying it to both at the same time. This is not required when using the \"Both\" option for blur or dimming.</string>
     <string name="wallpaper_performance_warning">⚠ Performance notice: These effects are resource-intensive and may impact performance on low-end devices. Effects may cause lag, battery drain, or stuttering on older phones.</string>
     <string name="wallpaper_saturation_title">Saturation level</string>
     <string name="wallpaper_saturation_summary">Boost or reduce color intensity</string>
