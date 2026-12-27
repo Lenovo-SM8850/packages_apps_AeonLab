@@ -8,6 +8,7 @@ package org.synkaeon.settings.fragments.miscellaneous
 import android.app.ActivityManager
 import android.content.Context
 import android.content.pm.PackageManager
+import android.database.ContentObserver
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -23,6 +24,7 @@ import androidx.compose.material.icons.rounded.History
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -115,6 +117,7 @@ class Spoofing : SettingsPreferenceFragment() {
         private const val KILL_DELAY_MS = 500L
 
         private const val TRICKYSTORE_ENABLED_KEY = "spoof_trickystore_enabled"
+        private const val TRICKYSTORE_AUTO_KEY = "spoof_trickystore_auto"
         private const val PIF_ENABLED_KEY = "spoof_pif_enabled"
         private const val TRICKYSTORE_DEFAULT_PROP = "ro.synkaeon.spoof.trickystore"
         private const val PIF_DEFAULT_PROP = "ro.synkaeon.spoof.pif"
@@ -178,6 +181,21 @@ class Spoofing : SettingsPreferenceFragment() {
             var pifEnabled by remember(refreshKey) {
                 mutableStateOf(Settings.System.getInt(resolver, PIF_ENABLED_KEY, defaultPif) != 0)
             }
+            var tsAuto by remember(refreshKey) {
+                mutableStateOf(Settings.System.getInt(resolver, TRICKYSTORE_AUTO_KEY, 1) != 0)
+            }
+            // The framework flips the TrickyStore switch when the automatic one is on.
+            DisposableEffect(refreshKey) {
+                val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
+                    override fun onChange(selfChange: Boolean) {
+                        tsEnabled = Settings.System.getInt(
+                            resolver, TRICKYSTORE_ENABLED_KEY, defaultTs) != 0
+                    }
+                }
+                resolver.registerContentObserver(
+                    Settings.System.getUriFor(TRICKYSTORE_ENABLED_KEY), false, observer)
+                onDispose { resolver.unregisterContentObserver(observer) }
+            }
             var photosSpoof by remember(refreshKey) {
                 mutableStateOf(Settings.Secure.getInt(resolver, PI_PHOTOS_SPOOF, 1) != 0)
             }
@@ -235,6 +253,18 @@ class Spoofing : SettingsPreferenceFragment() {
                             },
                             onClick = {
                                 onOpen(PlayIntegrityFix::class.java, R.string.play_integrity_fix_title)
+                            },
+                        )
+                    }
+                    item {
+                        ExpressiveSwitchRow(
+                            titleText = stringResource(R.string.tricky_store_auto_title),
+                            summaryText = stringResource(R.string.tricky_store_auto_summary),
+                            isChecked = tsAuto,
+                            onChange = {
+                                tsAuto = it
+                                Settings.System.putInt(
+                                    resolver, TRICKYSTORE_AUTO_KEY, if (it) 1 else 0)
                             },
                         )
                     }

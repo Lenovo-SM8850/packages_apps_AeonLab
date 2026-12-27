@@ -30,6 +30,13 @@
             android:summary="@string/play_integrity_fix_summary"
             android:fragment="org.synkaeon.settings.fragments.miscellaneous.PlayIntegrityFix"
             android:defaultValue="true" />
+
+        <!-- Automatic TrickyStore -->
+        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
+            android:key="spoof_trickystore_auto"
+            android:title="@string/tricky_store_auto_title"
+            android:summary="@string/tricky_store_auto_summary"
+            android:defaultValue="true" />
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <!-- Device Identity -->
