@@ -41,6 +41,7 @@ public class LockScreen extends TilePageFragment implements
     private static final String KEY_NOW_PLAYING = "now_playing_enabled";
     private static final String KEY_NOW_PLAYING_ON_DEMAND = "now_playing_on_demand";
     private static final String KEY_NOW_PLAYING_SAVED = "now_playing_saved_songs";
+    private static final String KEY_AOD_WALLPAPER = "doze_always_on_wallpaper_enabled";
     private static final String KEY_FACE_ANIMATION = "face_unlock_animation";
     private static final String KEY_FP_ERROR = "fp_error_vibrate";
     private static final String KEY_FP_SUCCESS = "fp_success_vibrate";
@@ -84,6 +85,11 @@ public class LockScreen extends TilePageFragment implements
             if (savedSongs != null) {
                 savedSongs.getParent().removePreference(savedSongs);
             }
+        }
+
+        if (!DeviceUtils.isAlwaysOnAvailable(context)) {
+            final Preference aodWallpaper = findPreference(KEY_AOD_WALLPAPER);
+            aodWallpaper.getParent().removePreference(aodWallpaper);
         }
 
         if (!DeviceUtils.hasFace(context)) {
@@ -199,6 +205,10 @@ public class LockScreen extends TilePageFragment implements
                         keys.add(LOCKSCREEN_GESTURES_CATEGORY);
                         keys.add(KEY_FP_SUCCESS);
                         keys.add(KEY_FP_ERROR);
+                    }
+
+                    if (!DeviceUtils.isAlwaysOnAvailable(context)) {
+                        keys.add(KEY_AOD_WALLPAPER);
                     }
 
                     if (!DeviceUtils.hasFace(context)) {

@@ -31,6 +31,7 @@ import com.android.settings.R
 import com.android.settings.preferences.BasePreferenceFragment
 
 import org.synkaeon.settings.preferences.showConfirmDialog
+import org.synkaeon.settings.utils.DeviceUtils
 import org.synkaeon.settings.utils.ImageUtils
 import org.synkaeon.settings.utils.PreferenceUtils
 
@@ -39,6 +40,7 @@ class ClockStyles : BasePreferenceFragment(R.xml.clock_styles),
 
     companion object {
         private const val KEY_CUSTOM_AOD_IMAGE = "lockscreen_custom_image"
+        private const val KEY_CUSTOM_AOD_IMAGE_ENABLED = "custom_aod_image_enabled"
         private const val CUSTOM_IMAGE_REQUEST_CODE = 1001
     }
 
@@ -50,6 +52,12 @@ class ClockStyles : BasePreferenceFragment(R.xml.clock_styles),
         super.onCreatePreferences(savedInstanceState, rootKey)
 
         mCustomImagePreference = findPreference(KEY_CUSTOM_AOD_IMAGE)
+        if (!DeviceUtils.isAlwaysOnAvailable(requireContext())) {
+            listOf(KEY_CUSTOM_AOD_IMAGE, KEY_CUSTOM_AOD_IMAGE_ENABLED).forEach {
+                val pref = findPreference<Preference>(it)!!
+                pref.parent!!.removePreference(pref)
+            }
+        }
 
         updateCustomImagePreference()
         if (firstLaunch) showDisclaimer()

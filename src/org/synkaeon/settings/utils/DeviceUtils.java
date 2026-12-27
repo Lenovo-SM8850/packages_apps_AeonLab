@@ -8,6 +8,7 @@ package org.synkaeon.settings.utils;
 import android.bluetooth.BluetoothManager;
 import android.content.Context;
 import android.content.pm.PackageManager;
+import android.hardware.display.AmbientDisplayConfiguration;
 import android.hardware.fingerprint.FingerprintManager;
 import android.hardware.fingerprint.FingerprintSensorPropertiesInternal;
 import android.graphics.Point;
@@ -61,6 +62,10 @@ public class DeviceUtils {
             return false;
         }
         return true;
+    }
+
+    public static boolean isAlwaysOnAvailable(Context context) {
+        return new AmbientDisplayConfiguration(context).alwaysOnAvailable();
     }
 
     public static boolean hasFace(Context context) {
