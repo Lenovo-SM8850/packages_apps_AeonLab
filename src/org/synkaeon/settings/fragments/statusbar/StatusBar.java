@@ -55,6 +55,7 @@ public class StatusBar extends TilePageFragment implements
     private static final String KEY_BLUETOOTH_BATTERY_STATUS = "bluetooth_show_battery";
     private static final String KEY_CLOCK_CHIP = "statusbar_clock_chip";
     private static final String KEY_ICONS_CATEGORY = "status_bar_icons_category";
+    private static final String KEY_SIGNAL_ICONS = "signal_icons";
     private static final String QUICK_PULLDOWN = "qs_quick_pulldown";
     private static final String STATUS_BAR_CLOCK_STYLE = "status_bar_clock";
     private static final String STATUS_BAR_CARRIER_KEY = "status_bar_carrier_key";
@@ -172,6 +173,10 @@ public class StatusBar extends TilePageFragment implements
 
         if (!DeviceUtils.deviceSupportsBluetooth(context)) {
             mIconsCategory.removePreference(mBluetoothBatteryStatus);
+        }
+
+        if (!TelephonyUtils.isDataCapable(context)) {
+            mIconsCategory.removePreference(findPreference(KEY_SIGNAL_ICONS));
         }
 
         mClockChip = findPreference(KEY_CLOCK_CHIP);
@@ -627,6 +632,10 @@ public class StatusBar extends TilePageFragment implements
 
                     if (!DeviceUtils.deviceSupportsBluetooth(context)) {
                         keys.add(KEY_BLUETOOTH_BATTERY_STATUS);
+                    }
+
+                    if (!TelephonyUtils.isDataCapable(context)) {
+                        keys.add(KEY_SIGNAL_ICONS);
                     }
 
                     if (!TelephonyUtils.isVoiceCapable(context)) {

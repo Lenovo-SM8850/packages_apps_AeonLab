@@ -35,6 +35,7 @@ import org.synkaeon.settings.fragments.TilePageFragment;
 import org.synkaeon.settings.preferences.CustomSeekBarPreference;
 import org.synkaeon.settings.preferences.SystemSettingSwitchPreference;
 import org.synkaeon.settings.utils.PreferenceUtils;
+import org.synkaeon.settings.utils.TelephonyUtils;
 
 import static org.lineageos.internal.util.DeviceKeysConstants.*;
 
@@ -50,6 +51,7 @@ public class Miscellaneous extends TilePageFragment implements
     private static final String FLASHLIGHT_CALL_PREF = "flashlight_on_call";
     private static final String FLASHLIGHT_DND_PREF = "flashlight_on_call_ignore_dnd";
     private static final String FLASHLIGHT_RATE_PREF = "flashlight_on_call_rate";
+    private static final String KEY_DISABLE_FLASH_SMS = "disable_flash_sms";
 
     private ListPreference mThreeFingersSwipeAction;
     private ListPreference mFlashOnCall;
@@ -75,10 +77,15 @@ public class Miscellaneous extends TilePageFragment implements
                 Action.NOTHING);
         mThreeFingersSwipeAction = initList(KEY_THREE_FINGERS_SWIPE, threeFingersSwipeAction);
 
-        if (!Utils.deviceHasFlashlight(mContext)) {
-            prefScreen.removePreference(prefScreen.findPreference(FLASHLIGHT_CALL_PREF));
-            prefScreen.removePreference(prefScreen.findPreference(FLASHLIGHT_DND_PREF));
-            prefScreen.removePreference(prefScreen.findPreference(FLASHLIGHT_RATE_PREF));
+        if (!TelephonyUtils.isSmsCapable(mContext)) {
+            removePreference(KEY_DISABLE_FLASH_SMS);
+        }
+
+        if (!Utils.deviceHasFlashlight(mContext)
+                || !TelephonyUtils.isVoiceCapable(mContext)) {
+            removePreference(FLASHLIGHT_CALL_PREF);
+            removePreference(FLASHLIGHT_DND_PREF);
+            removePreference(FLASHLIGHT_RATE_PREF);
         } else {
             mFlashOnCall = (ListPreference)
                     prefScreen.findPreference(FLASHLIGHT_CALL_PREF);
@@ -190,7 +197,12 @@ public class Miscellaneous extends TilePageFragment implements
                         keys.add(KEY_APP_HANDLE_MODE);
                     }
 
-                    if (!Utils.deviceHasFlashlight(context)) {
+                    if (!TelephonyUtils.isSmsCapable(context)) {
+                        keys.add(KEY_DISABLE_FLASH_SMS);
+                    }
+
+                    if (!Utils.deviceHasFlashlight(context)
+                            || !TelephonyUtils.isVoiceCapable(context)) {
                         keys.add(FLASHLIGHT_CALL_PREF);
                         keys.add(FLASHLIGHT_DND_PREF);
                         keys.add(FLASHLIGHT_RATE_PREF);

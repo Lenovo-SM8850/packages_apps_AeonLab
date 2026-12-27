@@ -48,7 +48,9 @@ import lineageos.preference.SystemSettingMainSwitchPreference;
 
 import org.synkaeon.settings.preferences.colorpicker.SystemSettingColorPickerPreference;
 import org.synkaeon.settings.preferences.SystemSettingSeekBarPreference;
+import org.synkaeon.settings.utils.TelephonyUtils;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -100,6 +102,9 @@ public class LockScreenWidgets extends SettingsPreferenceFragment implements Pre
         addPreferencesFromResource(R.xml.synkaeon_settings_lock_screen_widgets);
 
         initializePreferences();
+        if (!TelephonyUtils.isDataCapable(getContext())) {
+            removeDataWidgetChoice();
+        }
         setupListeners();
 
         boolean isLsWidgetsEnabled = Settings.System.getIntForUser(
@@ -142,6 +147,21 @@ public class LockScreenWidgets extends SettingsPreferenceFragment implements Pre
         mLockScreenWidgetsTransparencyPref = findPreference(LOCKSCREEN_WIDGETS_TRANSPARENCY_KEY);
 
         mApplyChange = findPreference(KEY_APPLY_CHANGE_BUTTON);
+    }
+
+    private void removeDataWidgetChoice() {
+        for (Preference widgetPref : mWidgetPreferences) {
+            final ListPreference list = (ListPreference) widgetPref;
+            final int index = list.findIndexOfValue("data");
+            final List<CharSequence> entries =
+                    new ArrayList<>(Arrays.asList(list.getEntries()));
+            final List<CharSequence> values =
+                    new ArrayList<>(Arrays.asList(list.getEntryValues()));
+            entries.remove(index);
+            values.remove(index);
+            list.setEntries(entries.toArray(new CharSequence[0]));
+            list.setEntryValues(values.toArray(new CharSequence[0]));
+        }
     }
 
     private void setupListeners() {

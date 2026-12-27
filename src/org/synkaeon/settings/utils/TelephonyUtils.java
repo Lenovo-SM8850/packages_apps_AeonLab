@@ -24,6 +24,22 @@ public class TelephonyUtils {
     }
 
     /**
+     * Returns whether the device can use mobile data.
+     */
+    public static boolean isDataCapable(@NonNull Context context) {
+        TelephonyManager telephony = context.getSystemService(TelephonyManager.class);
+        return telephony != null && telephony.isDataCapable();
+    }
+
+    /**
+     * Returns whether the device can send and receive SMS.
+     */
+    public static boolean isSmsCapable(@NonNull Context context) {
+        TelephonyManager telephony = context.getSystemService(TelephonyManager.class);
+        return telephony != null && telephony.isSmsCapable();
+    }
+
+    /**
      * Returns whether at least two subscriptions are active. SystemUI stacks the mobile signal
      * icons in that case.
      */
