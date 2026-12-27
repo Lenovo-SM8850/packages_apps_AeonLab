@@ -50,6 +50,12 @@ public class DeviceUtils {
         return false;
     }
 
+    public static boolean hasDisplayCutout(Context context) {
+        // Display.getCutout() depends on the rotation and can hide the cutout in landscape.
+        return !context.getString(
+                com.android.internal.R.string.config_mainBuiltInDisplayCutout).isEmpty();
+    }
+
     public static boolean deviceSupportsBluetooth(Context ctx) {
         BluetoothManager bluetoothManager = (BluetoothManager)
                 ctx.getSystemService(Context.BLUETOOTH_SERVICE);
