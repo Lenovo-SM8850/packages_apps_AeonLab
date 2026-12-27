@@ -127,19 +127,6 @@
             android:summary="@string/hide_status_bar_in_screenshot_summary"
             android:defaultValue="false" />
 
-        <!-- Screen capture -->
-        <org.synkaeon.settings.preferences.GlobalSettingSwitchPreference
-            android:key="hide_screen_capture_status"
-            android:title="@string/hide_screen_capture_status_title"
-            android:summary="@string/hide_screen_capture_status_summary"
-            android:defaultValue="false" />
-
-        <org.synkaeon.settings.preferences.GlobalSettingSwitchPreference
-            android:key="window_ignore_secure"
-            android:title="@string/miscellaneous_ignore_window_secure_title"
-            android:summary="@string/miscellaneous_ignore_window_secure_summary"
-            android:defaultValue="false" />
-
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <org.synkaeon.settings.preferences.SectionPreferenceCategory
@@ -150,12 +137,6 @@
             android:key="no_storage_restrict"
             android:title="@string/no_storage_restrict_title"
             android:summary="@string/no_storage_restrict_summary"
-            android:defaultValue="false" />
-
-        <org.synkaeon.settings.preferences.SystemPropertySwitchPreference
-            android:key="persist.sys.pairip.activity.block"
-            android:title="@string/miscellaneous_pairip_activity_block_title"
-            android:summary="@string/miscellaneous_pairip_activity_block_summary"
             android:defaultValue="false" />
 
         <!--<org.synkaeon.settings.preferences.SystemSettingSwitchPreference
@@ -169,12 +150,6 @@
             android:title="@string/miscellaneous_unlimit_screenrecord_title"
             android:summary="@string/miscellaneous_unlimit_screenrecord_summary"
             android:defaultValue="false" />-->
-
-        <org.synkaeon.settings.preferences.GlobalSettingSwitchPreference
-            android:key="pm_downgrade_allowed"
-            android:title="@string/miscellaneous_app_downgrade_title"
-            android:summary="@string/miscellaneous_app_downgrade_summary"
-            android:defaultValue="false" />
 
         <org.synkaeon.settings.preferences.GlobalSettingSwitchPreference
             android:key="screenshot_flash_enabled"
