@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Evolution X
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- A tablet lying on its side; the clock preview stands it up. The content inset is the stroke
+         and an even bezel, and there is no camera in the display. -->
+    <dimen name="phone_preview_screen_height">240.0dip</dimen>
+    <dimen name="phone_preview_screen_width">384.0dip</dimen>
+    <dimen name="edge_light_preview_punchhole_margin_top">0.0dip</dimen>
+    <dimen name="edge_light_preview_punchhole_size">0.0dip</dimen>
+    <dimen name="phone_preview_shell_content_inset">9.0dip</dimen>
+    <dimen name="phone_preview_shell_corner_radius">20.0dip</dimen>
+</resources>

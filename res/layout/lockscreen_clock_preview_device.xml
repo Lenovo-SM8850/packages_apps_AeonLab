@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2023-2024 the risingOS Android Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="@dimen/phone_preview_screen_width"
+    android:layout_height="@dimen/phone_preview_screen_height"
+    android:layout_gravity="center"
+    android:background="@drawable/phone_preview_shell_background"
+    android:foreground="@drawable/phone_preview_shell_stroke"
+    android:clipToOutline="true"
+    android:elevation="2dp">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <org.synkaeon.settings.utils.LockscreenWallpaperView
+            android:id="@+id/wallpaper_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop" />
+
+        <androidx.viewpager.widget.ViewPager
+            android:id="@+id/view_pager"
+            android:layout_width="match_parent"
+            android:layout_height="320dp"
+            android:paddingVertical="30dp"
+            android:paddingHorizontal="10dp"
+            android:background="@android:color/transparent"
+            android:layout_gravity="top" />
+
+        <TextView
+            android:id="@+id/clock_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/view_pager"
+            android:textAlignment="center"
+            android:textSize="14sp"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="30dp"
+            android:layout_gravity="bottom|center_horizontal" />
+
+    </FrameLayout>
+</FrameLayout>
