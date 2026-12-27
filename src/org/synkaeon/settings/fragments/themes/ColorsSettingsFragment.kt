@@ -40,11 +40,24 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         private const val KEY_THEME_STYLE = "theme_style"
         private const val KEY_FIDELITY = "fidelity_enabled"
         private const val KEY_CONTRAST = "contrast_level"
-        private const val KEY_CHROMA = "chroma_boost"
         private const val KEY_USE_SECONDARY_SEED = "use_secondary_seed"
         private const val KEY_SECONDARY_SEED_COLOR = "secondary_seed_color"
         private const val DEFAULT_SEED_COLOR = "6750A4"
         private const val DEFAULT_SECONDARY_SEED_COLOR = "FF5500"
+
+        // Slider key to its field in the JSON blob. Zero in a palette's own chroma
+        // field makes that palette follow _chroma_boost.
+        private val JSON_SLIDERS = mapOf(
+            "chroma_boost" to "_chroma_boost",
+            "chroma_boost_accent1" to "_chroma_accent1",
+            "chroma_boost_accent2" to "_chroma_accent2",
+            "chroma_boost_accent3" to "_chroma_accent3",
+            "chroma_boost_neutral1" to "_chroma_neutral1",
+            "chroma_boost_neutral2" to "_chroma_neutral2",
+            "hue_shift" to "_hue_shift",
+            "tone_shift_light" to "_tone_shift_light",
+            "tone_shift_dark" to "_tone_shift_dark"
+        )
     }
 
     private lateinit var useWallpaperColors: SwitchPreferenceCompat
@@ -53,7 +66,6 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
     private lateinit var themeStyle: ListPreference
     private lateinit var fidelity: SwitchPreferenceCompat
     private var contrast: CustomSeekBarPreference? = null
-    private var chroma: CustomSeekBarPreference? = null
     private lateinit var useSecondarySeed: SwitchPreferenceCompat
     private lateinit var secondarySeedColorPref: ColorPickerPreference
 
@@ -66,7 +78,6 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         themeStyle = findPreference(KEY_THEME_STYLE)!!
         fidelity = findPreference(KEY_FIDELITY)!!
         contrast = findPreference(KEY_CONTRAST)
-        chroma = findPreference(KEY_CHROMA)
 
         useWallpaperColors.onPreferenceChangeListener = this
         
@@ -80,7 +91,9 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         themeStyle.onPreferenceChangeListener = this
         fidelity.onPreferenceChangeListener = this
         contrast?.onPreferenceChangeListener = this
-        chroma?.onPreferenceChangeListener = this
+        JSON_SLIDERS.keys.forEach {
+            findPreference<CustomSeekBarPreference>(it)?.onPreferenceChangeListener = this
+        }
 
         useSecondarySeed = findPreference(KEY_USE_SECONDARY_SEED)!!
         secondarySeedColorPref = findPreference(KEY_SECONDARY_SEED_COLOR)!!
@@ -116,9 +129,9 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
                 it.value = contrastValue
             }
 
-            chroma?.let {
-                val chromaValue = json.optDouble("_chroma_boost", 0.0).toInt()
-                it.value = chromaValue
+            JSON_SLIDERS.forEach { (key, field) ->
+                findPreference<CustomSeekBarPreference>(key)?.value =
+                    json.optDouble(field, 0.0).toInt()
             }
 
             val secondarySeedHex = json.optString("_secondary_seed_color", "")
@@ -149,8 +162,8 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
                 applyContrastLevel(newValue as Int)
                 return true
             }
-            KEY_CHROMA -> {
-                applyChromaBoost(newValue as Int)
+            in JSON_SLIDERS -> {
+                applyJsonSlider(JSON_SLIDERS.getValue(preference.key), newValue as Int)
                 return true
             }
             KEY_USE_SECONDARY_SEED -> {
@@ -333,10 +346,10 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         }
     }
 
-    private fun applyChromaBoost(value: Int) {
+    private fun applyJsonSlider(field: String, value: Int) {
         try {
             val json = getCurrentSettings()
-            json.put("_chroma_boost", value.toDouble())
+            json.put(field, value.toDouble())
             applySettings(json)
         } catch (e: Exception) {
             e.printStackTrace()
