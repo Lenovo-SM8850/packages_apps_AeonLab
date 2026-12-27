@@ -17,17 +17,63 @@ package org.synkaeon.settings.fragments.statusbar
 
 import android.os.Bundle
 
+import androidx.preference.Preference
+
 import com.android.internal.logging.nano.MetricsProto
 
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
+import com.android.settingslib.widget.SelectorWithWidgetPreference
 
 class DynamicIslandSettings : SettingsPreferenceFragment() {
 
     override fun onCreate(icicle: Bundle?) {
         super.onCreate(icicle)
         addPreferencesFromResource(R.xml.dynamic_island_settings)
+
+        for ((key, choice) in CHOICES) {
+            findPreference<SelectorWithWidgetPreference>(key)?.setOnClickListener {
+                DynamicIslandChoice.set(requireContext(), choice)
+                updateChoice()
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updateChoice()
+    }
+
+    private fun updateChoice() {
+        val picked = DynamicIslandChoice.get(requireContext())
+        for ((key, choice) in CHOICES) {
+            findPreference<SelectorWithWidgetPreference>(key)?.isChecked = choice == picked
+        }
+        for (key in ISLAND_CATEGORIES) {
+            findPreference<Preference>(key)?.isVisible = picked == DynamicIslandChoice.ISLAND
+        }
+        findPreference<Preference>(KEY_BAR_CATEGORY)?.isVisible = picked == DynamicIslandChoice.BAR
+        findPreference<Preference>(KEY_FOOTER_CATEGORY)?.isVisible =
+            picked != DynamicIslandChoice.BAR
     }
 
     override fun getMetricsCategory(): Int = MetricsProto.MetricsEvent.VIEW_UNKNOWN
+
+    companion object {
+        private const val KEY_CHOICE_BAR = "dynamic_island_choice_bar"
+        private const val KEY_BAR_CATEGORY = "dynamic_bar_settings_category"
+        private const val KEY_FOOTER_CATEGORY = "dynamic_island_footer_category"
+
+        private val CHOICES = mapOf(
+            "dynamic_island_choice_off" to DynamicIslandChoice.OFF,
+            "dynamic_island_choice_island" to DynamicIslandChoice.ISLAND,
+            KEY_CHOICE_BAR to DynamicIslandChoice.BAR,
+        )
+
+        private val ISLAND_CATEGORIES = listOf(
+            "dynamic_island_customization_category",
+            "dynamic_island_cards_category",
+            "dynamic_island_features_category",
+        )
+    }
 }

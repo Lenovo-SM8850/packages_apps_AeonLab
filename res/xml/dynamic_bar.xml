@@ -23,18 +23,11 @@
         android:layout="@layout/dynamic_bar_hero_banner"
         android:selectable="false" />
 
-    <lineageos.preference.SecureSettingMainSwitchPreference
-        android:key="ax_dynamic_bar_enabled"
-        android:title="@string/dynamic_bar"
-        android:summary="@string/dynamic_bar_summary"
-        android:defaultValue="false" />
-
     <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
         android:key="ax_dynamic_bar_keyguard_enabled"
         android:title="@string/dynamic_bar_keyguard_enable"
         android:summary="@string/dynamic_bar_keyguard_enable_summary"
-        android:defaultValue="true"
-        android:dependency="ax_dynamic_bar_enabled" />
+        android:defaultValue="true" />
 
     <org.synkaeon.settings.preferences.SecureSettingListPreference
         android:key="ax_dynamic_bar_keyguard_battery_chip_mode"
@@ -48,22 +41,19 @@
         android:key="ax_dynamic_bar_haptics"
         android:title="@string/dynamic_bar_haptics"
         android:summary="@string/dynamic_bar_haptics_summary"
-        android:defaultValue="true"
-        android:dependency="ax_dynamic_bar_enabled" />
+        android:defaultValue="true" />
 
     <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
         android:key="ax_dynamic_bar_chip_morph"
         android:title="@string/dynamic_bar_chip_morph"
         android:summary="@string/dynamic_bar_chip_morph_summary"
-        android:defaultValue="true"
-        android:dependency="ax_dynamic_bar_enabled" />
+        android:defaultValue="true" />
 
     <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
         android:key="ax_dynamic_bar_center_island"
         android:title="@string/dynamic_bar_center_island"
         android:summary="@string/dynamic_bar_center_island_summary"
-        android:defaultValue="false"
-        android:dependency="ax_dynamic_bar_enabled" />
+        android:defaultValue="false" />
 
     <org.synkaeon.settings.preferences.SecureSettingListPreference
         android:key="ax_dynamic_bar_card_style"
@@ -71,8 +61,7 @@
         android:entries="@array/dynamic_bar_card_style_entries"
         android:entryValues="@array/dynamic_bar_card_style_values"
         android:summary="%s"
-        android:defaultValue="0"
-        android:dependency="ax_dynamic_bar_enabled" />
+        android:defaultValue="0" />
 
     <org.synkaeon.settings.preferences.SecureSettingListPreference
         android:key="shade_color_style"
@@ -81,8 +70,7 @@
         android:dialogTitle="@string/shade_color_style_title"
         android:entries="@array/shade_color_style_entries"
         android:entryValues="@array/shade_color_style_values"
-        android:defaultValue="0"
-        android:dependency="ax_dynamic_bar_enabled" />
+        android:defaultValue="0" />
 
     <org.synkaeon.settings.preferences.FeatureTilePreference
         android:key="dynamic_bar_lyrics_settings"
@@ -93,8 +81,7 @@
 
     <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="dynamic_bar_events_category"
-        android:title="@string/dynamic_bar_events"
-        android:dependency="ax_dynamic_bar_enabled">
+        android:title="@string/dynamic_bar_events">
 
         <SwitchPreferenceCompat
             android:key="event_audio_recording"

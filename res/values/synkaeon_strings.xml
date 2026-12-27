@@ -651,6 +651,7 @@
 
     <!-- Status bar/Dynamic Bar -->
     <string name="dynamic_bar">Dynamic Bar</string>
+    <string name="dynamic_bar_settings_title">Dynamic Bar settings</string>
     <string name="dynamic_bar_summary">Smart status bar chip for active events like recording, media, timers, and more</string>
     <string name="dynamic_bar_enable_summary">Show a dynamic chip in the status bar for live events</string>
     <string name="dynamic_bar_keyguard_enable">Dynamic Bar on lock screen</string>
@@ -1928,7 +1929,7 @@
 
     <!-- Dynamic island -->
     <string name="status_bar_dynamic_island_title">Dynamic island</string>
-    <string name="status_bar_dynamic_island_summary">Configure the island and choose which features can appear</string>
+    <string name="status_bar_dynamic_island_summary">Centered chip that opens into cards</string>
     <string name="dynamic_island_footer_title">About Dynamic Island</string>
     <string name="dynamic_island_intro">Turn on Dynamic island and choose the features you want in the centered chip.</string>
     <string name="dynamic_island_features_title">Features</string>

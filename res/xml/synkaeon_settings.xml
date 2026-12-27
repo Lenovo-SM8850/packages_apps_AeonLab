@@ -56,6 +56,17 @@
             settings:morphShape="sunny"
             android:fragment="org.synkaeon.settings.fragments.statusbar.StatusBar"/>
 
+        <!-- Dynamic island -->
+        <org.synkaeon.settings.preferences.CategoryCardPreference
+            android:key="dynamic_island"
+            android:title="@string/status_bar_dynamic_island_title"
+            android:summary="@string/dynamic_bar_enable_summary"
+            android:icon="@drawable/ic_dynamic_island"
+            settings:accentColor="@color/homepage_pink_bg"
+            settings:onAccentColor="@color/homepage_pink_fg"
+            settings:morphShape="pentagon"
+            android:fragment="org.synkaeon.settings.fragments.statusbar.DynamicIslandSettings"/>
+
         <!-- Quick settings -->
         <org.synkaeon.settings.preferences.CategoryCardPreference
             android:key="quick_settings"
@@ -98,7 +109,6 @@
             settings:accentColor="@color/homepage_yellow_bg"
             settings:onAccentColor="@color/homepage_yellow_fg"
             settings:morphShape="cookie12"
-            settings:wide="true"
             android:fragment="org.synkaeon.settings.fragments.miscellaneous.Miscellaneous"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 </PreferenceScreen>
