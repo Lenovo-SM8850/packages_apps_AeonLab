@@ -14,11 +14,7 @@
     <string name="status_bar_summary">Mozdulatvezérlők, ikonok, logó, kitöltés</string>
     <string name="quick_settings_title">Gyorsbeállítások</string>
     <string name="quick_settings_summary">Felhasználói felület, fényerőszabályzó, kinézet</string>
-    <string name="notifications_summary">Felugró értesítés, oldalvilágítás, hangok</string>
     <string name="power_menu_title">Kikapcsolási menü</string>
-    <string name="power_menu_summary">Műveletek, záróképernyő</string>
-    <string name="miscellaneous_title">Különlegességek</string>
-    <string name="miscellaneous_summary">Álcázás, hamisítás, fejlesztői lehetőségek</string>
     <string name="about_title">Synkaeon</string>
     <string name="about_summary">A ROM-unkról</string>
     <string name="gestures_category_title">Mozdulatvezérlés</string>
@@ -32,7 +28,6 @@
     <!-- Themes -->
     <string name="themes_monet_title">Monet-beállítások</string>
     <string name="themes_monet_summary">Testreszabhatja az Android beépített témamotorját</string>
-    <string name="themes_audio_category">Audió - Hang</string>
     <string name="themes_lock_sound_title">A lezárás hangja</string>
     <string name="themes_unlock_sound_title">A feloldás hangja</string>
     <string name="themes_fonts_category">Betűtípusok</string>
@@ -148,13 +143,10 @@
     <string name="pulse_show_on_ambient_title">Megjelenítés a \'Környezeti kijelző\'-n</string>
     <string name="pulse_show_on_ambient_summary">A vizualizáció megjelenítése \'Mindig bekapcsolva\' és \'Környezeti kijelző\' módokban. Csak lezárt képernyőn nem.</string>
     <string name="pulse_show_on_ambient_disabled_player">A vizualizáció nem érhető el ha a kiterjesztett képernyőn a médialejátszó-háttér van bekapcsolva</string>
-    <string name="pulse_show_on_media_player_title">Bekapcsolás médialejátszó-háttéren</string>
-    <string name="pulse_show_on_media_player_summary">A vizualizáció megjelenik médialejátszó-háttéren a záróképernyőn és a gyorsbeállításokon</string>
     <string name="pulse_height_multiplier_title">A pulzálás magassága</string>
     <string name="pulse_height_multiplier_summary">Beállíthatja a vizualizáció magasságát</string>
     <!-- Lockscreen Clock Highlight Guide -->
     <string name="ls_clock_title">A záróképernyő órái</string>
-    <string name="ls_clock_summary">Beállíthatja az óratílust és a kisalkalmazásokat</string>
     <string name="clock_styles_disclaimer_title">Mielőtt folytatná</string>
     <string name="clock_styles_disclaimer_message">Ügyeljen a következőkre hogy az óraszámlapok és widgetek tökéletese működjenek:\n\n• Kapcsolja ki a Smartspace-t a záróképernyőn\n• Kapcsolja ki az Időjárást a záróképernyőn\n• Kapcsolja ki a nagy órastílust a záróképernyőn\n\nEzeket a beállításokat a Záróképernyő beállításaiban találhatja meg.</string>
     <!-- Lock screen/Custom clock -->
@@ -299,8 +291,6 @@
     <string name="ambient_user_name_title">Felhasználónév</string>
     <string name="display_icon_title">Ikonok</string>
     <string name="display_icon_summary">Ikon-megjelenítés a szint és a hőmérséklet mellett</string>
-    <string name="ambient_wallpaper_title">Környezeti háttérkép</string>
-    <string name="doze_always_on_wallpaper_summary">A záróképernyő háttérképének megjelenítése a környezeti kijelzőn</string>
     <!-- Lock screen/Scrim -->
     <string name="keyguard_scrim_transparent_title">a Záróképernyő átlátszó rétege</string>
     <string name="keyguard_scrim_transparent_summary">Elrejti a záróképernyő-háttérkép elmosott rétegét</string>
@@ -775,8 +765,6 @@ Beállítás:
     <string name="quick_settings_footer_edit_icon_title">Csempeikon-szerkesztés</string>
     <string name="quick_settings_footer_show_power_menu_title">Kikapcsolómenű-parancsikon</string>
     <string name="quick_settings_footer_settings_icon_title">Beállítások-parancsikon</string>
-    <string name="qs_compact_media_player_mode_title">Kompakt médialejátszó</string>
-    <string name="qs_compact_media_player_mode_summary">Kompakt mód használata a gyorsbeállítások médialejátszójához</string>
     <string name="qs_show_media_player_title">A médialejátszó pozíciója</string>
     <string name="qs_show_media_player_hide">Elrejtett</string>
     <string name="qs_show_media_player_top">Felül</string>
@@ -791,11 +779,8 @@ Beállítás:
     <string name="qs_widget_slider_corner_title">Lekerekített csúszka megjelenítése</string>
     <string name="qs_widget_slider_corner_summary">Lekerekített stílusú függőleges kisalkalmazási csúszkák megjelenítése a Gyorsbeállítások panelén</string>
     <!-- Notifications -->
-    <string name="notifications_heads_up_title">Lebegő értesítés</string>
-    <string name="notifications_interface_category">Kezelőfelület</string>
     <string name="notifications_kill_app_button_title">Az alkalmazás kilövése</string>
     <string name="notifications_kill_app_button_summary">Alkalmazásleállító gomb megjelenítése az értesítés hosszú megnyomásos menüjében</string>
-    <string name="notifications_sounds_vibration_category">Hangok és rezgés</string>
     <string name="notifications_alert_display_on_title">Figyelmeztetés bekapcsolt kijelzőnél</string>
     <string name="notifications_alert_display_on_summary">Értesítésjelzés hanggal és rezgéssel, ha a képernyő be van kapcsolva</string>
     <string name="compact_heads_up_notifications_enabled_title">Kompakt méretű felugrók</string>
@@ -843,7 +828,6 @@ Beállítás:
     <string name="edge_light_intensity_title">A szórás erőssége</string>
     <string name="edge_light_intensity_summary">A szórási effekt csúcsfényessége</string>
     <!-- Power menu -->
-    <string name="power_menu_interface_category">Kezelőfelület</string>
     <string name="power_menu_actions_title">Kikapcsolási-menüfunkciók</string>
     <string name="power_menu_actions_summary">Itt választhatja ki, melyik műveletek látszódjanak</string>
     <string name="power_menu_lock_screen_secure_title">Megjelenítés a biztonságos záróképernyőn</string>
@@ -856,20 +840,14 @@ Beállítás:
     <string name="power_menu_actions_users_title">Felhasználók</string>
     <string name="power_menu_actions_emergency_title">Segélyhívás</string>
     <string name="power_menu_actions_devicecontrols_title">Készülékvezérlők</string>
-    <string name="power_menu_advanced_title">Speciális újraindítási lehetőségek</string>
     <string name="advanced_reboot_title">Speciális újraindítás</string>
     <string name="advanced_reboot_summary">Feloldott állapotban recovery vagy bootloader módba történő újraindítási lehetőségek hozzáadása a kikapcsolási menühöz</string>
-    <string name="advanced_reboot_secured_title">Megjelenítés biztonságos záróképernyőn</string>
     <string name="advanced_reboot_secured_summary">Speciális újraindítási lehetőségek megjelenítése a biztonságos záróképernyőn</string>
     <!-- Miscellaneous -->
-    <string name="miscellaneous_spoofing_category">Hamisítás, álcázás</string>
-    <string name="miscellaneous_developer_options_category">Fejlesztői lehetőségek</string>
     <string name="miscellaneous_app_downgrade_title">Alkalmazás-visszaminősítés engedélyezése</string>
     <string name="miscellaneous_app_downgrade_summary">Engedélyezze a rendszeralkalmazások downgrade-jét. Ez rendszer-összeomláshoz és adatvesztéshez vezethet.</string>
     <string name="miscellaneous_pairip_activity_block_title">PairIP-licencellenőrzés blokkolása</string>
     <string name="miscellaneous_pairip_activity_block_summary">A „Szerezze be ezt az alkalmazást a Play Áruházból” képernyő megjelenésének megakadályozása a nem a Play Áruházból telepített alkalmazásoknál</string>
-    <string name="miscellaneous_block_wallpaper_dimming_title">A Háttérkép-sötétítési kérelmek elutasítása</string>
-    <string name="miscellaneous_block_wallpaper_dimming_summary">A háttérkép elsötétítésének blokkolása minden alkalmazásnál, az elsötétítési szint 0-ra kényszerítésével</string>
     <string name="miscellaneous_ignore_window_secure_title">Biztonságos ablakjelzők figyelmen kívül hagyása</string>
     <string name="miscellaneous_ignore_window_secure_summary">A képernyőkép- és képernyőfelvétel-korlátozások eltávolítása minden alkalmazásnál. Személyes tartalmat tehet láthatóvá</string>
     <string name="miscellaneous_screenshot_flash_title">Képernyőmentés villanással</string>
@@ -878,8 +856,6 @@ Beállítás:
     <string name="miscellaneous_block_screenshot_detection_summary">Az alkalmazások megakadályozása abban, hogy tudják, mikor készült képernyőkép a tartalmukról</string>
     <string name="miscellaneous_block_screenrecord_detection_title">Képernyőrögzítés titkosítása</string>
     <string name="miscellaneous_block_screenrecord_detection_summary">Az alkalmazások megakadályozása abban, hogy tudják, mikor készült képernyőrögzítés a tartalmukról</string>
-    <string name="miscellaneous_unlimit_screenrecord_title">Korlátlan képernyőfelvétel</string>
-    <string name="miscellaneous_unlimit_screenrecord_summary">A 15 GiB-os fájlméretkorlát eltávolítása. A szükségesnél nagyobb kimeneti fájlt eredményezhet</string>
     <string name="disable_flash_sms_title">Flash SMS letiltása</string>
     <string name="disable_flash_sms_summary">Teljes képernyős szolgáltatói (reklám) üzeneteket konvertálja szabványos SMS-re.</string>
     <string name="common_clear_search">A keresés törlése</string>
@@ -949,8 +925,6 @@ Beállítás:
     <string name="pp_empty_description">A különleges Pixel-funkciók eléréséhez a kiválasztott alkalmazások Pixel készülékként kezelik ezt a készüléket</string>
     <string name="pp_mainline_unsupported">Ez a készülék Pixel modell. Valódi Pixel-készülékeken a hamisítás nem érhető el.</string>
     <!-- Miscellaneous/Sensor block -->
-    <string name="sensor_block_title">Alkalmazásonkénti érzékelőblokkolás</string>
-    <string name="sensor_block_summary">Energiatakarékosság érdekében bizonyos érzékelők elérésének blokkolása a kiválasztott alkalmazásoknál</string>
     <!-- Miscellaneous/Play Integrity & TrickyStore -->
     <string name="play_integrity_fix_title">Play Integrity javítás</string>
     <string name="play_integrity_fix_summary">A PIF-konfiguráció és az ujjlenyomatok kezelése az alapvető összhang érdekében</string>
@@ -1282,8 +1256,6 @@ Beállítás:
     <!-- Custom power menu style -->
     <string name="global_actions_use_compose_dialog_title">Újratervezett kikapcsolómenü</string>
     <string name="global_actions_use_compose_dialog_summary">Új, testreszabható, húzható csempeelrendezésű kikapcsolómenü használata. A klasszikus menü használatához tiltsa le ezt az újat.</string>
-    <string name="global_actions_advanced_reboot_title">A \'Speciális újraindítás\' használata</string>
-    <string name="global_actions_advanced_reboot_summary">Felold egy új párbeszédpanelt, amely lehetővé teszi a speciális újraindítást</string>
     <!-- Screenshots -->
     <string name="screenshot_clipboard_only_title">Csak a vágólapra másolja</string>
     <string name="screenshot_clipboard_only_summary">A képernyőmentés nem kerül mentésre a tárhelyen, csak a vágólapra másolódik</string>

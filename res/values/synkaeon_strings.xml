@@ -33,11 +33,7 @@
     <string name="status_bar_summary">Gestures, icons, logo, padding</string>
     <string name="quick_settings_title">Quick settings</string>
     <string name="quick_settings_summary">Interface, brightness slider, layout</string>
-    <string name="notifications_summary">Heads up, transparency, sounds</string>
     <string name="power_menu_title">Power menu</string>
-    <string name="power_menu_summary">Actions, lock screen</string>
-    <string name="miscellaneous_title">Miscellaneous</string>
-    <string name="miscellaneous_summary">Spoofing hub, developer options</string>
     <string name="about_title">Synkaeon</string>
     <string name="about_summary">About our ROM</string>
     <string name="gestures_category_title">Gestures</string>
@@ -53,7 +49,6 @@
     <!-- Themes -->
     <string name="themes_monet_title">Monet settings</string>
     <string name="themes_monet_summary">Customize Android\'s built-in theme engine</string>
-    <string name="themes_audio_category">Audio</string>
     <string name="themes_lock_sound_title">Lock sound</string>
     <string name="themes_unlock_sound_title">Unlock sound</string>
     <string name="themes_fonts_category">Fonts</string>
@@ -216,7 +211,6 @@
 
     <!-- Lockscreen Clock Highlight Guide -->
     <string name="ls_clock_title">Lock screen clocks</string>
-    <string name="ls_clock_summary">Set your clock style and widgets</string>
     <string name="clock_styles_disclaimer_title">Before you continue</string>
     <string name="clock_styles_disclaimer_message">For the best experience with clock faces and widgets, please make sure to:\n\n• Disable lock screen Smartspace\n• Disable lock screen weather\n• Disable the large clock style\n\nYou can find these options in the lock screen settings.</string>
 
@@ -256,8 +250,6 @@
     <!-- Lockscreen Clock Size -->
     <string name="clock_size_title">Size</string>
     <string name="clock_size_summary">Scale the lock screen clock (50–150%)</string>
-    <string name="lockscreen_custom_clock_dynamic_size_title">Dynamic clock size</string>
-    <string name="lockscreen_custom_clock_dynamic_size_summary">Enlarge the clock when there are no notifications or media on the lock screen. Very large clock styles keep their size</string>
 
     <!-- Lockscreen clock: album art color override -->
     <string name="clock_album_art_color_title">Follow album art color</string>
@@ -304,8 +296,6 @@
     <!-- Lock screen/Media art -->
     <string name="ls_media_art_title">Media cover art</string>
     <string name="ls_media_art_summary">Display media cover art when available</string>
-    <string name="ls_media_art_status_bar_above_title">Status bar above cover art</string>
-    <string name="ls_media_art_status_bar_above_summary">Keep the battery, signal and clock visible on top of the cover art</string>
     <string name="ls_media_art_filter_title">Cover art filter</string>
     <string name="ls_media_art_filter_none">None</string>
     <string name="ls_media_art_filter_blur">Blur</string>
@@ -371,8 +361,6 @@
     <string name="ambient_user_name_title">User name</string>
     <string name="display_icon_title">Icons</string>
     <string name="display_icon_summary">Display icons alongside level and temperature</string>
-    <string name="ambient_wallpaper_title">Ambient wallpaper</string>
-    <string name="doze_always_on_wallpaper_summary">Show the lock screen wallpaper on ambient display</string>
 
     <!-- Lock screen/Scrim -->
     <string name="keyguard_scrim_transparent_title">Transparent lock screen scrim</string>
@@ -989,8 +977,6 @@
     <string name="quick_settings_footer_edit_icon_title">Edit tiles icon</string>
     <string name="quick_settings_footer_show_power_menu_title">Power menu shortcut</string>
     <string name="quick_settings_footer_settings_icon_title">Settings shortcut</string>
-    <string name="qs_compact_media_player_mode_title">Compact media player</string>
-    <string name="qs_compact_media_player_mode_summary">Use compact mode for the quick settings media player</string>
     <string name="qs_show_media_player_title">Media player position</string>
     <string name="qs_show_media_player_hide">Hide</string>
     <string name="qs_show_media_player_top">Show at top</string>
@@ -1005,11 +991,8 @@
     <string name="qs_widget_slider_corner_summary">Show rounded style vertical widget sliders in QS panel</string>
 
     <!-- Notifications -->
-    <string name="notifications_heads_up_title">Heads up</string>
-    <string name="notifications_interface_category">Interface</string>
     <string name="notifications_kill_app_button_title">Kill app</string>
     <string name="notifications_kill_app_button_summary">Show a kill app button in the notification long-press menu</string>
-    <string name="notifications_sounds_vibration_category">Sounds and vibration</string>
     <string name="notifications_alert_display_on_title">Alert while display is on</string>
     <string name="notifications_alert_display_on_summary">Play sound and vibration for notifications while the display is on</string>
     <string name="compact_heads_up_notifications_enabled_title">Compact heads-up</string>
@@ -1101,7 +1084,6 @@
     <string name="edge_light_intensity_summary">Peak brightness of the glow effect</string>
 
     <!-- Power menu -->
-    <string name="power_menu_interface_category">Interface</string>
     <string name="power_menu_actions_title">Power menu actions</string>
     <string name="power_menu_actions_summary">Choose which actions are displayed</string>
     <string name="power_menu_lock_screen_secure_title">Show on secure lock screen</string>
@@ -1114,27 +1096,19 @@
     <string name="power_menu_actions_users_title">Users</string>
     <string name="power_menu_actions_emergency_title">Emergency</string>
     <string name="power_menu_actions_devicecontrols_title">Device controls</string>
-    <string name="power_menu_advanced_title">Advanced reboot options</string>
     <string name="advanced_reboot_title">Advanced restart</string>
     <string name="advanced_reboot_summary">When unlocked, include options to restart into recovery or bootloader in the power menu</string>
-    <string name="advanced_reboot_secured_title">Show on secure lock screen</string>
     <string name="advanced_reboot_secured_summary">Display advanced restart options on the secure lock screen</string>
 
     <!-- Miscellaneous -->
-    <string name="miscellaneous_spoofing_category">Spoofing hub</string>
-    <string name="miscellaneous_developer_options_category">Developer options</string>
     <string name="miscellaneous_app_downgrade_title">Allow app downgrade</string>
     <string name="miscellaneous_app_downgrade_summary">Allow downgrading system apps. This may cause crashes and data loss.</string>
     <string name="miscellaneous_pairip_activity_block_title">Block PairIP license check</string>
     <string name="miscellaneous_pairip_activity_block_summary">Prevent apps from showing the "Get this app from Play" screen when not installed via the Play Store</string>
-    <string name="miscellaneous_block_wallpaper_dimming_title">Ignore wallpaper dimming requests</string>
-    <string name="miscellaneous_block_wallpaper_dimming_summary">Block all apps from dimming the wallpaper, forcing dim level to 0</string>
     <string name="miscellaneous_ignore_window_secure_title">Ignore secure window flags</string>
     <string name="miscellaneous_ignore_window_secure_summary">Allow screenshots and screen recording of protected content without hiding detection. May expose private content.</string>
     <string name="miscellaneous_screenshot_flash_title">Show screenshot flash</string>
     <string name="miscellaneous_screenshot_flash_summary">Briefly flash the screen when a screenshot is taken</string>
-    <string name="miscellaneous_unlimit_screenrecord_title">Unlimited screen record</string>
-    <string name="miscellaneous_unlimit_screenrecord_summary">Remove the 15 GiB file size limit. May result in a larger output file than needed</string>
     <string name="disable_flash_sms_title">Disable flash SMS</string>
     <string name="disable_flash_sms_summary">Convert full-screen flash messages into standard notifications.</string>
     <string name="usb_mode_picker_enabled_title">USB mode popup</string>
@@ -1211,10 +1185,6 @@
     <string name="pp_spoof_as">Spoof as</string>
     <string name="pp_empty_description">Selected apps will report the chosen Pixel device identity to unlock Pixel-exclusive features</string>
     <string name="pp_mainline_unsupported">This device is already a Pixel. Spoofing is not available on mainline Pixel devices.</string>
-
-    <!-- Miscellaneous/Sensor block -->
-    <string name="sensor_block_title">Per-app sensor block</string>
-    <string name="sensor_block_summary">Block access to certain sensors for selected apps to save battery</string>
 
     <!-- Miscellaneous/Play Integrity & TrickyStore -->
     <string name="play_integrity_fix_title">Play Integrity Fix</string>
@@ -1924,8 +1894,6 @@
     <!-- Custom power menu style -->
     <string name="global_actions_use_compose_dialog_title">Redesigned power menu</string>
     <string name="global_actions_use_compose_dialog_summary">Use the new power menu with a customizable, draggable tile layout. Disable to use the classic power menu.</string>
-    <string name="global_actions_advanced_reboot_title">Use advanced reboot</string>
-    <string name="global_actions_advanced_reboot_summary">Unlocks a new dialog that allows advanced rebooting</string>
 
     <!-- Screenshots -->
     <string name="screenshot_clipboard_only_title">Copy to clipboard only</string>
@@ -1946,7 +1914,6 @@
     <string name="status_bar_dynamic_island_summary">Centered chip that opens into cards</string>
     <string name="dynamic_island_footer_title">About Dynamic Island</string>
     <string name="dynamic_island_intro">Turn on Dynamic island and choose the features you want in the centered chip.</string>
-    <string name="dynamic_island_features_title">Features</string>
     <string name="dynamic_island_appearance_summary">Size, position, spacing, background and animation</string>
     <string name="dynamic_island_media_category_title">Media &amp; calls</string>
     <string name="dynamic_island_connectivity_category_title">Connectivity</string>
@@ -1995,7 +1962,6 @@
     <string name="dynamic_island_now_playing_summary">Show the island when a song is recognized by Now Playing</string>
     <string name="dynamic_island_recent_apps_title">Recent apps</string>
     <string name="dynamic_island_recent_apps_summary">Show the island when you switch between recent apps</string>
-    <string name="dynamic_island_customization_title">Dynamic island customization</string>
     <string name="dynamic_island_width_scale_title">Width scale</string>
     <string name="dynamic_island_height_scale_title">Height scale</string>
     <string name="dynamic_island_offset_x_title">Horizontal offset</string>
@@ -2131,7 +2097,6 @@
     <string name="clock_preview_username">Username</string>
     <string name="clock_preview_device_name">Device name</string>
     <string name="clock_preview_no_preview">Nothing analog clock (no preview)</string>
-    <string name="miscellaneous_multitasking_category">Multitasking</string>
     <string name="app_handle_mode_title">App handle</string>
     <string name="app_handle_mode_show">Show</string>
     <string name="app_handle_mode_transparent">Transparent</string>

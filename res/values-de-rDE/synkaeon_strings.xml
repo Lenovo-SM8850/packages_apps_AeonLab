@@ -14,17 +14,12 @@
     <string name="status_bar_summary">Gesten, Icons, Privatsphäre-Indikatoren</string>
     <string name="quick_settings_title">Schnelleinstellungen</string>
     <string name="quick_settings_summary">Schnittstelle, Sperrbildschirm</string>
-    <string name="notifications_summary">Warnungen, Schnittstelle</string>
     <string name="power_menu_title">Power Menü</string>
-    <string name="power_menu_summary">Auf dem Sperrbildschirm tippen</string>
-    <string name="miscellaneous_title">Sonstiges</string>
-    <string name="miscellaneous_summary">Entwickler Einstellungen, Spoofing</string>
     <string name="about_title">Über</string>
     <string name="about_summary">Über Synkaeon</string>
     <!-- Themes -->
     <string name="themes_monet_title">Monet Einstellungen</string>
     <string name="themes_monet_summary">Integrierten Android Theme Engine anpassen</string>
-    <string name="themes_audio_category">Ton</string>
     <string name="themes_lock_sound_title">Sperrgeräusch</string>
     <string name="themes_unlock_sound_title">Entsperrgeräusch</string>
     <string name="themes_fonts_category">Schriftarten</string>
@@ -231,11 +226,8 @@
     <string name="quick_settings_header_offset_title">Bildversatz Kopfzeile</string>
     <string name="quick_settings_header_offset_summary">Größe des Kopfzeilenbilds anpassen</string>
     <!-- Notifications -->
-    <string name="notifications_heads_up_title">Pop-up-Benachrichtigungen</string>
-    <string name="notifications_interface_category">Oberfläche</string>
     <string name="notifications_kill_app_button_title">Anwendung beenden</string>
     <string name="notifications_kill_app_button_summary">\"App beenden\" Schaltfläche anzeigen, wenn eine Benachrichtigung lang gedrückt ist</string>
-    <string name="notifications_sounds_vibration_category">Ton &amp; Vibration</string>
     <string name="notifications_alert_display_on_title">Warnung während Anzeige an</string>
     <string name="notifications_alert_display_on_summary">Ton und Vibration für Benachrichtigungen abspielen, während das Display aktiviert ist</string>
     <!-- Notifications/Alert Slider Notifications (OnePlus devices) -->
@@ -247,7 +239,6 @@
     <string name="notifications_less_boring_heads_up_title">Weniger langweilige Heads-Up Benachrichtigungen</string>
     <string name="notifications_less_boring_heads_up_summary">Zeige Heads-Up Benachrichtigungen nur für Telefon-, Messaging- oder Alarm-App</string>
     <!-- Power menu -->
-    <string name="power_menu_interface_category">Oberfläche</string>
     <string name="power_menu_actions_title">Power-Menü Aktionen</string>
     <string name="power_menu_actions_summary">Wählen Sie aus, welche Aktionen angezeigt werden</string>
     <string name="power_menu_lock_screen_secure_title">Auf gesichertem Sperrbildschirm anzeigen</string>
@@ -262,16 +253,10 @@
     <string name="power_menu_actions_emergency_title">Notfall</string>
     <string name="power_menu_actions_devicecontrols_title">Gerätesteuerung</string>
     <!-- Miscellaneous -->
-    <string name="miscellaneous_spoofing_category">Signatur vortäuschen (Spoofing)</string>
-    <string name="miscellaneous_developer_options_category">Entwickler-Optionen</string>
     <string name="miscellaneous_app_downgrade_title">Downgrade von Applikationen zulassen</string>
     <string name="miscellaneous_app_downgrade_summary">Erlaube downgrade von System Applikationen, kann zu Abstürzen und Datenverlust führen</string>
-    <string name="miscellaneous_block_wallpaper_dimming_title">Ignoriere Hintergrundbild-Dimmanforderungen</string>
-    <string name="miscellaneous_block_wallpaper_dimming_summary">Blockiert alle Apps von der Einstellung des Hintergrundbilds Dimmen\nErzwingt das Dimmen auf 0</string>
     <string name="miscellaneous_ignore_window_secure_title">Inhalt des Fensters ignorieren</string>
     <string name="miscellaneous_ignore_window_secure_summary">Beschränkungen für Screenshots und Bildschirmaufnahmen für alle Applikationen entfernen, riskiert der Auslauf der Privatsphäre</string>
-    <string name="miscellaneous_unlimit_screenrecord_title">Unbegrenzte Bildschirmaufnahme</string>
-    <string name="miscellaneous_unlimit_screenrecord_summary">Entfernt der 15GiB Dateigröße\nkann zu einer größeren Ausgabedatei als nötig führen</string>
     <!-- Miscellaneous/Hide applist -->
     <!-- Miscellaneous/Smart Pixels -->
     <string name="smart_pixels_warning_text">„Smart Pixels“ ist eine Energiesparfunktion. Je nachdem, wie viele Pixel abgeschaltet werden, wird die Akkulaufzeit verlängert. Achtung: Dies kann dazu führen, dass der Touchscreen teilweise schlecht auf Berührungen reagiert</string>
@@ -330,8 +315,6 @@
     <string name="wallpaper_styles_footer">        damit Hintergrundbilder effektiv funktionieren müssen Benutzer die Hintergründe für den Sperrbildschirm und den Startbildschirm zu verschiedenen Zeiten festlegen.\nDas selbe Hintergrundbild kann verwendet werden, sollte aber nicht gleichzeitig auf den Sperrbildschirm und den Homescreen angewendet werden.\nDies ist optional, wenn Sie die BOTH OPTION für Wallpaper Unschärfe und Dimmen verwenden.
     </string>
     <!-- Compact QS Media Player-->
-    <string name="qs_compact_media_player_mode_title">Kompakter QS Media Player</string>
-    <string name="qs_compact_media_player_mode_summary">Kompakter Modus für QuickSettings Media Player aktivieren</string>
     <!-- Depth Wallpaper -->
     <string name="dw_footer_text">        Die Tiefenhintergrund-Funktion, inspiriert von der iOS-Hintergrund-Themen-Segmentierung, ermöglicht die Überlagerung eines Themes über der Sperrbildschirm-Uhr, um einen Effekt der Hintergrundbildtiefe anzuzeigen.\n\nZum Einrichten der Hintergrundbeleuchtung\n1. Legen Sie ein Hintergrundbild mit dem Betreff oder Hintergrund fest, über dem das Betreff liegen soll.\n2. Wählen Sie ein Titelbild, dieses Bild wird über die Sperrbildschirm-Uhr überlagert.\n3. Ändern Sie die Offsets und Deckkraft nach Ihren Bedürfnissen.
     </string>

@@ -14,11 +14,7 @@
     <string name="status_bar_summary">Cử chỉ, biểu tượng, logo, khoảng cách</string>
     <string name="quick_settings_title">Cài đặt nhanh</string>
     <string name="quick_settings_summary">Giao diện, thanh trượt độ sáng, bố cục</string>
-    <string name="notifications_summary">Chú ý, đèn viền, âm thanh</string>
     <string name="power_menu_title">Menu nguồn</string>
-    <string name="power_menu_summary">Hành động, màn hình khóa</string>
-    <string name="miscellaneous_title">Cài đặt khác</string>
-    <string name="miscellaneous_summary">Giả mạo, tùy chọn nhà phát triển</string>
     <string name="about_title">Synkaeon</string>
     <string name="about_summary">Về ROM của chúng tôi</string>
     <string name="gestures_category_title">Cử chỉ</string>
@@ -32,7 +28,6 @@
     <!-- Themes -->
     <string name="themes_monet_title">Cài đặt Monet</string>
     <string name="themes_monet_summary">Tùy chỉnh công cụ chủ đề tích hợp của Android</string>
-    <string name="themes_audio_category">Âm thanh</string>
     <string name="themes_lock_sound_title">Âm thanh khóa</string>
     <string name="themes_unlock_sound_title">Âm thanh mở khóa</string>
     <string name="themes_fonts_category">Phông chữ</string>
@@ -169,13 +164,10 @@
     <string name="pulse_show_on_ambient_title">Hiện trên màn hình Ambient</string>
     <string name="pulse_show_on_ambient_summary">Hiện hiệu ứng trực quan hóa âm thanh trên màn hình luôn bật và màn hình Ambient. Tắt để chỉ hiện trên màn hình khóa.</string>
     <string name="pulse_show_on_ambient_disabled_player">Không thể hiện hiệu ứng trực quan hóa trên màn hình Ambient khi đã bật nền trình phát</string>
-    <string name="pulse_show_on_media_player_title">Hiện trên nền trình phát</string>
-    <string name="pulse_show_on_media_player_summary">Hiển thị hiệu ứng trực quan hóa trên nền trình phát ở màn hình khóa và Cài đặt nhanh</string>
     <string name="pulse_height_multiplier_title">Độ cao xung</string>
     <string name="pulse_height_multiplier_summary">Điều chỉnh chiều cao hiệu ứng</string>
     <!-- Lockscreen Clock Highlight Guide -->
     <string name="ls_clock_title">Đồng hồ màn hình khóa</string>
-    <string name="ls_clock_summary">Chọn kiểu đồng hồ và tiện ích</string>
     <string name="clock_styles_disclaimer_title">Trước khi tiếp tục</string>
     <string name="clock_styles_disclaimer_message">Để đồng hồ và các tiện ích hiển thị tốt nhất, hãy:\n\n• Tắt Smartspace trên màn hình khóa\n• Tắt thời tiết trên màn hình khóa\n• Tắt kiểu đồng hồ lớn\n\nBạn có thể tìm các tùy chọn này trong cài đặt màn hình khóa.</string>
     <!-- Lock screen/Custom clock -->
@@ -211,8 +203,6 @@
     <!-- Lockscreen Clock Size -->
     <string name="clock_size_title">Kích thước</string>
     <string name="clock_size_summary">Chỉnh tỷ lệ đồng hồ trên màn hình khóa (50–150%)</string>
-    <string name="lockscreen_custom_clock_dynamic_size_title">Tự điều chỉnh cỡ đồng hồ</string>
-    <string name="lockscreen_custom_clock_dynamic_size_summary">Phóng to đồng hồ khi màn hình khóa không có thông báo hay trình phát. Các kiểu đồng hồ rất lớn sẽ giữ nguyên kích thước.</string>
     <!-- Lockscreen clock: album art color override -->
     <string name="clock_album_art_color_title">Theo màu ảnh bìa album</string>
     <string name="clock_album_art_color_summary">Dùng bảng màu của ảnh bìa album cho đồng hồ khi đang phát nội dung</string>
@@ -254,8 +244,6 @@
     <!-- Lock screen/Media art -->
     <string name="ls_media_art_title">Ảnh bìa phương tiện</string>
     <string name="ls_media_art_summary">Hiển thị ảnh bìa phương tiện khi có sẵn</string>
-    <string name="ls_media_art_status_bar_above_title">Thanh trạng thái nổi trên ảnh bìa</string>
-    <string name="ls_media_art_status_bar_above_summary">Hiện pin, tín hiệu và đồng hồ trên ảnh bìa</string>
     <string name="ls_media_art_filter_title">Bộ lọc ảnh bìa đa phương tiện</string>
     <string name="ls_media_art_filter_none">Không</string>
     <string name="ls_media_art_filter_blur">Làm mờ</string>
@@ -317,8 +305,6 @@
     <string name="ambient_user_name_title">Tên người dùng</string>
     <string name="display_icon_title">Biểu tượng</string>
     <string name="display_icon_summary">Hiển thị biểu tượng cùng với mức độ &amp; nhiệt độ</string>
-    <string name="ambient_wallpaper_title">Hình nền Ambient</string>
-    <string name="doze_always_on_wallpaper_summary">Hiển thị hình nền màn hình khóa trên Ambient Display</string>
     <!-- Lock screen/Scrim -->
     <string name="keyguard_scrim_transparent_title">Lớp phủ màn hình khóa trong suốt</string>
     <string name="keyguard_scrim_transparent_summary">Ẩn lớp phủ làm tối hình nền màn hình khóa</string>
@@ -859,8 +845,6 @@
     <string name="quick_settings_footer_edit_icon_title">Chỉnh sửa tiêu đề biểu tượng</string>
     <string name="quick_settings_footer_show_power_menu_title">Phím tắt menu nguồn</string>
     <string name="quick_settings_footer_settings_icon_title">Lối tắt cài đặt</string>
-    <string name="qs_compact_media_player_mode_title">Trình phát nhạc thu gọn</string>
-    <string name="qs_compact_media_player_mode_summary">Bật chế độ thu gọn cho trình phát nhạc</string>
     <string name="qs_show_media_player_title">Trình phát đa phương tiện trên QS</string>
     <string name="qs_show_media_player_hide">Ẩn</string>
     <string name="qs_show_media_player_top">Hiện ở trên</string>
@@ -873,11 +857,8 @@
     <string name="qs_widget_slider_corner_title">Bo góc thanh trượt của tiện ích</string>
     <string name="qs_widget_slider_corner_summary">Bo góc các thanh trượt dọc trong bảng Cài đặt nhanh</string>
     <!-- Notifications -->
-    <string name="notifications_heads_up_title">Thông báo nổi</string>
-    <string name="notifications_interface_category">Giao diện</string>
     <string name="notifications_kill_app_button_title">Dừng ứng dụng</string>
     <string name="notifications_kill_app_button_summary">Hiển thị nút tắt ứng dụng khi nhấn giữ thông báo</string>
-    <string name="notifications_sounds_vibration_category">Âm thanh &amp; rung</string>
     <string name="notifications_alert_display_on_title">Cảnh báo khi màn hình sáng</string>
     <string name="notifications_alert_display_on_summary">Phát âm thanh và rung khi có thông báo</string>
     <string name="compact_heads_up_notifications_enabled_title">Thông báo nổi thu gọn</string>
@@ -967,7 +948,6 @@
     <string name="edge_light_intensity_title">Cường độ quầng sáng</string>
     <string name="edge_light_intensity_summary">Độ sáng tối đa của hiệu ứng</string>
     <!-- Power menu -->
-    <string name="power_menu_interface_category">Giao diện</string>
     <string name="power_menu_actions_title">Hành động</string>
     <string name="power_menu_actions_summary">Chọn hành động hiển thị</string>
     <string name="power_menu_lock_screen_secure_title">Hiện khi khóa bảo mật</string>
@@ -980,26 +960,18 @@
     <string name="power_menu_actions_users_title">Người dùng</string>
     <string name="power_menu_actions_emergency_title">Khẩn cấp</string>
     <string name="power_menu_actions_devicecontrols_title">Điều khiển thiết bị</string>
-    <string name="power_menu_advanced_title">Tùy chọn khởi động lại nâng cao</string>
     <string name="advanced_reboot_title">Khởi động lại nâng cao</string>
     <string name="advanced_reboot_summary">Khi được mở khóa, hãy thêm các tùy chọn trong menu nguồn để khởi động lại vào chế độ recovery hoặc bootloader.</string>
-    <string name="advanced_reboot_secured_title">Màn hình khóa được bảo mật</string>
     <string name="advanced_reboot_secured_summary">Hiển thị các tùy chọn khởi động lại nâng cao trên màn hình khóa được bảo mật</string>
     <!-- Miscellaneous -->
-    <string name="miscellaneous_spoofing_category">Giả lập</string>
-    <string name="miscellaneous_developer_options_category">Tùy chọn nhà phát triển</string>
     <string name="miscellaneous_app_downgrade_title">Cho phép hạ cấp ứng dụng</string>
     <string name="miscellaneous_app_downgrade_summary">Cho phép hạ cấp ứng dụng hệ thống, có thể gặp lỗi và mất dữ liệu</string>
     <string name="miscellaneous_pairip_activity_block_title">Chặn xác minh giấy phép PairIP</string>
     <string name="miscellaneous_pairip_activity_block_summary">Ngăn chặn các ứng dụng trên Cửa hàng Play khởi chạy màn hình \"Tải ứng dụng này từ Play\" khi chúng không được cài đặt từ Cửa hàng Play</string>
-    <string name="miscellaneous_block_wallpaper_dimming_title">Bỏ qua làm tối hình nền</string>
-    <string name="miscellaneous_block_wallpaper_dimming_summary">Chặn tất cả ứng dụng làm tối hình nền\nCố định độ tối ở 0</string>
     <string name="miscellaneous_ignore_window_secure_title">Bỏ qua cửa sổ bảo mật</string>
     <string name="miscellaneous_ignore_window_secure_summary">Bỏ hạn chế chụp màn hình và ghi màn hình, có thể rò rỉ riêng tư</string>
     <string name="miscellaneous_screenshot_flash_title">Nháy màn hình khi chụp ảnh</string>
     <string name="miscellaneous_screenshot_flash_summary">Nháy màn hình trong chốc lát khi chụp ảnh màn hình</string>
-    <string name="miscellaneous_unlimit_screenrecord_title">Bỏ giới hạn ghi màn hình</string>
-    <string name="miscellaneous_unlimit_screenrecord_summary">Gỡ bỏ giới hạn kích thước file 15GiB\nCó thể tạo file xuất lớn hơn mức cần thiết</string>
     <string name="disable_flash_sms_title">Tắt Flash SMS</string>
     <string name="disable_flash_sms_summary">Chuyển đổi tin nhắn flash toàn màn hình thành SMS văn bản tiêu chuẩn.</string>
     <string name="common_clear_search">Xóa nội dung tìm kiếm</string>
@@ -1071,8 +1043,6 @@
     <string name="pp_empty_description">Các ứng dụng đã chọn sẽ báo danh tính của thiết bị Pixel mà bạn chọn để mở các tính năng dành riêng cho Pixel</string>
     <string name="pp_mainline_unsupported">Thiết bị này đã là Pixel. Tính năng giả lập danh tính không có trên thiết bị Pixel chính thức.</string>
     <!-- Miscellaneous/Sensor block -->
-    <string name="sensor_block_title">Chặn cảm biến trên mỗi gói</string>
-    <string name="sensor_block_summary">Chặn quyền truy cập vào một số cảm biến nhất định đối với một số ứng dụng để tiết kiệm pin</string>
     <!-- Miscellaneous/Play Integrity & TrickyStore -->
     <string name="play_integrity_fix_title">Play Integrity Fix</string>
     <string name="play_integrity_fix_summary">Quản lý cấu hình PIF và dấu vân tay thiết bị để đạt basic integrity</string>
@@ -1639,8 +1609,6 @@
     <!-- Custom power menu style -->
     <string name="global_actions_use_compose_dialog_title">Menu nguồn thiết kế mới</string>
     <string name="global_actions_use_compose_dialog_summary">Dùng menu nguồn mới với các ô có thể tùy chỉnh và kéo thả. Tắt để dùng menu nguồn cổ điển.</string>
-    <string name="global_actions_advanced_reboot_title">Dùng chế độ khởi động lại nâng cao</string>
-    <string name="global_actions_advanced_reboot_summary">Mở thêm tùy chọn trong hộp thoại khởi động lại nâng cao</string>
     <!-- Screenshots -->
     <string name="screenshot_clipboard_only_title">Chỉ sao chép vào bảng nhớ tạm</string>
     <string name="screenshot_clipboard_only_summary">Sao chép ảnh chụp màn hình vào bảng nhớ tạm thay vì lưu vào bộ nhớ</string>
@@ -1657,7 +1625,6 @@
     <string name="status_bar_dynamic_island_summary">Tùy chỉnh Dynamic Island và chọn các tính năng có thể hiển thị tại đây</string>
     <string name="dynamic_island_footer_title">Giới thiệu Dynamic Island</string>
     <string name="dynamic_island_intro">Bật Dynamic Island và chọn các tính năng bạn muốn hiện trong ô giữa màn hình.</string>
-    <string name="dynamic_island_features_title">Tính năng</string>
     <string name="dynamic_island_media_controls_title">Điều khiển phát nội dung</string>
     <string name="dynamic_island_media_controls_summary">Hiện các nút phát và ảnh bìa trong Dynamic Island</string>
     <string name="dynamic_island_screen_recording_title">Quay màn hình</string>
@@ -1702,7 +1669,6 @@
     <string name="dynamic_island_now_playing_summary">Hiển thị Dynamic Island khi một bài hát được tính năng Đang phát nhận diện</string>
     <string name="dynamic_island_recent_apps_title">Ứng dụng gần đây</string>
     <string name="dynamic_island_recent_apps_summary">Hiển thị Dynamic Island khi bạn chuyển đổi giữa các ứng dụng gần đây</string>
-    <string name="dynamic_island_customization_title">Tùy chỉnh Dynamic Island</string>
     <string name="dynamic_island_width_scale_title">Tỷ lệ chiều rộng</string>
     <string name="dynamic_island_height_scale_title">Tỷ lệ chiều cao</string>
     <string name="dynamic_island_offset_x_title">Độ lệch ngang</string>

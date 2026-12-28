@@ -14,17 +14,12 @@
     <string name="status_bar_summary">Gestes, icônes, indicateurs de confidentialité</string>
     <string name="quick_settings_title">Panneau d\'accès rapide</string>
     <string name="quick_settings_summary">Interface, écran de verrouillage</string>
-    <string name="notifications_summary">Alertes, interface</string>
     <string name="power_menu_title">Menu marche/arrêt</string>
-    <string name="power_menu_summary">Actions, écran de verrouillage</string>
-    <string name="miscellaneous_title">Divers</string>
-    <string name="miscellaneous_summary">Options pour les développeurs, usurpation</string>
     <string name="about_title">À propos</string>
     <string name="about_summary">À propos d’Synkaeon</string>
     <!-- Themes -->
     <string name="themes_monet_title">Paramètres de Monet</string>
     <string name="themes_monet_summary">Personnaliser le moteur de thème intégré à Android</string>
-    <string name="themes_audio_category">Audio</string>
     <string name="themes_lock_sound_title">Son de verrouillage</string>
     <string name="themes_unlock_sound_title">Son de déverouillage</string>
     <string name="themes_fonts_category">Polices</string>
@@ -224,11 +219,8 @@
     <string name="quick_settings_header_offset_title">Décalage de l\'image de l\'en-tête</string>
     <string name="quick_settings_header_offset_summary">Ajuster la taille de l\'image d\'en-tête</string>
     <!-- Notifications -->
-    <string name="notifications_heads_up_title">Notifications flottantes</string>
-    <string name="notifications_interface_category">Interface</string>
     <string name="notifications_kill_app_button_title">Forcer l\'arrêt de l\'application</string>
     <string name="notifications_kill_app_button_summary">Afficher un bouton pour forcer l\'arrêt d\'une application dans le menu d\'appui long sur une notification</string>
-    <string name="notifications_sounds_vibration_category">Son &amp; vibration</string>
     <string name="notifications_alert_display_on_title">Alerte lorsque l\'écran est allumé</string>
     <string name="notifications_alert_display_on_summary">Émettre un son et des vibrations pour la réception de notifications lorsque l\'écran est allumé</string>
     <!-- Notifications/Alert Slider Notifications (OnePlus devices) -->
@@ -240,7 +232,6 @@
     <string name="notifications_less_boring_heads_up_title">Moins ennuyeux</string>
     <string name="notifications_less_boring_heads_up_summary">Afficher les notifications popup uniquement pour l\'alarme, le téléphone et l\'application de messagerie</string>
     <!-- Power menu -->
-    <string name="power_menu_interface_category">Interface</string>
     <string name="power_menu_actions_title">Options du menu Marche/Arrêt</string>
     <string name="power_menu_actions_summary">Choisir quelles actions sont affichées</string>
     <string name="power_menu_lock_screen_secure_title">Afficher sur l\'écran de verrouillage</string>
@@ -255,16 +246,10 @@
     <string name="power_menu_actions_emergency_title">Urgence</string>
     <string name="power_menu_actions_devicecontrols_title">Contrôles de l\'appareil</string>
     <!-- Miscellaneous -->
-    <string name="miscellaneous_spoofing_category">Usurpation</string>
-    <string name="miscellaneous_developer_options_category">Options pour les développeurs</string>
     <string name="miscellaneous_app_downgrade_title">Autoriser le downgrade de l\'application</string>
     <string name="miscellaneous_app_downgrade_summary">Permettre la rétrogradation des applications système, ce qui peut entraîner des plantages et une perte de données</string>
-    <string name="miscellaneous_block_wallpaper_dimming_title">Ignorer les demandes de gradation du fond d\'écran</string>
-    <string name="miscellaneous_block_wallpaper_dimming_summary">Empêche toutes les applications de régler la luminosité du fond d\'écran\nForce la luminosité à 0</string>
     <string name="miscellaneous_ignore_window_secure_title">Ignorer les drapeaux sécurisés des fenêtres</string>
     <string name="miscellaneous_ignore_window_secure_summary">Supprimer les restrictions sur les captures d\'écran et les enregistrements d\'écran pour toutes les applications, risquant potentiellement des fuites de confidentialité</string>
-    <string name="miscellaneous_unlimit_screenrecord_title">Ne pas limiter l\'enregistrement d\'écran</string>
-    <string name="miscellaneous_unlimit_screenrecord_summary">Retirer la limite de taille de fichier de 15GiB\npeut entraîner un fichier de sortie plus grand que nécessaire</string>
     <!-- Miscellaneous/Smart Pixels -->
     <string name="smart_pixels_warning_text">Smart Pixels est une fonction d\'économie d\'énergie. Selon le nombre de pixels que vous décidez de désactiver, vous pourriez voir une amélioration de la durée de vie de la batterie. Notez que dans certains cas, cela peut entraîner des zones non réactives sur l\'écran tactile</string>
     <string name="smart_pixels_title">Smart Pixels</string>

@@ -14,11 +14,7 @@
     <string name="status_bar_summary">ئاماژەکان، وێنۆچکەکان، لۆگۆ، پەدینگ</string>
     <string name="quick_settings_title">ڕێکخستنە خێراکان</string>
     <string name="quick_settings_summary">ڕووکار، شریتی ڕۆشنایی، شێوەی دەرکەوتن</string>
-    <string name="notifications_summary">لایت، وەڵامی خێرا، هەمەجۆر</string>
     <string name="power_menu_title">مینیۆی وزە</string>
-    <string name="power_menu_summary">تایبەتمەندکردنی بژاردەکانی دوگمەی وزە</string>
-    <string name="miscellaneous_title">هەمەجۆر</string>
-    <string name="miscellaneous_summary">یاری، نیشاندەری FPS، وێنەی ڕوونما</string>
     <string name="about_title">Synkaeon</string>
     <string name="about_summary">زانیاری دەربارەی تیمی پەرەپێدەر</string>
     <string name="gestures_category_title">ئاماژەکان</string>
@@ -32,7 +28,6 @@
     <!-- Themes -->
     <string name="themes_monet_title">ڕێکخستنەکانی مۆنێت</string>
     <string name="themes_monet_summary">تایبەتمەندکردنی بزوێنەری ناوەکی ڕوکاری ئەندرۆید</string>
-    <string name="themes_audio_category">دەنگ</string>
     <string name="themes_lock_sound_title">دەنگی قوفڵکردن</string>
     <string name="themes_unlock_sound_title">دەنگی کردنەوەی قوفڵ</string>
     <string name="themes_fonts_category">فۆنتەکان</string>
@@ -190,8 +185,6 @@
     <string name="ambient_user_name_title">ناوی بەکارهێنەر</string>
     <string name="display_icon_title">ئایکۆنەکان</string>
     <string name="display_icon_summary">پیشاندانی وێنۆچکەکان لەگەڵ ئاست و پلەی گەرمی</string>
-    <string name="ambient_wallpaper_title">وێنەی پشتێنەی ئامبیێنت</string>
-    <string name="doze_always_on_wallpaper_summary">پیشاندانی وێنەی پشتێنەی قوفڵی ڕوونما لەسەر ڕوونمای ئامبیێنت</string>
     <!-- Lock screen/Peek display -->
     <!-- Lock screen/Now bar -->
     <!-- Lock screen/Scrim -->
@@ -607,8 +600,6 @@
     <string name="quick_settings_footer_edit_icon_title">ئایکۆنی دەستکاری خانەکان</string>
     <string name="quick_settings_footer_show_power_menu_title">کورتەبڕی مینیۆی وزە</string>
     <string name="quick_settings_footer_settings_icon_title">کورتەبڕی ڕێکخستنەکان</string>
-    <string name="qs_compact_media_player_mode_title">لێدەری میدیای پەستێنراو</string>
-    <string name="qs_compact_media_player_mode_summary">بەکارهێنانی دۆخی پەستێنراو بۆ لێدەری میدیای ڕێکخستنە خێراکان</string>
     <string name="qs_show_media_player_title">شوێنی لێدەری میدیا</string>
     <string name="qs_show_media_player_hide">شاردنەوە</string>
     <string name="qs_show_media_player_top">پیشاندان لە سەرەوە</string>
@@ -623,11 +614,8 @@
     <string name="qs_widget_slider_corner_title">پیشاندانی خلیسکێنەی وێجێتی خڕ</string>
     <string name="qs_widget_slider_corner_summary">پیشاندانی خلیسکێنە ستوونییەکانی وێجێت بە شێوازی خڕ لە پانێڵی QS</string>
     <!-- Notifications -->
-    <string name="notifications_heads_up_title">ئاگادارییە سەروەکان (Heads up)</string>
-    <string name="notifications_interface_category">ڕووکار</string>
     <string name="notifications_kill_app_button_title">داخستنی بەرنامە</string>
     <string name="notifications_kill_app_button_summary">پیشاندانی دوگمەی داخستنی بەرنامە لە پێڕستی پەنجە ڕاگرتنی درێژی ئاگادارکردنەوەکاندا</string>
-    <string name="notifications_sounds_vibration_category">دەنگ و لەرینەوە</string>
     <string name="notifications_alert_display_on_title">ئاگادارکردنەوە لە کاتی داگیرسانی ڕوونما</string>
     <string name="notifications_alert_display_on_summary">لێدانی دەنگ و لەرینەوە بۆ ئاگادارکردنەوەکان کاتێک ڕوونما داگیرسراوە</string>
     <string name="compact_heads_up_notifications_enabled_title">ئاگادارکردنەوەی سەروەی بچووککراوە</string>
@@ -669,7 +657,6 @@
     <string name="edge_light_animation_effect_chase">ڕاوەدوونان</string>
     <string name="edge_light_animation_effect_comet">ئەستێرەی کلکدار</string>
     <!-- Power menu -->
-    <string name="power_menu_interface_category">ڕووکار</string>
     <string name="power_menu_actions_title">کردارەکانی پێڕستی وزە</string>
     <string name="power_menu_actions_summary">هەڵبژاردنی ئەو بڕگانەی لە پێڕستی وزەدا دەردەکەون</string>
     <string name="power_menu_lock_screen_secure_title">نیشاندان لە ڕوونمای قوفڵی پارێزراو</string>
@@ -682,24 +669,16 @@
     <string name="power_menu_actions_users_title">بەکارهێنەران</string>
     <string name="power_menu_actions_emergency_title">باری لەناکاو</string>
     <string name="power_menu_actions_devicecontrols_title">کۆنتڕۆڵی ئامێرەکان</string>
-    <string name="power_menu_advanced_title">بژاردەکانی پێشکەوتووی سەرەتاپێکردنەوە</string>
     <string name="advanced_reboot_title">دووبارە دەسپێکردنەوەی پێشکەوتوو</string>
     <string name="advanced_reboot_summary">کاتێک قوفڵ نەکراوە، بژاردەکانی پێکردنەوە بۆ ڕیکۆڤەری یان بووتلۆدەر بخە ناو پێڕستی وزە</string>
-    <string name="advanced_reboot_secured_title">نیشاندان لەسەر قوفڵی ڕوونمای پارێزراو</string>
     <string name="advanced_reboot_secured_summary">پیشاندانی بژاردەکانی پێکردنەوەی پێشکەوتوو لەسەر قوفڵی ڕوونمای پارێزراو</string>
     <!-- Miscellaneous -->
-    <string name="miscellaneous_spoofing_category">فێڵکردن (Spoofing)</string>
-    <string name="miscellaneous_developer_options_category">بژاردەکانی گەشەپێدەر</string>
     <string name="miscellaneous_app_downgrade_title">ڕێگەدان بە دابەزاندنی وەشانی بەرنامە</string>
     <string name="miscellaneous_app_downgrade_summary">ڕێگەدان بە دابەزاندنی وەشانی بەرنامەکانی سیستم. ئەمە ڕەنگە ببێتە هۆی تێکچوون و لەدەستدانی داتا.</string>
     <string name="miscellaneous_pairip_activity_block_title">بلۆککردنی پشکنینی مۆڵەتی PairIP</string>
     <string name="miscellaneous_pairip_activity_block_summary">ڕێگریکردن لە بەرنامەکان بۆ پیشاندانی ڕوونمای \"Get this app from Play\" کاتێک لە Play Storeـەوە دانەمەزراون</string>
-    <string name="miscellaneous_block_wallpaper_dimming_title">فەرامۆشکردنی کەمکردنەوەی ڕۆشنایی وێنەی پاشبنەما</string>
-    <string name="miscellaneous_block_wallpaper_dimming_summary">ڕێگریکردن لە هەموو بەرنامەکان لە کەمکردنەوەی ڕۆشنایی وێنەی پاشبنەما، بە ناچارکردنی ئاستی کەمکردنەوە بۆ ٠</string>
     <string name="miscellaneous_ignore_window_secure_title">فەرامۆشکردنی ئاڵاکانی پەنجەرەی پارێزراو</string>
     <string name="miscellaneous_ignore_window_secure_summary">لابردنی سنووردارکردنەکانی وێنەگرتنی ڕوونما و تۆمارکردنی ڕوونما بۆ هەموو بەرنامەکان. ڕەنگە ناوەڕۆکی تایبەت ئاشکرا بکات</string>
-    <string name="miscellaneous_unlimit_screenrecord_title">تۆمارکردنی ڕوونمای بێسنوور</string>
-    <string name="miscellaneous_unlimit_screenrecord_summary">لابردنی سنووری قەبارەی فایلی ١٥ گێگابایت. ڕەنگە ببێتە هۆی دروستبوونی فایلێکی گەورەتر لەوەی پێویستە</string>
     <string name="disable_flash_sms_title">ناچالاککردنی کورتەنامەی فلاش</string>
     <string name="disable_flash_sms_summary">گۆڕینی نامە فلاشە پڕ-ڕوونماکان بۆ ئاگادارکردنەوەی ستاندارد.</string>
     <string name="common_clear_search">سڕینەوەی گەڕان</string>
@@ -759,8 +738,6 @@
     <string name="custom_spoof_profile_fingerprint">پەنجەمۆر (ئارەزوومەندانە)</string>
     <string name="custom_spoof_profile_product">بەرهەم (ئارەزوومەندانە)</string>
     <!-- Miscellaneous/Sensor block -->
-    <string name="sensor_block_title">بلۆککردنی هەستەوەر بۆ هەر بەرنامەیەک</string>
-    <string name="sensor_block_summary">بلۆککردنی دەستگەیشتن بە هەندێک هەستەوەر بۆ بەرنامە دەستنیشانکراوەکان بۆ پاشەکەوتکردنی باتری</string>
     <!-- Miscellaneous/Idle Manager -->
     <!-- Miscellaneous/Play Integrity & TrickyStore -->
     <string name="play_integrity_fix_title">Play Integrity Fix</string>

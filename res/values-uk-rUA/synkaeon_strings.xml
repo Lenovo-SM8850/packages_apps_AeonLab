@@ -14,11 +14,7 @@
     <string name="status_bar_summary">Жести, значки, логотип, відступи</string>
     <string name="quick_settings_title">Швидкі налаштування</string>
     <string name="quick_settings_summary">Інтерфейс, повзунок яскравості, макет</string>
-    <string name="notifications_summary">Вспливаючі сповіщення, прозорість інтерфейсу, звуки</string>
     <string name="power_menu_title">Меню живлення</string>
-    <string name="power_menu_summary">Дії, екран блокування</string>
-    <string name="miscellaneous_title">Різне</string>
-    <string name="miscellaneous_summary">Spoofing hub, параметри розробника</string>
     <string name="about_title">Еволюція X</string>
     <string name="about_summary">Про прошивку</string>
     <string name="gestures_category_title">Жести</string>
@@ -32,7 +28,6 @@
     <!-- Themes -->
     <string name="themes_monet_title">Налаштування \"Monet\"</string>
     <string name="themes_monet_summary">Налаштувати вбудований рушій тем Android</string>
-    <string name="themes_audio_category">Аудіо</string>
     <string name="themes_lock_sound_title">Звук блокування</string>
     <string name="themes_unlock_sound_title">Звук розблокування</string>
     <string name="themes_fonts_category">Шрифти</string>
@@ -178,13 +173,10 @@
     <string name="pulse_show_on_ambient_title">Показувати на Ambient дисплеї</string>
     <string name="pulse_show_on_ambient_summary">Візуалізатор на постійному екрані і Ambient режим. Вимкніть тільки на екрані блокування.</string>
     <string name="pulse_show_on_ambient_disabled_player">Візуалізатор недоступний для Ambient дисплея, коли фон медіа-плеєра увімкнено</string>
-    <string name="pulse_show_on_media_player_title">Показувати на тлі медіа-програвача</string>
-    <string name="pulse_show_on_media_player_summary">Показувати візуалізацію на тлі медіа-плеєра для блокування екрану та швидких налаштувань</string>
     <string name="pulse_height_multiplier_title">Висота Імпульсу</string>
     <string name="pulse_height_multiplier_summary">Налаштуйте висоту візуалізації</string>
     <!-- Lockscreen Clock Highlight Guide -->
     <string name="ls_clock_title">Годинники на екрані блокування</string>
-    <string name="ls_clock_summary">Налаштуйте стиль годинника та віджети</string>
     <string name="clock_styles_disclaimer_title">Перш ніж продовжити</string>
     <string name="clock_styles_disclaimer_message">Для найкращого досвіду роботи з циферблатами годинника та віджетами, будь ласка, переконайтеся, що:\n\n• Вимкніть Smartspace на екрані блокування\n• Вимкніть погоду на екрані блокування\n• Вимкніть стиль великого годинника\n\nВи можете знайти ці опції у налаштуваннях екрана блокування.</string>
     <!-- Lock screen/Custom clock -->
@@ -220,8 +212,6 @@
     <!-- Lockscreen Clock Size -->
     <string name="clock_size_title">Розмір</string>
     <string name="clock_size_summary">Масштабувати годинник екрана блокування (50–150%)</string>
-    <string name="lockscreen_custom_clock_dynamic_size_title">Динамічний розмір годинника</string>
-    <string name="lockscreen_custom_clock_dynamic_size_summary">Збільшуйте годинник, коли на екрані блокування немає сповіщень або медіавмісту. Стилі з дуже великим годинником зберігають свій розмір.</string>
     <!-- Lockscreen clock: album art color override -->
     <string name="clock_album_art_color_title">Колір обкладинки альбому</string>
     <string name="clock_album_art_color_summary">Перевизначити колір годинника з палітром альбому при відтворенні мультимедіа</string>
@@ -263,8 +253,6 @@
     <!-- Lock screen/Media art -->
     <string name="ls_media_art_title">Обкладинка медіа</string>
     <string name="ls_media_art_summary">Увімкнути обкладинки альбомів на екрані блокування</string>
-    <string name="ls_media_art_status_bar_above_title">Рядок стану над обкладинкою</string>
-    <string name="ls_media_art_status_bar_above_summary">Залишати заряд акумулятора, сигнал і годинник у верхній частині обкладинки</string>
     <string name="ls_media_art_filter_title">Фільтр обкладинки</string>
     <string name="ls_media_art_filter_none">Нічого</string>
     <string name="ls_media_art_filter_blur">Розмиття</string>
@@ -326,8 +314,6 @@
     <string name="ambient_user_name_title">Ім\'я користувача</string>
     <string name="display_icon_title">Іконки</string>
     <string name="display_icon_summary">Відображати іконки поруч з рівнем і температурою</string>
-    <string name="ambient_wallpaper_title">Тло на Ambient Display</string>
-    <string name="doze_always_on_wallpaper_summary">Показувати шпалери екрану блокування на Ambient Display</string>
     <!-- Lock screen/Scrim -->
     <string name="keyguard_scrim_transparent_title">Прозорий екран блокування</string>
     <string name="keyguard_scrim_transparent_summary">Приховати шар затемнення шпалер екрана блокування</string>
@@ -872,8 +858,6 @@
     <string name="quick_settings_footer_edit_icon_title">Піктограма редагування плиток</string>
     <string name="quick_settings_footer_show_power_menu_title">Меню живлення</string>
     <string name="quick_settings_footer_settings_icon_title">Ярлик налаштувань</string>
-    <string name="qs_compact_media_player_mode_title">Компактний медіаплеєр</string>
-    <string name="qs_compact_media_player_mode_summary">Використовуйте компактний режим для медіаплеєра швидких налаштувань</string>
     <string name="qs_show_media_player_title">Положення медіаплеєра</string>
     <string name="qs_show_media_player_hide">Приховати</string>
     <string name="qs_show_media_player_top">Показати зверху</string>
@@ -886,11 +870,8 @@
     <string name="qs_widget_slider_corner_title">Показати заокруглений повзунок віджета</string>
     <string name="qs_widget_slider_corner_summary">Показувати повзунки вертикальних віджетів із заокругленим стилем на панелі QS</string>
     <!-- Notifications -->
-    <string name="notifications_heads_up_title">Спливаючі сповіщення</string>
-    <string name="notifications_interface_category">Інтерфейс</string>
     <string name="notifications_kill_app_button_title">Завершити додаток</string>
     <string name="notifications_kill_app_button_summary">Показувати кнопку закриття програми в меню сповіщень при довгому натисканні</string>
-    <string name="notifications_sounds_vibration_category">Звуки та вібрація</string>
     <string name="notifications_alert_display_on_title">Сповіщення, коли дисплей увімкнено</string>
     <string name="notifications_alert_display_on_summary">Відтворювання звуку та вібрації для сповіщень при увімкненому екрані</string>
     <string name="compact_heads_up_notifications_enabled_title">Компактні сповіщення</string>
@@ -980,7 +961,6 @@
     <string name="edge_light_intensity_title">Інтенсивність світіння</string>
     <string name="edge_light_intensity_summary">Пікова яскравість ефекту світіння</string>
     <!-- Power menu -->
-    <string name="power_menu_interface_category">Інтерфейс</string>
     <string name="power_menu_actions_title">Елементи меню живлення</string>
     <string name="power_menu_actions_summary">Виберіть, які дії відображаються</string>
     <string name="power_menu_lock_screen_secure_title">Показувати на захищеному екрані блокування</string>
@@ -993,26 +973,18 @@
     <string name="power_menu_actions_users_title">Користувачі</string>
     <string name="power_menu_actions_emergency_title">Екстрений виклик</string>
     <string name="power_menu_actions_devicecontrols_title">Керування пристроями</string>
-    <string name="power_menu_advanced_title">Розширене меню перезавантаження</string>
     <string name="advanced_reboot_title">Розширене перезавантаження</string>
     <string name="advanced_reboot_summary">Коли пристрій розблоковано, в меню живлення доступні варіанти перезавантаження в меню кнопки відновлення або завантажувач</string>
-    <string name="advanced_reboot_secured_title">Показувати на захищеному екрані блокування</string>
     <string name="advanced_reboot_secured_summary">Відображати розширені параметри перезапуску на екрані захищеного блокування</string>
     <!-- Miscellaneous -->
-    <string name="miscellaneous_spoofing_category">Spoofing hub</string>
-    <string name="miscellaneous_developer_options_category">Опції для розробника</string>
     <string name="miscellaneous_app_downgrade_title">Дозволити пониження версії додатка</string>
     <string name="miscellaneous_app_downgrade_summary">Дозволити зниження системних програм. Це може призвести до збоїв та втрати даних.</string>
     <string name="miscellaneous_pairip_activity_block_title">Перевірка ліцензії блокування PairIP</string>
     <string name="miscellaneous_pairip_activity_block_summary">Заборонити програмам відображати екран «Завантажити цю програму з Play», якщо вони не встановлені через Play Store</string>
-    <string name="miscellaneous_block_wallpaper_dimming_title">Ігнорувати запити на затемнення шпалер</string>
-    <string name="miscellaneous_block_wallpaper_dimming_summary">Заблокувати всі програми від затемнення шпалер, примусово встановивши рівень затемнення на 0</string>
     <string name="miscellaneous_ignore_window_secure_title">Ігнорувати прапорці безпечного вікна</string>
     <string name="miscellaneous_ignore_window_secure_summary">Видаляти обмеження на запис з екрану та екрану для всіх програм. Може розкрити приватний вміст</string>
     <string name="miscellaneous_screenshot_flash_title">Показувати знімки екрану</string>
     <string name="miscellaneous_screenshot_flash_summary">Коротко блимає екран при знятті знімку екрану</string>
-    <string name="miscellaneous_unlimit_screenrecord_title">Необмежений запис екрану</string>
-    <string name="miscellaneous_unlimit_screenrecord_summary">Видаліть обмеження розміру файлу 15 ГіБ. Це може призвести до отримання більшого вихідного файлу, ніж потрібно</string>
     <string name="disable_flash_sms_title">Вимкнути Flash SMS</string>
     <string name="disable_flash_sms_summary">Перетворити повноекранні флеш-повідомлення на стандартні сповіщення.</string>
     <string name="common_clear_search">Очистити пошук</string>
@@ -1084,8 +1056,6 @@
     <string name="pp_empty_description">Обрані додатки повідомлять про особливість вибраного пристрою Pixel, щоб розблокувати функції ексклюзивні функції Pixel</string>
     <string name="pp_mainline_unsupported">Цей пристрій уже є Pixel. Spoofing недоступний на континентальних пристроях Pixel.</string>
     <!-- Miscellaneous/Sensor block -->
-    <string name="sensor_block_title">Блок датчиків для кожного додатка</string>
-    <string name="sensor_block_summary">Блокування доступу до певних датчиків для вибраних програм для економії заряду батареї</string>
     <!-- Miscellaneous/Play Integrity & TrickyStore -->
     <string name="play_integrity_fix_title">Play Integrity Fix</string>
     <string name="play_integrity_fix_summary">Керуйте налаштуваннями PIF і відбитками пристроїв для основної цілісності</string>
@@ -1655,8 +1625,6 @@
     <!-- Custom power menu style -->
     <string name="global_actions_use_compose_dialog_title">Перероблене меню кнопки живлення</string>
     <string name="global_actions_use_compose_dialog_summary">Використовуйте нове меню живлення з настроюваним, перетягуваною плиткою. Вимкніть для використання класичного меню живлення.</string>
-    <string name="global_actions_advanced_reboot_title">Використовувати розширене перезавантаження</string>
-    <string name="global_actions_advanced_reboot_summary">Розблокує нове діалогове вікно, яке дозволяє просунуте перезавантаження</string>
     <!-- Screenshots -->
     <string name="screenshot_clipboard_only_title">Скопіювати тільки в буфер</string>
     <string name="screenshot_clipboard_only_summary">Скопіювати скріншот в буфер обміну замість збереження в сховищі</string>
@@ -1673,7 +1641,6 @@
     <string name="status_bar_dynamic_island_summary">Налаштувати острів і вибрати функції, які можуть з\'являтися</string>
     <string name="dynamic_island_footer_title">Про динамічний острів</string>
     <string name="dynamic_island_intro">Увімкніть динамічний острів, виберіть потрібні вам функції в центрі уваги.</string>
-    <string name="dynamic_island_features_title">Особливості</string>
     <string name="dynamic_island_media_controls_title">Елементи керування медіа</string>
     <string name="dynamic_island_media_controls_summary">Показувати елементи керування і керування відтворенням на цьому острові</string>
     <string name="dynamic_island_screen_recording_title">Запис екрану</string>
@@ -1718,7 +1685,6 @@
     <string name="dynamic_island_now_playing_summary">Показувати острів, коли грає пісня</string>
     <string name="dynamic_island_recent_apps_title">Нещодавні застосунки</string>
     <string name="dynamic_island_recent_apps_summary">Показувати острівець під час перемикання між нещодавніми програмами</string>
-    <string name="dynamic_island_customization_title">Управління динамічним островом</string>
     <string name="dynamic_island_width_scale_title">Масштаб ширини</string>
     <string name="dynamic_island_height_scale_title">Масштаб висоти</string>
     <string name="dynamic_island_offset_x_title">Горизонтальний зсув</string>

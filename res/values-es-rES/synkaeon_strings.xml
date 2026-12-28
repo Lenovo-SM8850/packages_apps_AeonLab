@@ -14,11 +14,7 @@
     <string name="status_bar_summary">Gestos, iconos, logotipo, márgenes</string>
     <string name="quick_settings_title">Ajustes rápidos</string>
     <string name="quick_settings_summary">Interfaz, control de brillo, diseño</string>
-    <string name="notifications_summary">Avisos, transparencia, sonidos</string>
     <string name="power_menu_title">Menú de apagado</string>
-    <string name="power_menu_summary">Acciones, pantalla de bloqueo</string>
-    <string name="miscellaneous_title">Varios</string>
-    <string name="miscellaneous_summary">Centro de Suplantación, opciones de desarrollador</string>
     <string name="about_title">Synkaeon</string>
     <string name="about_summary">Acerca de nuestra ROM</string>
     <string name="gestures_category_title">Gestos</string>
@@ -32,7 +28,6 @@
     <!-- Themes -->
     <string name="themes_monet_title">Ajustes de Monet</string>
     <string name="themes_monet_summary">Personalizar el motor de temas integrado de Android</string>
-    <string name="themes_audio_category">Audio</string>
     <string name="themes_lock_sound_title">Sonido de bloqueo</string>
     <string name="themes_unlock_sound_title">Sonido de desbloqueo</string>
     <string name="themes_fonts_category">Fuentes</string>
@@ -178,13 +173,10 @@
     <string name="pulse_show_on_ambient_title">Mostrar en pantalla ambiente</string>
     <string name="pulse_show_on_ambient_summary">Muestra el visualizador en la pantalla siempre activa y en modo ambiente. Desactívalo para mostrarlo solo en la pantalla de bloqueo.</string>
     <string name="pulse_show_on_ambient_disabled_player">El visualizador no está disponible en la pantalla ambiente cuando el fondo del reproductor multimedia está activado</string>
-    <string name="pulse_show_on_media_player_title">Mostrar en el fondo del reproductor multimedia</string>
-    <string name="pulse_show_on_media_player_summary">Muestra el visualizador en el fondo del reproductor multimedia en la pantalla de bloqueo y ajustes rápidos</string>
     <string name="pulse_height_multiplier_title">Altura de Pulse</string>
     <string name="pulse_height_multiplier_summary">Ajusta la altura de la visualización</string>
     <!-- Lockscreen Clock Highlight Guide -->
     <string name="ls_clock_title">Relojes de la pantalla de bloqueo</string>
-    <string name="ls_clock_summary">Configura el estilo del reloj y los widgets</string>
     <string name="clock_styles_disclaimer_title">Antes de continuar</string>
     <string name="clock_styles_disclaimer_message">Para obtener la mejor experiencia con los estilos de reloj y widgets, asegúrate de:\n\n• Desactivar Smartspace en la pantalla de bloqueo\n• Desactivar el clima en la pantalla de bloqueo\n• Desactivar el estilo de reloj grande\n\nPuedes encontrar estas opciones en los ajustes de la pantalla de bloqueo.</string>
     <!-- Lock screen/Custom clock -->
@@ -220,8 +212,6 @@
     <!-- Lockscreen Clock Size -->
     <string name="clock_size_title">Tamaño</string>
     <string name="clock_size_summary">Escala el reloj de la pantalla de bloqueo (50–150%)</string>
-    <string name="lockscreen_custom_clock_dynamic_size_title">Tamaño dinámico del reloj</string>
-    <string name="lockscreen_custom_clock_dynamic_size_summary">Amplía el reloj cuando no hay notificaciones ni contenido multimedia en la pantalla de bloqueo. Los estilos de reloj muy grandes mantienen su tamaño</string>
     <!-- Lockscreen clock: album art color override -->
     <string name="clock_album_art_color_title">Seguir el color de la carátula del álbum</string>
     <string name="clock_album_art_color_summary">Anula el color del reloj con la paleta de la carátula del álbum al reproducir contenido multimedia</string>
@@ -263,8 +253,6 @@
     <!-- Lock screen/Media art -->
     <string name="ls_media_art_title">Carátula multimedia</string>
     <string name="ls_media_art_summary">Mostrar carátula multimedia si está disponible</string>
-    <string name="ls_media_art_status_bar_above_title">Barra de estado sobre la carátula</string>
-    <string name="ls_media_art_status_bar_above_summary">Mantiene visibles la batería, la señal y el reloj sobre la carátula</string>
     <string name="ls_media_art_filter_title">Filtro de carátulas multimedia</string>
     <string name="ls_media_art_filter_none">Ninguno</string>
     <string name="ls_media_art_filter_blur">Desenfoque</string>
@@ -326,8 +314,6 @@
     <string name="ambient_user_name_title">Nombre de Usuario</string>
     <string name="display_icon_title">Iconos</string>
     <string name="display_icon_summary">Muestra iconos junto al nivel y la temperatura</string>
-    <string name="ambient_wallpaper_title">Fondo ambiente</string>
-    <string name="doze_always_on_wallpaper_summary">Mostrar fondo de bloqueo en Pantalla ambiente</string>
     <!-- Lock screen/Scrim -->
     <string name="keyguard_scrim_transparent_title">Fondo transparente de la pantalla de bloqueo</string>
     <string name="keyguard_scrim_transparent_summary">Oculta la capa de atenuación del fondo de la pantalla de bloqueo</string>
@@ -872,8 +858,6 @@
     <string name="quick_settings_footer_edit_icon_title">Icono de edición de los ajustes rápidos</string>
     <string name="quick_settings_footer_show_power_menu_title">Acceso directo al menú de apagado</string>
     <string name="quick_settings_footer_settings_icon_title">Acceso directo a Ajustes</string>
-    <string name="qs_compact_media_player_mode_title">Reproductor multimedia compacto en ajustes rápidos</string>
-    <string name="qs_compact_media_player_mode_summary">Activar el modo compacto para el reproductor multimedia en los ajustes rápidos</string>
     <string name="qs_show_media_player_title">Posición del reproductor multimedia</string>
     <string name="qs_show_media_player_hide">Ocultar</string>
     <string name="qs_show_media_player_top">Mostrar arriba</string>
@@ -886,11 +870,8 @@
     <string name="qs_widget_slider_corner_title">Mostrar deslizador de widget redondeado</string>
     <string name="qs_widget_slider_corner_summary">Muestra deslizadores verticales de widget con estilo redondeado en el panel QS</string>
     <!-- Notifications -->
-    <string name="notifications_heads_up_title">Notificaciones emergentes</string>
-    <string name="notifications_interface_category">Interfaz</string>
     <string name="notifications_kill_app_button_title">Detener aplicación</string>
     <string name="notifications_kill_app_button_summary">Muestra el botón de forzar cierre de aplicación en el menú de pulsación prolongada de la notificación</string>
-    <string name="notifications_sounds_vibration_category">Sonido y vibración</string>
     <string name="notifications_alert_display_on_title">Alerta mientras la pantalla está encendida</string>
     <string name="notifications_alert_display_on_summary">Las notificaciones suenan y vibran cuando la pantalla está encendida</string>
     <string name="compact_heads_up_notifications_enabled_title">Notificaciones compactas</string>
@@ -980,7 +961,6 @@
     <string name="edge_light_intensity_title">Intensidad del resplandor</string>
     <string name="edge_light_intensity_summary">Brillo máximo del efecto de resplandor</string>
     <!-- Power menu -->
-    <string name="power_menu_interface_category">Interfaz</string>
     <string name="power_menu_actions_title">Acciones del menú de apagado</string>
     <string name="power_menu_actions_summary">Elija qué acciones son mostradas</string>
     <string name="power_menu_lock_screen_secure_title">Mostrar en la pantalla de bloqueo segura</string>
@@ -993,26 +973,18 @@
     <string name="power_menu_actions_users_title">Usuarios</string>
     <string name="power_menu_actions_emergency_title">Emergencia</string>
     <string name="power_menu_actions_devicecontrols_title">Controles de dispositivos</string>
-    <string name="power_menu_advanced_title">Opciones de reinicio avanzadas</string>
     <string name="advanced_reboot_title">Reinicio avanzado</string>
     <string name="advanced_reboot_summary">Cuando esté desbloqueado, incluye opciones para reiniciar en recovery o bootloader en el menú de encendido</string>
-    <string name="advanced_reboot_secured_title">Mostrar en la pantalla de bloqueo segura</string>
     <string name="advanced_reboot_secured_summary">Mostrar las opciones de reinicio avanzado en la pantalla de bloqueo segura</string>
     <!-- Miscellaneous -->
-    <string name="miscellaneous_spoofing_category">Suplantación</string>
-    <string name="miscellaneous_developer_options_category">Opciones de desarrollador</string>
     <string name="miscellaneous_app_downgrade_title">Permitir instalar versiones inferiores de las aplicaciones</string>
     <string name="miscellaneous_app_downgrade_summary">Permite desactualizar aplicaciones del sistema, puede resultar en fallos y pérdida de datos</string>
     <string name="miscellaneous_pairip_activity_block_title">Bloquear comprobación de licencia PairIP</string>
     <string name="miscellaneous_pairip_activity_block_summary">Evita que las aplicaciones muestren la pantalla \"Obtén esta aplicación desde Play\" cuando no se instalan desde Play Store</string>
-    <string name="miscellaneous_block_wallpaper_dimming_title">Ignorar solicitudes de atenuación de fondos de pantalla</string>
-    <string name="miscellaneous_block_wallpaper_dimming_summary">Bloquea todas las aplicaciones de establecer la atenuación del fondo de pantalla\nFuerza la atenuación a 0</string>
     <string name="miscellaneous_ignore_window_secure_title">Ignorar limitadores de ventanas seguras</string>
     <string name="miscellaneous_ignore_window_secure_summary">Elimina restricciones en las capturas de pantalla y grabaciones de pantalla para todas las aplicaciones, arriesgando potencialmente fugas de datos privados</string>
     <string name="miscellaneous_screenshot_flash_title">Mostrar destello de captura de pantalla</string>
     <string name="miscellaneous_screenshot_flash_summary">Ilumina brevemente la pantalla al realizar una captura de pantalla</string>
-    <string name="miscellaneous_unlimit_screenrecord_title">Grabación de pantalla ilimitada</string>
-    <string name="miscellaneous_unlimit_screenrecord_summary">Elimina el límite de tamaño de archivo de 15GB\nPuede resultar en un archivo de salida mayor al necesario</string>
     <string name="disable_flash_sms_title">Desactivar SMS flash</string>
     <string name="disable_flash_sms_summary">Convierte los mensajes flash a pantalla completa en notificaciones estándar.</string>
     <string name="common_clear_search">Borrar búsqueda</string>
@@ -1084,8 +1056,6 @@
     <string name="pp_empty_description">Las aplicaciones seleccionadas reportarán la identidad elegida del dispositivo Pixel para desbloquear características exclusivas de Pixel</string>
     <string name="pp_mainline_unsupported">Este dispositivo ya es un Pixel. Suplantación no está disponible en los dispositivos Pixel principales.</string>
     <!-- Miscellaneous/Sensor block -->
-    <string name="sensor_block_title">Bloqueo de sensor por paquete</string>
-    <string name="sensor_block_summary">Bloquear el acceso a ciertos sensores para algunas apps para ahorrar batería</string>
     <!-- Miscellaneous/Play Integrity & TrickyStore -->
     <string name="play_integrity_fix_title">Arreglo de la integridad de Google Play</string>
     <string name="play_integrity_fix_summary">Gestiona la configuración de PIF y las huellas del dispositivo para cumplir la integridad básica</string>
@@ -1668,8 +1638,6 @@ Suplantación avanzada (spoofing):
     <!-- Custom power menu style -->
     <string name="global_actions_use_compose_dialog_title">Menú de apagado rediseñado</string>
     <string name="global_actions_use_compose_dialog_summary">Usa el nuevo menú de apagado con mosaicos personalizables y arrastrables. Desactívalo para usar el menú de apagado clásico.</string>
-    <string name="global_actions_advanced_reboot_title">Usar reinicio avanzado</string>
-    <string name="global_actions_advanced_reboot_summary">Desbloquea un cuadro nuevo que permite reiniciar de formas avanzadas</string>
     <!-- Screenshots -->
     <string name="screenshot_clipboard_only_title">Solo copiar al portapapeles</string>
     <string name="screenshot_clipboard_only_summary">Copia la captura al portapapeles en lugar de guardarla en el almacenamiento</string>
@@ -1686,7 +1654,6 @@ Suplantación avanzada (spoofing):
     <string name="status_bar_dynamic_island_summary">Configura la isla y elige qué funciones pueden aparecer</string>
     <string name="dynamic_island_footer_title">Acerca de la isla dinámica</string>
     <string name="dynamic_island_intro">Activa la isla dinámica y elige las funciones que quieres en la cápsula central.</string>
-    <string name="dynamic_island_features_title">Funciones</string>
     <string name="dynamic_island_media_controls_title">Controles multimedia</string>
     <string name="dynamic_island_media_controls_summary">Muestra los controles de reproducción y la carátula en la isla</string>
     <string name="dynamic_island_screen_recording_title">Grabación de pantalla</string>
@@ -1731,7 +1698,6 @@ Suplantación avanzada (spoofing):
     <string name="dynamic_island_now_playing_summary">Mostrar la isla cuando Reproduciendo ahora reconoce una canción</string>
     <string name="dynamic_island_recent_apps_title">Apps recientes</string>
     <string name="dynamic_island_recent_apps_summary">Mostrar la isla al cambiar entre apps recientes</string>
-    <string name="dynamic_island_customization_title">Personalización de la isla dinámica</string>
     <string name="dynamic_island_width_scale_title">Escala de ancho</string>
     <string name="dynamic_island_height_scale_title">Escala de alto</string>
     <string name="dynamic_island_offset_x_title">Desplazamiento horizontal</string>

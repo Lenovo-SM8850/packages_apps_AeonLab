@@ -14,11 +14,7 @@
     <string name="status_bar_summary">Gester, ikoner, logotyp, marginaler</string>
     <string name="quick_settings_title">Snabbinställningar</string>
     <string name="quick_settings_summary">Gränssnitt, ljusstyrkereglage, layout</string>
-    <string name="notifications_summary">Popupaviseringar, kantbelysning, ljud</string>
     <string name="power_menu_title">Avstängningsmeny</string>
-    <string name="power_menu_summary">Åtgärder, låsskärm</string>
-    <string name="miscellaneous_title">Övrigt</string>
-    <string name="miscellaneous_summary">Enhetsmaskering, utvecklaralternativ</string>
     <string name="about_title">Synkaeon</string>
     <string name="about_summary">Om vår ROM</string>
     <string name="gestures_category_title">Gester</string>
@@ -32,7 +28,6 @@
     <!-- Themes -->
     <string name="themes_monet_title">Monet-inställningar</string>
     <string name="themes_monet_summary">Anpassa Androids inbyggda temamotor</string>
-    <string name="themes_audio_category">Ljud</string>
     <string name="themes_lock_sound_title">Låsljud</string>
     <string name="themes_unlock_sound_title">Upplåsningsljud</string>
     <string name="themes_fonts_category">Teckensnitt</string>
@@ -147,13 +142,10 @@
     <string name="pulse_show_on_ambient_title">Visa på inaktiv skärm</string>
     <string name="pulse_show_on_ambient_summary">Visa visualiseringen på skärmen som alltid är på och i omgivningsläget. Inaktivera för att endast visa den på låsskärmen.</string>
     <string name="pulse_show_on_ambient_disabled_player">Visualiseringen är inte tillgänglig på den inaktiva skärmen när mediespelarens bakgrund är aktiverad</string>
-    <string name="pulse_show_on_media_player_title">Visa på mediespelarens bakgrund</string>
-    <string name="pulse_show_on_media_player_summary">Visa visualiseringen på mediespelarens bakgrund på låsskärmen och i snabbinställningarna</string>
     <string name="pulse_height_multiplier_title">Pulshöjd</string>
     <string name="pulse_height_multiplier_summary">Justera visualiseringshöjden</string>
     <!-- Lockscreen Clock Highlight Guide -->
     <string name="ls_clock_title">Klockor på låsskärmen</string>
-    <string name="ls_clock_summary">Ange klockstil och widgetar</string>
     <string name="clock_styles_disclaimer_title">Innan du fortsätter</string>
     <string name="clock_styles_disclaimer_message">För bästa möjliga upplevelse med urtavlor och widgetar bör du:\n\n• Inaktivera Smartspace på låsskärmen\n• Inaktivera väder på låsskärmen\n• Inaktivera den stora klockstilen\n\nDu hittar alternativen i inställningarna för låsskärmen.</string>
     <!-- Lockscreen Clock Accent Color -->
@@ -301,8 +293,6 @@
     <string name="ambient_user_name_title">Användarnamn</string>
     <string name="display_icon_title">Ikoner</string>
     <string name="display_icon_summary">Visa ikoner bredvid nivå &amp; temperatur</string>
-    <string name="ambient_wallpaper_title">Bakgrundsbild på omgivande skärm</string>
-    <string name="doze_always_on_wallpaper_summary">Visa låsskärmens bakgrundsbild på den inaktiva skärmen</string>
     <!-- Lock screen/Peek display -->
     <!-- Lock screen/Now bar -->
     <!-- Lock screen/Scrim -->
@@ -768,8 +758,6 @@
     <string name="quick_settings_footer_edit_icon_title">Ikon för att redigera rutor</string>
     <string name="quick_settings_footer_show_power_menu_title">Genväg till avstängningsmenyn</string>
     <string name="quick_settings_footer_settings_icon_title">Genväg till inställningarna</string>
-    <string name="qs_compact_media_player_mode_title">Kompakt mediespelare</string>
-    <string name="qs_compact_media_player_mode_summary">Använd kompakt läge för mediespelaren i snabbinställningarna</string>
     <string name="qs_show_media_player_title">Mediespelarens position</string>
     <string name="qs_show_media_player_hide">Dölj</string>
     <string name="qs_show_media_player_top">Visa högst upp</string>
@@ -784,11 +772,8 @@
     <string name="qs_widget_slider_corner_title">Visa avrundat widgetreglage</string>
     <string name="qs_widget_slider_corner_summary">Visa vertikala widgetreglage med rundad stil på snabbinställningspanelen</string>
     <!-- Notifications -->
-    <string name="notifications_heads_up_title">Popupaviseringar</string>
-    <string name="notifications_interface_category">Gränssnitt</string>
     <string name="notifications_kill_app_button_title">Tvångsavsluta appen</string>
     <string name="notifications_kill_app_button_summary">Visa en knapp för att tvångsavsluta appen i aviseringsmenyn som öppnas med ett långt tryck</string>
-    <string name="notifications_sounds_vibration_category">Ljud &amp; vibration</string>
     <string name="notifications_alert_display_on_title">Avisera medan skärmen är på</string>
     <string name="notifications_alert_display_on_summary">Spela upp ljud och vibrera vid aviseringar medan skärmen är på</string>
     <string name="compact_heads_up_notifications_enabled_title">Kompakta heads-up-aviseringar</string>
@@ -834,7 +819,6 @@
     <string name="edge_light_intensity_title">Glödintensitet</string>
     <string name="edge_light_intensity_summary">Glödeffektens högsta ljusstyrka</string>
     <!-- Power menu -->
-    <string name="power_menu_interface_category">Gränssnitt</string>
     <string name="power_menu_actions_title">Åtgärder på strömmenyn</string>
     <string name="power_menu_actions_summary">Välj vilka åtgärder som visas</string>
     <string name="power_menu_lock_screen_secure_title">Visa på den säkra låsskärmen</string>
@@ -847,20 +831,14 @@
     <string name="power_menu_actions_users_title">Användare</string>
     <string name="power_menu_actions_emergency_title">Nödsituation</string>
     <string name="power_menu_actions_devicecontrols_title">Enhetsstyrning</string>
-    <string name="power_menu_advanced_title">Avancerade omstartsalternativ</string>
     <string name="advanced_reboot_title">Avancerad omstart</string>
     <string name="advanced_reboot_summary">När enheten är upplåst visas alternativ för att starta om till återställningsläge eller starthanteraren i avstängningsmenyn</string>
-    <string name="advanced_reboot_secured_title">Visa på den säkra låsskärmen</string>
     <string name="advanced_reboot_secured_summary">Visa avancerade omstartalternativ på den säkra låsskärmen</string>
     <!-- Miscellaneous -->
-    <string name="miscellaneous_spoofing_category">Maskering</string>
-    <string name="miscellaneous_developer_options_category">Utvecklaralternativ</string>
     <string name="miscellaneous_app_downgrade_title">Tillåt nedgradering av appar</string>
     <string name="miscellaneous_app_downgrade_summary">Tillåt nedgradering av systemappar. Detta kan orsaka kraschar och dataförlust.</string>
     <string name="miscellaneous_pairip_activity_block_title">Blockera PairIP-licenskontroll</string>
     <string name="miscellaneous_pairip_activity_block_summary">Förhindra att appar visar skärmen \"Hämta den här appen från Play\" när de inte har installerats via Play Butik</string>
-    <string name="miscellaneous_block_wallpaper_dimming_title">Ignorera begäranden om nedtoning av bakgrundsbilden</string>
-    <string name="miscellaneous_block_wallpaper_dimming_summary">Hindra alla appar från att tona ned bakgrundsbilden och tvinga nedtoningsnivån till 0</string>
     <string name="miscellaneous_ignore_window_secure_title">Ignorera säkra fönsterflaggor</string>
     <string name="miscellaneous_ignore_window_secure_summary">Ta bort begränsningar för skärmbilder och skärminspelning för alla appar. Kan röja privat innehåll</string>
     <string name="miscellaneous_screenshot_flash_title">Visa skärmblixt vid skärmbild</string>
@@ -869,8 +847,6 @@
     <string name="miscellaneous_block_screenshot_detection_summary">Förhindra att appar upptäcker när en skärmbild tas av deras innehåll</string>
     <string name="miscellaneous_block_screenrecord_detection_title">Blockera identifiering av skärminspelning</string>
     <string name="miscellaneous_block_screenrecord_detection_summary">Förhindra att appar upptäcker när deras innehåll skärminspelas</string>
-    <string name="miscellaneous_unlimit_screenrecord_title">Obegränsad skärminspelning</string>
-    <string name="miscellaneous_unlimit_screenrecord_summary">Ta bort filstorleksgränsen på 15 GiB. Kan ge en större utdatafil än vad som behövs</string>
     <string name="disable_flash_sms_title">Inaktivera flash-SMS</string>
     <string name="disable_flash_sms_summary">Omvandla flash-SMS i helskärm till vanliga aviseringar.</string>
     <string name="common_clear_search">Rensa sökning</string>
@@ -940,8 +916,6 @@
     <string name="pp_empty_description">Valda appar rapporterar den valda Pixel-enhetsidentiteten för att låsa upp Pixel-exklusiva funktioner</string>
     <string name="pp_mainline_unsupported">Den här enheten är redan en Pixel. Maskering är inte tillgänglig på ordinarie Pixel-enheter.</string>
     <!-- Miscellaneous/Sensor block -->
-    <string name="sensor_block_title">Sensorblockering per app</string>
-    <string name="sensor_block_summary">Blockera valda appars åtkomst till vissa sensorer för att spara batteri</string>
     <!-- Miscellaneous/Idle Manager -->
     <!-- Miscellaneous/Play Integrity & TrickyStore -->
     <string name="play_integrity_fix_title">Play Integrity Fix</string>
@@ -1262,8 +1236,6 @@
     <!-- Custom power menu style -->
     <string name="global_actions_use_compose_dialog_title">Omgjord avstängningsmeny</string>
     <string name="global_actions_use_compose_dialog_summary">Använd den nya strömmenyn med en anpassningsbar rutlayout där rutorna kan dras. Inaktivera för att använda den klassiska strömmenyn.</string>
-    <string name="global_actions_advanced_reboot_title">Aktivera avancerad omstart</string>
-    <string name="global_actions_advanced_reboot_summary">Aktiverar en ny dialogruta med avancerade omstartsalternativ</string>
     <!-- Screenshots -->
     <string name="screenshot_clipboard_only_title">Kopiera endast till urklipp</string>
     <string name="screenshot_clipboard_only_summary">Kopiera skärmbilden till urklipp i stället för att spara den i lagringen</string>

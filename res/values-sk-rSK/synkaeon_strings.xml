@@ -14,11 +14,7 @@
     <string name="status_bar_summary">Gestá, ikony, indikátory súkromia</string>
     <string name="quick_settings_title">Rýchle nastavenia</string>
     <string name="quick_settings_summary">Rozhranie, obrazovka uzamknutia</string>
-    <string name="notifications_summary">Upozornenia, rozhranie</string>
     <string name="power_menu_title">Ponuka napájania</string>
-    <string name="power_menu_summary">Akcie, obrazovka uzamknutia</string>
-    <string name="miscellaneous_title">Rôzne</string>
-    <string name="miscellaneous_summary">Možnosti pre vývojárov, falšovanie</string>
     <string name="about_title">O</string>
     <string name="about_summary">O Synkaeon</string>
     <!-- Themes -->
@@ -203,16 +199,13 @@
     <string name="quick_settings_require_unlock_title">Zabezpečené dlaždice panela rýchlych nastavení vyžadujú odomknutie</string>
     <string name="quick_settings_require_unlock_summary">Nasledujúce rýchle nastavenia vyžadujú odomknutie zariadenia, aby ste s nimi mohli pracovať:\nRežim V lietadle, Šetrič batérie, Bluetooth, Mobilné dáta, Šetrič dát, Hotspot, Internet, NFC, Zámok otáčania a Wi-Fi</string>
     <!-- Notifications -->
-    <string name="notifications_interface_category">Rozhranie</string>
     <string name="notifications_kill_app_button_title">Ukončiť aplikáciu</string>
     <string name="notifications_kill_app_button_summary">Zobraziť tlačidlo \"Ukončiť aplikáciu\" v ponuke akcií pri dlhom stlačení</string>
-    <string name="notifications_sounds_vibration_category">Zvuk &amp; vibrácie</string>
     <string name="notifications_alert_display_on_title">Upozornenie pri zapnutom displeji</string>
     <string name="notifications_alert_display_on_summary">Prehrať zvuk a vibrácie pre upozornenia, keď je obrazovka zapnutá</string>
     <!-- Notifications/Edge light -->
     <!-- Notifications/Island notification -->
     <!-- Power menu -->
-    <string name="power_menu_interface_category">Rozhranie</string>
     <string name="power_menu_actions_title">Akcie ponuky Napájanie</string>
     <string name="power_menu_actions_summary">Zobraziť, ktoré akcie sú zobrazené</string>
     <string name="power_menu_lock_screen_secure_title">Zobraziť na zabezpečenej obrazovke uzamknutia</string>
@@ -227,8 +220,6 @@
     <string name="power_menu_actions_emergency_title">Núdzový režim</string>
     <string name="power_menu_actions_devicecontrols_title">Ovládanie zariadenia</string>
     <!-- Miscellaneous -->
-    <string name="miscellaneous_spoofing_category">Falšovanie</string>
-    <string name="miscellaneous_developer_options_category">Možnosti pre vývojárov</string>
     <string name="miscellaneous_app_downgrade_title">Povoliť prechod aplikácie na nižšiu verziu</string>
     <string name="miscellaneous_app_downgrade_summary">Umožniť zníženie verzií systémových aplikácií, čo môže viesť k zlyhaniu a strate údajov</string>
     <string name="miscellaneous_ignore_window_secure_title">Ignorovať príznaky zabezpečenia okien</string>

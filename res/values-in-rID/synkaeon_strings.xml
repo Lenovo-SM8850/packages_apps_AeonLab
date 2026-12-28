@@ -14,11 +14,7 @@
     <string name="status_bar_summary">Gestur, ikon, logo, lapisan</string>
     <string name="quick_settings_title">Setelan Cepat</string>
     <string name="quick_settings_summary">Antarmuka, penggeser kecerahan, tata letak</string>
-    <string name="notifications_summary">Peringatan, transparansi, suara</string>
     <string name="power_menu_title">Menu daya</string>
-    <string name="power_menu_summary">Tindakan, layar kunci</string>
-    <string name="miscellaneous_title">Lain-lain</string>
-    <string name="miscellaneous_summary">Pusat pemalsuan (spoofing), opsi pengembang</string>
     <string name="about_title">Synkaeon</string>
     <string name="about_summary">Tentang ROM kami</string>
     <string name="gestures_category_title">Gestur</string>
@@ -32,7 +28,6 @@
     <!-- Themes -->
     <string name="themes_monet_title">Setelan Monet</string>
     <string name="themes_monet_summary">Sesuaikan mesin tema bawaan Android</string>
-    <string name="themes_audio_category">Audio</string>
     <string name="themes_lock_sound_title">Suara kunci</string>
     <string name="themes_unlock_sound_title">Suara membuka kunci</string>
     <string name="themes_fonts_category">Font</string>
@@ -156,13 +151,10 @@
     <string name="pulse_show_on_ambient_title">Tampilkan di tampilan ambient</string>
     <string name="pulse_show_on_ambient_summary">Visualisasi tampilan pada mode always-on display dan ambient. Nonaktifkan untuk hanya menampilkan di layar kunci.</string>
     <string name="pulse_show_on_ambient_disabled_player">Visualizer tidak tersedia untuk tampilan latar belakang saat pemutar media diaktifkan</string>
-    <string name="pulse_show_on_media_player_title">Tampilkan di latar belakang pemutar media</string>
-    <string name="pulse_show_on_media_player_summary">Tampilkan visualisasi pada latar belakang pemutar media untuk layar kunci dan setelan cepat</string>
     <string name="pulse_height_multiplier_title">Tinggi denyut</string>
     <string name="pulse_height_multiplier_summary">Sesuaikan tinggi visualisasi</string>
     <!-- Lockscreen Clock Highlight Guide -->
     <string name="ls_clock_title">Jam Layar Kunci</string>
-    <string name="ls_clock_summary">Atur gaya jam dan widgetmu</string>
     <string name="clock_styles_disclaimer_title">Sebelum Anda melanjutkan</string>
     <string name="clock_styles_disclaimer_message">Untuk pengalaman terbaik dengan tampilan jam dan widget, pastikan untuk:\n\n• Menonaktifkan Smartspace layar kunci\n• Menonaktifkan cuaca layar kunci\n• Menonaktifkan gaya jam besar\n\nAnda dapat menemukan opsi ini di setelan layar kunci.</string>
     <!-- Lock screen/Custom clock -->
@@ -237,8 +229,6 @@
     <!-- Lock screen/Media art -->
     <string name="ls_media_art_title">Sampul album media</string>
     <string name="ls_media_art_summary">Tampilkan sampul seni media bila tersedia</string>
-    <string name="ls_media_art_status_bar_above_title">Bilah status di atas sampul</string>
-    <string name="ls_media_art_status_bar_above_summary">Pastikan baterai, sinyal, dan jam tetap terlihat di atas sampul karya seni</string>
     <string name="ls_media_art_filter_title">Filter sampul album</string>
     <string name="ls_media_art_filter_none">Tidak ada</string>
     <string name="ls_media_art_filter_blur">Efek blur</string>
@@ -300,8 +290,6 @@
     <string name="ambient_user_name_title">Nama pengguna</string>
     <string name="display_icon_title">Ikon</string>
     <string name="display_icon_summary">Tampilkan ikon di samping level dan suhu</string>
-    <string name="ambient_wallpaper_title">Wallpaper ambient</string>
-    <string name="doze_always_on_wallpaper_summary">Tampilkan wallpaper layar kunci pada Tampilan Ambient</string>
     <!-- Lock screen/Scrim -->
     <string name="keyguard_scrim_transparent_title">Layar kunci transparan</string>
     <string name="keyguard_scrim_transparent_summary">Sembunyikan lapisan peredupan wallpaper layar kunci</string>
@@ -788,8 +776,6 @@
     <string name="quick_settings_footer_edit_icon_title">Ikon edit ubin</string>
     <string name="quick_settings_footer_show_power_menu_title">Pintasan menu daya</string>
     <string name="quick_settings_footer_settings_icon_title">Pintasan setelan</string>
-    <string name="qs_compact_media_player_mode_title">Pemutar media ringkas</string>
-    <string name="qs_compact_media_player_mode_summary">Gunakan mode ringkas untuk pemutar media Setelan Cepat</string>
     <string name="qs_show_media_player_title">Posisi pemutar media</string>
     <string name="qs_show_media_player_hide">Sembunyikan</string>
     <string name="qs_show_media_player_top">Tampilkan di atas</string>
@@ -804,11 +790,8 @@
     <string name="qs_widget_slider_corner_title">Tampilkan penggeser widget bulat</string>
     <string name="qs_widget_slider_corner_summary">Tampilkan penggeser widget vertikal bergaya bulat di panel Setelan Cepat</string>
     <!-- Notifications -->
-    <string name="notifications_heads_up_title">Notifikasi mengambang</string>
-    <string name="notifications_interface_category">Tampilan</string>
     <string name="notifications_kill_app_button_title">Matikan aplikasi</string>
     <string name="notifications_kill_app_button_summary">Tampilkan tombol matikan aplikasi di menu saat tekan lama notifikasi</string>
-    <string name="notifications_sounds_vibration_category">Suara dan getaran</string>
     <string name="notifications_alert_display_on_title">Peringatan saat layar menyala</string>
     <string name="notifications_alert_display_on_summary">Putar suara dan getaran untuk notifikasi saat layar menyala</string>
     <string name="compact_heads_up_notifications_enabled_title">Notifikasi yang ringkas</string>
@@ -856,7 +839,6 @@
     <string name="edge_light_intensity_title">Intensitas cahaya</string>
     <string name="edge_light_intensity_summary">Kecerahan puncak efek cahaya</string>
     <!-- Power menu -->
-    <string name="power_menu_interface_category">Tampilan</string>
     <string name="power_menu_actions_title">Aksi menu daya</string>
     <string name="power_menu_actions_summary">Pilih aksi yang akan ditampilkan</string>
     <string name="power_menu_lock_screen_secure_title">Perlihatkan di layar kunci</string>
@@ -869,26 +851,18 @@
     <string name="power_menu_actions_users_title">Pengguna</string>
     <string name="power_menu_actions_emergency_title">Darurat</string>
     <string name="power_menu_actions_devicecontrols_title">Kontrol Perangkat</string>
-    <string name="power_menu_advanced_title">Opsi mulai ulang lanjutan</string>
     <string name="advanced_reboot_title">Mulai ulang lanjutan</string>
     <string name="advanced_reboot_summary">Saat tidak terkunci, sertakan opsi untuk memulai ulang ke mode recovery atau bootloader di menu daya</string>
-    <string name="advanced_reboot_secured_title">Perlihatkan di layar kunci</string>
     <string name="advanced_reboot_secured_summary">Tampilkan opsi mulai ulang lanjutan pada layar kunci yang aman</string>
     <!-- Miscellaneous -->
-    <string name="miscellaneous_spoofing_category">Pusat pemalsuan</string>
-    <string name="miscellaneous_developer_options_category">Opsi Pengembang</string>
     <string name="miscellaneous_app_downgrade_title">Izinkan penurunan versi aplikasi</string>
     <string name="miscellaneous_app_downgrade_summary">Izinkan penurunan versi aplikasi sistem. Hal ini dapat menyebabkan kerusakan dan kehilangan data.</string>
     <string name="miscellaneous_pairip_activity_block_title">Blokir pemeriksaan lisensi PairIP</string>
     <string name="miscellaneous_pairip_activity_block_summary">Mencegah aplikasi menampilkan layar \"Dapatkan aplikasi ini dari Play Store\" jika tidak diinstal melalui Play Store</string>
-    <string name="miscellaneous_block_wallpaper_dimming_title">Abaikan permintaan peredupan wallpaper</string>
-    <string name="miscellaneous_block_wallpaper_dimming_summary">Blokir semua aplikasi agar tidak meredupkan wallpaper, paksa tingkat peredupan menjadi 0</string>
     <string name="miscellaneous_ignore_window_secure_title">Abaikan hamparan pengaman privasi</string>
     <string name="miscellaneous_ignore_window_secure_summary">Hapus pembatasan tangkapan layar dan perekaman layar untuk semua aplikasi. Dapat mengungkap konten pribadi</string>
     <string name="miscellaneous_screenshot_flash_title">Tampilkan kilatan tangkapan layar</string>
     <string name="miscellaneous_screenshot_flash_summary">Layar akan berkedip sebentar saat tangkapan layar diambil</string>
-    <string name="miscellaneous_unlimit_screenrecord_title">Perekaman layar tanpa batas</string>
-    <string name="miscellaneous_unlimit_screenrecord_summary">Hapus batasan ukuran file 15 GiB. Hal ini dapat menghasilkan file output yang lebih besar dari yang dibutuhkan</string>
     <string name="disable_flash_sms_title">Nonaktifkan Flash SMS</string>
     <string name="disable_flash_sms_summary">Ubah pesan flash layar penuh menjadi notifikasi standar.</string>
     <string name="common_clear_search">Hapus pencarian</string>
@@ -957,8 +931,6 @@
     <string name="pp_empty_description">Aplikasi terpilih akan melaporkan identitas perangkat Pixel yang dipilih untuk membuka fitur eksklusif Pixel</string>
     <string name="pp_mainline_unsupported">Perangkat ini sudah merupakan Pixel. Pemalsuan identitas tidak tersedia pada perangkat Pixel utama.</string>
     <!-- Miscellaneous/Sensor block -->
-    <string name="sensor_block_title">Blok sensor per aplikasi</string>
-    <string name="sensor_block_summary">Blokir akses ke sensor tertentu untuk aplikasi terpilih guna menghemat baterai</string>
     <!-- Miscellaneous/Play Integrity & TrickyStore -->
     <string name="play_integrity_fix_title">Perbaikan Integritas Play</string>
     <string name="play_integrity_fix_summary">Kelola konfigurasi PIF dan sidik jari perangkat untuk integritas dasar</string>
@@ -1327,8 +1299,6 @@
     <!-- Custom power menu style -->
     <string name="global_actions_use_compose_dialog_title">Menu daya yang didesain ulang</string>
     <string name="global_actions_use_compose_dialog_summary">Gunakan menu daya baru dengan tata letak ubin yang dapat disesuaikan dan digeser. Nonaktifkan untuk menggunakan menu daya klasik.</string>
-    <string name="global_actions_advanced_reboot_title">Gunakan mulai ulang lanjutan</string>
-    <string name="global_actions_advanced_reboot_summary">Membuka dialog baru yang memungkinkan opsi mulai ulang tingkat lanjut</string>
     <!-- Screenshots -->
     <string name="screenshot_clipboard_only_title">Salin ke papan klip saja</string>
     <string name="screenshot_clipboard_only_summary">Salin tangkapan layar ke papan klip, alih-alih menyimpannya di penyimpanan</string>
@@ -1345,7 +1315,6 @@
     <string name="status_bar_dynamic_island_summary">Atur island dan pilih fitur apa yang akan ditampilkan</string>
     <string name="dynamic_island_footer_title">Tentang Dynamic Island</string>
     <string name="dynamic_island_intro">Nyalakan Dynamic Island dan pilih fitur yang ingin ditampilkan di chip tengah.</string>
-    <string name="dynamic_island_features_title">Fitur</string>
     <string name="dynamic_island_media_controls_title">Kontrol media</string>
     <string name="dynamic_island_media_controls_summary">Tampilkan kontrol pemutaran dan foto cover di island</string>
     <string name="dynamic_island_screen_recording_title">Perekaman layar</string>
@@ -1372,7 +1341,6 @@
     <string name="dynamic_island_live_scores_summary">Tampilkan live score olahraga di island untuk aplikasi pengirim notifikasi live score.</string>
     <string name="dynamic_island_lyrics_title">Tampilkan lirik</string>
     <string name="dynamic_island_lyrics_summary">Tampilkan lirik pada aplikasi terdukung di bawah kartu musik di island</string>
-    <string name="dynamic_island_customization_title">Kustomisasi Dynamic Island</string>
     <string name="dynamic_island_width_scale_title">Lebar</string>
     <string name="dynamic_island_height_scale_title">Tinggi</string>
     <string name="dynamic_island_offset_x_title">Offset horizontal</string>
