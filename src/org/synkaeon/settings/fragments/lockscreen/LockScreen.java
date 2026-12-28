@@ -54,8 +54,6 @@ public class LockScreen extends TilePageFragment implements
     private static final String CREATE_MY_WIDGET_ACTIVITY =
             "com.google.android.apps.ai.llmwidgets.widgetconfighome.LlmWidgetConfigActivity";
 
-    private SwitchPreferenceCompat mFpErrorVib;
-    private SwitchPreferenceCompat mFpSuccessVib;
     private SwitchPreferenceCompat mSmartspace;
     private SwitchPreferenceCompat mWeather;
 
@@ -68,13 +66,9 @@ public class LockScreen extends TilePageFragment implements
 
         final PreferenceCategory gestCategory = findPreference(LOCKSCREEN_GESTURES_CATEGORY);
 
-        mFpSuccessVib = findPreference(KEY_FP_SUCCESS);
-        mFpErrorVib = findPreference(KEY_FP_ERROR);
-
         boolean hasFingerprint = DeviceUtils.hasFingerprint(context);
         if (!hasFingerprint || !DeviceUtils.hasVibrator(context)) {
-            gestCategory.removePreference(mFpSuccessVib);
-            gestCategory.removePreference(mFpErrorVib);
+            getPreferenceScreen().removePreference(gestCategory);
         }
 
         // Pixels with Android System Intelligence provide Now Playing natively
@@ -179,10 +173,12 @@ public class LockScreen extends TilePageFragment implements
                             .shouldUseNativeAmbientIndication(context)) {
                         keys.add(KEY_NOW_PLAYING);
                         keys.add(KEY_NOW_PLAYING_ON_DEMAND);
+                        keys.add(KEY_NOW_PLAYING_SAVED);
                     }
 
                     boolean hasFingerprint = DeviceUtils.hasFingerprint(context);
                     if (!hasFingerprint || !DeviceUtils.hasVibrator(context)) {
+                        keys.add(LOCKSCREEN_GESTURES_CATEGORY);
                         keys.add(KEY_FP_SUCCESS);
                         keys.add(KEY_FP_ERROR);
                     }
