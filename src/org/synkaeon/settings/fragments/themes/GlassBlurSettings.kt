@@ -16,7 +16,6 @@ import android.view.WindowManager
 import android.widget.TextView
 import androidx.preference.ListPreference
 import androidx.preference.Preference
-import androidx.preference.SwitchPreferenceCompat
 
 import com.android.internal.logging.nano.MetricsProto
 
@@ -31,8 +30,8 @@ import java.util.function.Consumer
 import org.synkaeon.settings.widget.StyleThumbs
 
 /**
- * The glass and blur page. The settings that decide on the look of the shade come first, under the
- * look they add up to, and each one that another keeps off the shade says which.
+ * The glass and blur page. Liquid Glass comes first, as it is for the whole system, then the look
+ * of the shade. A setting that another keeps off the shade says which.
  */
 @SearchIndexable
 class GlassBlurSettings : SettingsPreferenceFragment() {
@@ -50,13 +49,6 @@ class GlassBlurSettings : SettingsPreferenceFragment() {
     override fun onCreate(icicle: Bundle?) {
         super.onCreate(icicle)
         addPreferencesFromResource(R.xml.glass_blur_settings)
-
-        // It follows the ColorOS experience until it is set, so it is read and written here.
-        findPreference<Preference>(ShadeLook.KEY_COS_SHADE)?.setOnPreferenceChangeListener {
-                _, newValue ->
-            Settings.Secure.putIntForUser(requireContext().contentResolver,
-                ShadeLook.KEY_COS_SHADE, if (newValue == true) 1 else 0, UserHandle.USER_CURRENT)
-        }
 
         findPreference<ListPreference>(KEY_EDGE_STYLE)?.apply {
             setOnPreferenceChangeListener { _, newValue ->
@@ -107,11 +99,6 @@ class GlassBlurSettings : SettingsPreferenceFragment() {
         val context = context ?: return
         val look = ShadeLook.read(context)
         findPreference<Preference>(KEY_SHADE_LOOK)?.summary = describe(look)
-        findPreference<SwitchPreferenceCompat>(ShadeLook.KEY_COS_SHADE)?.apply {
-            isChecked = look.isColorOSShadeOn
-            isEnabled = look.canDrawColorOSShade
-            setSummary(colorOSShadeSummary(look))
-        }
         findPreference<Preference>(ShadeLook.KEY_LIQUID_GLASS)
             ?.setSummary(liquidGlassSummary(look))
         findPreference<Preference>(Settings.Secure.SHADE_COLOR_STYLE)?.apply {
@@ -148,13 +135,6 @@ class GlassBlurSettings : SettingsPreferenceFragment() {
             if (look.isBlurred) R.array.shade_color_style_entries
             else R.array.shade_look_solid_entries
         )[look.style]
-    }
-
-    private fun colorOSShadeSummary(look: ShadeLook): Int = when {
-        look.kind == ShadeLook.Kind.NOTHING_PANEL -> R.string.shade_look_not_nothing
-        !look.canDrawColorOSShade -> R.string.shade_look_coloros_needs
-        !look.isBlurred -> R.string.shade_look_not_blurred
-        else -> R.string.coloros_experience_shade_summary
     }
 
     // It is never locked: with the shade blur off or another look on the shade, it still turns the

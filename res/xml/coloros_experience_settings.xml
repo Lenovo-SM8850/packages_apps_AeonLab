@@ -27,6 +27,13 @@
             android:summary="@string/coloros_experience_all_summary"
             android:persistent="false" />
 
+        <!-- Shade -->
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="cos_shade"
+            android:title="@string/shade_look_coloros"
+            android:summary="@string/coloros_experience_shade_summary"
+            android:persistent="false" />
+
         <!-- Media lights -->
         <androidx.preference.SwitchPreferenceCompat
             android:key="cos_media"

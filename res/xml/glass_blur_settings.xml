@@ -8,54 +8,16 @@
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/glass_blur_title">
 
-    <!-- Worked out from the settings below and the QS panel style, see ShadeLook. -->
-    <Preference
-        android:key="shade_look"
-        android:title="@string/shade_look_title"
-        android:selectable="false"
-        settings:searchable="false" />
-
-    <!-- In the order SystemUI puts them in. -->
     <org.synkaeon.settings.preferences.SectionPreferenceCategory
-        android:key="glass_blur_shade_category"
-        android:title="@string/liquid_glass_shade_category">
+        android:key="glass_blur_liquid_glass_category"
+        android:title="@string/liquid_glass_title">
 
-        <!-- ColorOS shade -->
-        <androidx.preference.SwitchPreferenceCompat
-            android:key="cos_shade"
-            android:title="@string/shade_look_coloros"
-            android:summary="@string/coloros_experience_shade_summary"
-            android:persistent="false" />
-
-        <!-- Liquid Glass -->
+        <!-- For all glass of the system, not only the shade -->
         <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
             android:key="liquid_glass"
             android:title="@string/liquid_glass_use_title"
             android:summary="@string/liquid_glass_use_summary"
             android:defaultValue="false" />
-
-        <!-- Shade style -->
-        <org.synkaeon.settings.preferences.SecureSettingListPreference
-            android:key="shade_color_style"
-            android:title="@string/shade_color_style_title"
-            android:summary="@string/shade_color_style_summary"
-            android:dialogTitle="@string/shade_color_style_title"
-            android:entries="@array/shade_color_style_entries"
-            android:entryValues="@array/shade_color_style_values"
-            android:defaultValue="0" />
-
-        <!-- Shade blur -->
-        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
-            android:key="qs_blur_enabled"
-            android:title="@string/qs_shade_blur_title"
-            android:summary="@string/qs_shade_blur_summary"
-            android:defaultValue="true" />
-
-    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
-
-    <org.synkaeon.settings.preferences.SectionPreferenceCategory
-        android:key="glass_blur_liquid_glass_category"
-        android:title="@string/liquid_glass_title">
 
         <com.android.settingslib.widget.LayoutPreference
             android:key="liquid_glass_style_thumbs"
@@ -79,6 +41,37 @@
             android:key="liquid_glass_fine_tuning"
             android:title="@string/liquid_glass_fine_tuning_title"
             android:fragment="org.synkaeon.settings.fragments.themes.LiquidGlassSettings" />
+
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
+        android:key="glass_blur_shade_category"
+        android:title="@string/liquid_glass_shade_category">
+
+        <!-- Worked out from the settings here, the ColorOS shade and the QS panel style, see
+             ShadeLook. -->
+        <Preference
+            android:key="shade_look"
+            android:title="@string/shade_look_title"
+            android:selectable="false"
+            settings:searchable="false" />
+
+        <!-- Shade style -->
+        <org.synkaeon.settings.preferences.SecureSettingListPreference
+            android:key="shade_color_style"
+            android:title="@string/shade_color_style_title"
+            android:summary="@string/shade_color_style_summary"
+            android:dialogTitle="@string/shade_color_style_title"
+            android:entries="@array/shade_color_style_entries"
+            android:entryValues="@array/shade_color_style_values"
+            android:defaultValue="0" />
+
+        <!-- Shade blur -->
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+            android:key="qs_blur_enabled"
+            android:title="@string/qs_shade_blur_title"
+            android:summary="@string/qs_shade_blur_summary"
+            android:defaultValue="true" />
 
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
