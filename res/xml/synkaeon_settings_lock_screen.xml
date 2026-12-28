@@ -193,13 +193,11 @@
         <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
             android:key="lockscreen_weather_location"
             android:title="@string/lockscreen_weather_location_title"
-            android:summary="@string/lockscreen_weather_location_summary"
             android:dependency="lockscreen_weather_enabled" />
 
         <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
             android:key="lockscreen_weather_text"
             android:title="@string/lockscreen_weather_text_title"
-            android:summary="@string/lockscreen_weather_text_summary"
             android:defaultValue="true"
             android:dependency="lockscreen_weather_enabled" />
 

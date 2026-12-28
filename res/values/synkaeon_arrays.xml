@@ -755,7 +755,7 @@
     <!-- Visual Effects -->
     <string-array name="wallpaper_effect_entries">
         <item>None</item>
-        <item>Blur Grain</item>
+        <item>Film grain</item>
         <item>Chromatic aberration</item>
         <item>Vignette</item>
         <item>Pixelation</item>
@@ -1098,11 +1098,11 @@
         <item>Shorter tiles. More of them on one screen</item>
         <item>See-through outlined tiles that glow in your accent when on</item>
         <item>Round toggles with labels. Wide tiles become cards</item>
-        <item>Bare icons with labels, five across, a thin slider</item>
-        <item>Big cards with the state under each name, three across</item>
+        <item>Bare icons with labels and a thin slider</item>
+        <item>Big cards with the state under each name</item>
         <item>Outlined tiles that glow in your accent when on</item>
         <item>Big rounded blocks filled with your accent, labels under the small ones</item>
-        <item>Round toggles that grow lobes when on, five across</item>
+        <item>Round toggles that grow lobes when on</item>
         <item>Hairline outlines and monospace caps</item>
         <item>Split tiles. The icon half lights up and toggles</item>
         <item>Raised tiles that press in when on</item>

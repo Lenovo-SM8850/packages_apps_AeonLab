@@ -121,7 +121,6 @@
         <org.synkaeon.settings.preferences.SystemPropertySeekBarPreference
             android:key="persist.sys.wallpaper.dim_level"
             android:title="@string/wallpaper_dim_level_title"
-            android:summary="@string/wallpaper_dim_level_summary"
             android:defaultValue="10"
             settings:interval="1"
             settings:units="%"

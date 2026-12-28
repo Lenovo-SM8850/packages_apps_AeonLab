@@ -26,7 +26,7 @@
 
     <!-- Categories -->
     <string name="themes_title">Themes</string>
-    <string name="themes_summary">Monet engine, fonts, icons, animations</string>
+    <string name="themes_summary">System colors, fonts, icons, animations</string>
     <string name="lock_screen_title">Lock screen</string>
     <string name="lock_screen_summary">Interface, Now Playing, fingerprint</string>
     <string name="status_bar_title">Status bar</string>
@@ -47,8 +47,8 @@
     <string name="status_bar_features_category">Features</string>
 
     <!-- Themes -->
-    <string name="themes_monet_title">Monet settings</string>
-    <string name="themes_monet_summary">Customize Android\'s built-in theme engine</string>
+    <string name="themes_monet_title">Color customization</string>
+    <string name="themes_monet_summary">Change the system colors made from your wallpaper or a custom color</string>
     <string name="themes_lock_sound_title">Lock sound</string>
     <string name="themes_unlock_sound_title">Unlock sound</string>
     <string name="themes_fonts_category">Fonts</string>
@@ -56,9 +56,7 @@
     <string name="themes_lock_screen_clock_font_summary">Set lock screen clock font style</string>
     <string name="themes_icons_category">Icons</string>
     <string name="themes_navigation_bar_icons_title">Navigation bar icons</string>
-    <string name="themes_navigation_bar_icons_summary">Set navigation bar icon style</string>
-    <string name="themes_udfps_icon_title">UDFPS icon</string>
-    <string name="themes_udfps_icon_summary">Set UDFPS icon style</string>
+    <string name="themes_udfps_icon_title">Under-display fingerprint icon</string>
     <string name="screen_off_animation_title">Screen off animation</string>
     <string name="screen_off_animation_colorfade">ColorFade</string>
     <string name="screen_off_animation_crt">CRT</string>
@@ -76,8 +74,7 @@
     <string name="screen_off_animation_thermal">Thermal</string>
     <string name="screen_off_animation_peel">Peel</string>
     <string name="screen_off_animation_ripple">Ripple</string>
-    <string name="themes_udfps_animation_title">UDFPS animation</string>
-    <string name="themes_udfps_animation_summary">Set UDFPS animation style</string>
+    <string name="themes_udfps_animation_title">Under-display fingerprint animation</string>
     <string name="dialog_blur_title">Dialog and toast blur</string>
     <string name="dialog_blur_summary">Blur the background of system dialogs and toasts</string>
 
@@ -104,15 +101,15 @@
     <string name="advanced_settings_category">Advanced Settings</string>
     <string name="use_wallpaper_colors_title">Use wallpaper colors</string>
     <string name="use_wallpaper_colors_desc">Extract colors from your wallpaper</string>
-    <string name="custom_seed_color_title">Custom seed color</string>
+    <string name="custom_seed_color_title">Custom source color</string>
     <string name="theme_style_title">Theme style</string>
     <string name="theme_style_fidelity_info">Turn off Color fidelity to use this</string>
     <string name="fidelity_title">Color fidelity</string>
-    <string name="fidelity_desc">Preserve the original seed color more accurately</string>
+    <string name="fidelity_desc">Stay closer to the source color. Overrides Theme style</string>
     <string name="fidelity_content_info">Already part of the Content theme style</string>
-    <string name="chroma_boost_title">Chroma boost</string>
+    <string name="chroma_boost_title">Saturation boost</string>
     <string name="about_color_customization_title">About color customization</string>
-    <string name="about_color_customization_desc">Color changes apply system-wide to all apps that support Material You theming.\nAdjusting these colors may affect the appearance of apps across your device.</string>
+    <string name="about_color_customization_desc">Color changes apply to all apps that support Material You.</string>
     <string name="wallpaper_seed_color_title">Pick from Wallpaper</string>
     <string name="wallpaper_seed_color_desc">Extract color from your current wallpaper</string>
     <string name="monet_engine_style_tonal_spot">Tonal Spot (Default)</string>
@@ -123,23 +120,23 @@
     <string name="monet_engine_style_fruit_salad">Fruit Salad</string>
     <string name="monet_engine_style_content">Content</string>
     <string name="monet_engine_style_monochromatic">Monochromatic</string>
-    <string name="monet_engine_color_source_both">Both (Default)</string>
+    <string name="monet_engine_color_source_both">Both</string>
     <string name="monet_engine_color_source_home">Home wallpaper</string>
     <string name="monet_engine_color_source_lock">Lock wallpaper</string>
 
     <!-- Per-palette chroma override -->
-    <string name="chroma_accent1_title">Primary chroma</string>
-    <string name="chroma_accent2_title">Secondary chroma</string>
-    <string name="chroma_accent3_title">Tertiary chroma</string>
-    <string name="chroma_neutral1_title">Neutral chroma</string>
-    <string name="chroma_neutral2_title">Neutral variant chroma</string>
+    <string name="chroma_accent1_title">Primary saturation</string>
+    <string name="chroma_accent2_title">Secondary saturation</string>
+    <string name="chroma_accent3_title">Tertiary saturation</string>
+    <string name="chroma_neutral1_title">Neutral saturation</string>
+    <string name="chroma_neutral2_title">Neutral variant saturation</string>
 
     <!-- Hue / tone category -->
     <string name="hue_tone_settings_category">Hue and lightness</string>
 
     <!-- Hue rotation -->
     <string name="hue_shift_title">Hue rotation</string>
-    <string name="hue_shift_desc">Rotate the seed color hue. Produces harmonious adjacent hues without changing your seed color manually.</string>
+    <string name="hue_shift_desc">Rotate the hue of the source color. Your saved color does not change.</string>
 
     <!-- Tone shifts -->
     <string name="tone_shift_light_title">Lightness bias (light mode)</string>
@@ -148,10 +145,10 @@
     <string name="tone_shift_dark_desc">Shift all dark-mode colors lighter (+) or darker (−) independent of contrast.</string>
  
     <!-- Secondary seed -->
-    <string name="secondary_seed_category">Secondary seed color</string>
-    <string name="use_secondary_seed_title">Use secondary seed</string>
-    <string name="use_secondary_seed_desc">Drive secondary and tertiary palettes from a separate seed color for two-tone theming.</string>
-    <string name="secondary_seed_color_title">Secondary seed color</string>
+    <string name="secondary_seed_category">Second source color</string>
+    <string name="use_secondary_seed_title">Use second source color</string>
+    <string name="use_secondary_seed_desc">The second source color sets the secondary and tertiary colors. The rest follow the first.</string>
+    <string name="secondary_seed_color_title">Second source color</string>
 
     <!-- Lock screen -->
     <string name="lock_screen_interface_category">Interface</string>
@@ -175,9 +172,9 @@
 
     <!-- Lock screen/Pulse music visualizer -->
     <string name="pulse_settings_title">Pulse visualizer</string>
-    <string name="pulse_settings_summary">Show a bar visualizer on the lock screen while music is playing</string>
+    <string name="pulse_settings_summary">Show a visualizer on the lock screen while music is playing</string>
     <string name="pulse_bass_haptics_title">Bass haptics</string>
-    <string name="pulse_bass_haptics_none">No subtle vibration on sharp bass spikes</string>
+    <string name="pulse_bass_haptics_none">Off</string>
     <string name="pulse_bass_haptics_running">Only when pulse is showing</string>
     <string name="pulse_bass_haptics_always">Whenever media playback is active</string>
     <string name="pulse_bass_haptics_disabled_amplitude">Unavailable in amplitude capture mode</string>
@@ -188,7 +185,7 @@
     <string name="pulse_color_album">Album art</string>
     <string name="pulse_color_accent">Accent color</string>
     <string name="pulse_bar_count_title">Number of bars</string>
-    <string name="pulse_bar_count_summary">Set how many bars are shown in the visualizer</string>
+    <string name="pulse_bar_count_summary">In wave styles, this sets the number of points on the curve</string>
     <string name="pulse_bar_count_units">bars</string>
     <string name="pulse_renderer">Visualizer style</string>
     <string name="pulse_renderer_solid">Solid lines</string>
@@ -202,18 +199,17 @@
     <string name="pulse_renderer_waveform">Waveform</string>
     <string name="pulse_renderer_dot_wave">Dot wave</string>
     <string name="pulse_capture_mode_title">Audio capture mode</string>
-    <string name="pulse_capture_mode_fft">FFT (Frequency)</string>
+    <string name="pulse_capture_mode_fft">Frequency bands</string>
     <string name="pulse_capture_mode_amplitude">Amplitude (Waveform)</string>
     <string name="pulse_show_on_ambient_title">Show on ambient display</string>
     <string name="pulse_show_on_ambient_summary">Display visualizer on always-on display and ambient mode. Disable to show only on lock screen.</string>
-    <string name="pulse_show_on_ambient_disabled_player">Visualizer is not available for ambient display when media player background is enabled</string>
     <string name="pulse_height_multiplier_title">Pulse height</string>
     <string name="pulse_height_multiplier_summary">Adjust the visualization height</string>
 
     <!-- Lockscreen Clock Highlight Guide -->
     <string name="ls_clock_title">Lock screen clocks</string>
     <string name="clock_styles_disclaimer_title">Before you continue</string>
-    <string name="clock_styles_disclaimer_message">For the best experience with clock faces and widgets, please make sure to:\n\n• Disable lock screen Smartspace\n• Disable lock screen weather\n• Disable the large clock style\n\nYou can find these options in the lock screen settings.</string>
+    <string name="clock_styles_disclaimer_message">A custom clock turns off Smartspace while it is in use. Lock screen widgets keep the clock small.</string>
 
     <!-- Lock screen/Custom clock -->
     <string name="lockscreen_clock_default_title">Default clock</string>
@@ -221,14 +217,13 @@
     <string name="lockscreen_custom_clock_style_summary">Configure lock screen clock styles</string>
     <string name="lockscreen_custom_clock_required_summary">Available with a custom clock style</string>
     <string name="lockscreen_custom_clock_style_highlight_text">Swipe left or right to preview clock styles</string>
-    <string name="lockscreen_custom_clock_style_info">Custom clock style replaces AOSP clock styles with custom clocks. Smartspace will be disabled. You can enable and use custom weather instead.</string>
+    <string name="lockscreen_custom_clock_style_info">A custom clock replaces the default clock and turns off Smartspace while in use. You can turn on Weather instead.</string>
     <string name="lockscreen_custom_clock_opacity_title">Clock opacity</string>
-    <string name="lockscreen_custom_clock_opacity_summary">Adjust the transparency of custom clock style</string>
     <string name="lockscreen_custom_clock_frame_margin_top_title">Top margin</string>
-    <string name="lockscreen_custom_clock_frame_margin_top_summary">Adjust the height of custom clock style</string>
+    <string name="lockscreen_custom_clock_frame_margin_top_summary">Move the clock down from the top</string>
     <string name="lockscreen_custom_clock_color_mode_title">Color mode</string>
     <string name="lockscreen_custom_clock_aod_anim_title">AOD animation</string>
-    <string name="lockscreen_custom_clock_aod_anim_summary">Enable AOD animation for custom clock style</string>
+    <string name="lockscreen_custom_clock_aod_anim_summary">Shrink the clock slightly when switching to always-on display</string>
     <string name="lockscreen_custom_clock_wobble_on_charge_title">Wobble charging effect</string>
     <string name="lockscreen_custom_clock_wobble_on_charge_summary">Show wobble effect on clock when connected to charger</string>
     <string name="lockscreen_custom_clock_frame_margin_start_title">Horizontal offset</string>
@@ -255,13 +250,13 @@
 
     <!-- Lockscreen clock: album art color override -->
     <string name="clock_album_art_color_title">Follow album art color</string>
-    <string name="clock_album_art_color_summary">Override clock color with the album art palette when media is playing</string>
+    <string name="clock_album_art_color_summary">Use a color from the album art while media plays. Gradient text takes priority</string>
 
     <!-- Lockscreen widgets -->
     <string name="lockscreen_widgets_title">Widgets</string>
     <string name="lockscreen_widgets_enabled_title">Use lock screen widgets</string>
     <string name="lockscreen_widgets_enabled_summary">Add widgets to lock screen</string>
-    <string name="lockscreen_double_line_clock_widgets_info">Turn off lock screen widgets to use this</string>
+    <string name="lockscreen_double_line_clock_widgets_info">Turn off Use lock screen widgets to use this</string>
     <string name="lockscreen_display_widgets_title">Device info widget</string>
     <string name="lockscreen_widgets_color_mode_title">Info widget color mode</string>
     <string name="lockscreen_display_widgets_summary">Show device info widget on lock screen</string>
@@ -271,28 +266,25 @@
     <string name="custom_widgets2">Mini widget 2</string>
     <string name="custom_widgets3">Mini widget 3</string>
     <string name="custom_widgets4">Mini widget 4</string>
-    <string name="clock_timer">Clock/Timer</string>
+    <string name="clock_timer">Timer</string>
     <string name="calculator">Calculator</string>
-    <string name="media">Media Player</string>
+    <string name="media">Play/pause media</string>
     <string name="torch">Torch</string>
     <string name="weather">Weather</string>
     <string name="data">Data</string>
     <string name="ringer">Ringer</string>
     <string name="bt">Bluetooth</string>
     <string name="hotspot">Hotspot</string>
-    <string name="wallet">Wallet</string>
+    <string name="wallet">Google Wallet</string>
     <string name="qr_scanner">QR Scanner</string>
 
     <!-- Lockscreen Widgets Styles -->
     <string name="lockscreen_widgets_style_title">Lock screen widgets style</string>
-    <string name="lockscreen_widgets_style1">Material Rounded</string>
-    <string name="lockscreen_widgets_style2">Material Square</string>
-    <string name="lockscreen_widgets_style3">Square Translucent</string>
-    <string name="lockscreen_widgets_style4">Rounded Translucent</string>
-    <string name="lockscreen_widgets_style5">Square blur</string>
-    <string name="lockscreen_widgets_style6">Rounded blur</string>
-    <string name="lockscreen_widgets_transparency_title">Translucent style transparency</string>
-    <string name="lockscreen_widgets_transparency_summary">Configure translucent style widget opacity level</string>
+    <string name="lockscreen_widgets_style1">Material rounded</string>
+    <string name="lockscreen_widgets_style2">Material square</string>
+    <string name="lockscreen_widgets_style3">Translucent square</string>
+    <string name="lockscreen_widgets_style4">Translucent rounded</string>
+    <string name="lockscreen_widgets_transparency_title">Translucent style opacity</string>
     <string name="lockscreen_widgets_style_needs_widget">Select a big or mini widget to use this</string>
 
     <!-- Lockscreen Weather -->
@@ -310,16 +302,15 @@
     <string name="ls_media_art_filter_grayblur">Grayscale and blur</string>
     <string name="ls_media_art_filter_pixelate">Pixelate</string>
     <string name="ls_media_art_fade_level_title">Cover art fade level</string>
-    <string name="ls_media_art_fade_level_summary">Set the fade level for media cover art</string>
+    <string name="ls_media_art_fade_level_summary">How much to darken the cover art</string>
     <string name="ls_media_art_blur_level_title">Cover art blur level</string>
-    <string name="ls_media_art_blur_level_summary">Blur intensity when blur filter is applied</string>
     <string name="ls_media_art_pixel_size_title">Media art pixel size</string>
     <string name="ls_media_art_pixel_size_summary">Adjust the pixel size for media artwork displayed on the lock screen</string>
 
     <!-- AOD Media Settings -->
     <string name="show_on_aod_title">Show on AOD</string>
     <string name="show_on_aod_summary">Display media artwork on always-on display</string>
-    <string name="aod_brightness_title">AOD brightness</string>
+    <string name="aod_brightness_title">AOD cover art brightness</string>
 
     <!-- Lock screen/Now Playing -->
     <string name="nowplaying_title">Now Playing</string>
@@ -342,12 +333,10 @@
     <string name="lockscreen_weather_category">Weather</string>
     <string name="lockscreen_weather_title">Weather</string>
     <string name="lockscreen_weather_summary">Display current weather on the lock screen</string>
-    <string name="lockscreen_weather_enabled_info">Requires a weather service to be enabled</string>
+    <string name="lockscreen_weather_enabled_info">Turn on the service in Weather settings. With the default clock, also turn off Smartspace</string>
     <string name="lockscreen_weather_smartspace_info">Turn off Smartspace to use this</string>
     <string name="lockscreen_weather_location_title">Show location</string>
-    <string name="lockscreen_weather_location_summary">Display the current weather location</string>
     <string name="lockscreen_weather_text_title">Show condition</string>
-    <string name="lockscreen_weather_text_summary">Display the current weather condition</string>
     <string name="lockscreen_weather_wind_info_title">Wind info</string>
     <string name="lockscreen_weather_wind_info_summary">Display current wind speed and direction</string>
     <string name="lockscreen_weather_humidity_info_title">Humidity info</string>
@@ -382,19 +371,19 @@
     <string name="depthwall_file_header_select_summary">Select depth wallpaper subject image from storage.</string>
     <string name="depthwall_wallpaper_enabled_title">Depth wallpaper</string>
     <string name="depthwall_wallpaper_enabled_summary">Enable iOS-inspired depth wallpaper. Requires a subject image.</string>
-    <string name="depthwall_wallpaper_opacity_title">Depth wallpaper opacity</string>
+    <string name="depthwall_wallpaper_opacity_title">Subject opacity</string>
     <string name="depth_wallpaper_bottom_fade_title">Bottom fade</string>
-    <string name="depth_wallpaper_bottom_fade_summary">Fade out the wallpaper at the bottom</string>
+    <string name="depth_wallpaper_bottom_fade_summary">Fade out the bottom of the subject</string>
     <string name="depth_wallpaper_fade_curve_title">Fade curve</string>
-    <string name="depth_wallpaper_fade_curve_summary">Adjust the fade curve of the wallpaper</string>
+    <string name="depth_wallpaper_fade_curve_summary">How the subject fades within the Bottom fade area</string>
     <string name="depth_wallpaper_bottom_inset_title">Bottom inset</string>
-    <string name="depth_wallpaper_bottom_inset_summary">Adjust the inset of the wallpaper at the bottom</string>
+    <string name="depth_wallpaper_bottom_inset_summary">How much to cut off the bottom of the subject</string>
     <string name="depthwall_auto_subject_title">Depth wallpaper auto subject</string>
     <string name="depthwall_auto_subject_summary">Automatically extract subject from wallpaper for depth effect</string>
     <string name="depthwall_extract_now_title">Extract subject now</string>
-    <string name="depthwall_extract_now_summary">Trigger subject extraction from wallpaper immediately (Set wallpaper separatly for lock screen)</string>
+    <string name="depthwall_extract_now_summary">Extract the subject from the current wallpaper</string>
     <string name="depthwall_extracting_toast">Extracting subject from wallpaper…</string>
-    <string name="depthwall_storage_permission_denied">Storage permission is required to automatically extract subjects from wallpapers.</string>
+    <string name="depthwall_storage_permission_denied">Storage permission is required to extract the subject from your wallpaper.</string>
     <string name="depthwall_clear_subject_title">Clear subject image</string>
     <string name="depthwall_clear_subject_summary">Remove the current extracted or manually set subject</string>
     <string name="depthwall_needs_subject">Select or extract a subject to use the settings below</string>
@@ -404,7 +393,7 @@
     <string name="depthwall_spatial_effect_summary">Adds an 3D spatial effect to the lockscreen depth wallpaper when you tilt your device.</string>
     <string name="depthwall_spatial_sensitivity_title">Spatial Sensitivity</string>
     <string name="depthwall_spatial_sensitivity_summary">Adjust the movement sensitivity of the 3D spatial effect</string>
-    <string name="dw_footer_text">Depth Wallpaper overlays a subject image above the lock screen clock, inspired by iOS wallpaper subject segmentation.\n\nSetup:\n1. Set a wallpaper with the background you want behind the subject.\n2. Select a subject image to overlay above the lock screen clock.\n3. Adjust the offsets and opacity to your preference.</string>
+    <string name="dw_footer_text">Depth wallpaper places a subject image in front of the lock screen clock.\n\nSetup:\n1. Set the wallpaper you want behind the subject.\n2. Use Extract subject now, or Select Depth wallpaper subject to pick an image.\n3. Adjust the opacity and bottom fade.</string>
 
     <!-- Status bar -->
     <string name="status_bar_toggle_brightness_title">Brightness control</string>
@@ -423,21 +412,18 @@
     <string name="status_bar_tuner_title">Status bar tuner</string>
     <string name="status_bar_tuner_summary">Choose which system icons can be shown</string>
     <string name="theme_customization_signal_icon_title">Signal icon style</string>
-    <string name="theme_customization_signal_icon_summary">Set custom signal icon style</string>
     <string name="theme_customization_wifi_icon_title">Wi-Fi icon style</string>
-    <string name="theme_customization_wifi_icon_summary">Set custom Wi-Fi icon style</string>
     <string name="status_bar_hd_calling_indicator_title">HD calling indicator</string>
     <string name="status_bar_hd_calling_indicator_hidden">Hidden</string>
     <string name="status_bar_hd_calling_indicator_signal">Inside signal icon</string>
     <string name="status_bar_hd_calling_indicator_badge">Separate badge</string>
     <string name="status_bar_hd_calling_indicator_signal_stacked">Inside signal icon. Shown as a badge while two SIMs are active</string>
     <string name="status_bar_colored_icons_title">Colored icons</string>
-    <string name="status_bar_colored_icons_summary">Use launcher icons for app notifications</string>
+    <string name="status_bar_colored_icons_summary">Use app icons as notification icons</string>
     <string name="status_bar_notif_count_title">Notification count</string>
-    <string name="status_bar_notif_count_summary">Display the number of pending notifications on each app icon</string>
-    <string name="status_bar_lyrics_settings_summary">Status bar, Dynamic island and lyric servers</string>
+    <string name="status_bar_notif_count_summary">Show the number an app sets on its status bar notification icon</string>
+    <string name="status_bar_lyrics_settings_summary">Where lyrics appear and lyric servers</string>
     <string name="status_bar_lyric_title">Status bar lyrics</string>
-    <string name="status_bar_lyric_summary">Show lyrics in status bar</string>
 
     <!-- Status bar/Carrier -->
     <string name="status_bar_carrier_category_title">Carrier label</string>
@@ -446,7 +432,7 @@
     <string name="carrier_show_statusbar_only">Status bar only</string>
     <string name="carrier_show_both">Lock screen and status bar</string>
     <string name="custom_carrier_label_title">Custom carrier label</string>
-    <string name="custom_carrier_label_summary">Tap to set a custom carrier label</string>
+    <string name="custom_carrier_label_summary">Default carrier name</string>
     <string name="custom_carrier_label_dialog_message">Replace the carrier label with custom text. Leave empty to use the real carrier label.</string>
 
     <!-- Status bar/Battery -->
@@ -485,8 +471,8 @@
     <string name="battery_bar_blend_color_title">Blend colors</string>
     <string name="battery_bar_blend_color_summary">Blend colors based on battery percentage</string>
     <string name="battery_bar_blend_color_reverse_title">Reverse color direction</string>
-    <string name="battery_bar_blend_color_reverse_summary_off">Full → empty: red ← green ← blue ← red</string>
-    <string name="battery_bar_blend_color_reverse_summary_on">Full → empty: red → green → blue → red</string>
+    <string name="battery_bar_blend_color_reverse_summary_off">With the default colors: green → yellow → red</string>
+    <string name="battery_bar_blend_color_reverse_summary_on">With the default colors: green → blue → red</string>
     <string name="battery_bar_use_gradient_color">Use gradient color</string>
     <string name="battery_bar_gradient_color_summary">Use a gradient scaled to battery level</string>
     <string name="battery_bar_high_color">High level color</string>
@@ -495,7 +481,7 @@
 
     <!-- Status bar/Clock & date -->
     <string name="status_bar_clock_and_date_title">Clock and date</string>
-    <string name="status_bar_clock_and_date_summary">Customize clock and date</string>
+    <string name="status_bar_clock_and_date_summary">Position, auto-hide, date and background</string>
     <string name="status_bar_clock_position_title">Clock position</string>
     <string name="status_bar_clock_position_right">Right</string>
     <string name="status_bar_clock_position_left">Left</string>
@@ -520,33 +506,30 @@
     <string name="status_bar_date_style_lowercase">Lowercase</string>
     <string name="status_bar_date_style_uppercase">Uppercase</string>
     <string name="status_bar_date_format_custom">Custom Java format</string>
-    <string name="status_bar_date_string_edittext_title">Must be in DateFormat, e.g. MM/dd/yy</string>
-    <string name="status_bar_date_string_edittext_summary">Enter format string</string>
+    <string name="status_bar_date_string_edittext_title">Date format pattern</string>
+    <string name="status_bar_date_string_edittext_summary">Use MM for month, dd for day, yy for year and E for weekday, e.g. MM/dd/yy</string>
     <string name="status_bar_clock_date_position">Date position</string>
     <string name="status_bar_clock_date_right">Right of time</string>
     <string name="status_bar_clock_date_left">Left of time</string>
     <string name="status_bar_clock_period_separator_title">Period separator</string>
     <string name="status_bar_clock_period_separator_summary">Show the time with a period instead of a colon (10.45 instead of 10:45)</string>
     <string name="status_bar_clock_bold_title">Bold clock</string>
-    <string name="status_bar_clock_bold_summary">Show the status bar clock in bold text</string>
     <string name="statusbar_clock_chip_title">Clock background chip</string>
     <string name="solid_accent">Solid accent</string>
     <string name="outline">Outline</string>
     <string name="solid_accent_gradient">Solid accent gradient</string>
     <string name="solid_gradient">Solid gradient (side)</string>
     <string name="solid_gradient_corner">Solid accent gradient (sharp)</string>
-    <string name="solid_gradient_void">Gradient void</string>
-    <string name="solid_gradient_neumorph">Neumorph gradient</string>
+    <string name="solid_gradient_void">Reversed-border gradient</string>
+    <string name="solid_gradient_neumorph">Dark-border gradient</string>
     <string name="solid_gradient_stroke">Sharp gradient stroke</string>
     <string name="solid_accent_transperent">Accent transparent</string>
     <string name="solid_gradient_light">Gradient light</string>
     <string name="solid_gradient_shape">Sharp gradient corner</string>
-    <string name="solid_gradient_void_light">Gradient void light</string>
+    <string name="solid_gradient_void_light">Reversed-top accent gradient</string>
     <string name="clock_chip_custom_gradient">Custom gradient</string>
     <string name="clock_chip_gradient_start_color_title">Gradient start color</string>
-    <string name="clock_chip_gradient_start_color_summary">Color at the start of the gradient</string>
     <string name="clock_chip_gradient_end_color_title">Gradient end color</string>
-    <string name="clock_chip_gradient_end_color_summary">Color at the end of the gradient</string>
     <string name="clock_chip_gradient_angle_title">Gradient angle</string>
     <string name="clock_chip_gradient_angle_summary">Direction of the gradient (0° = left to right, 90° = bottom to top)</string>
     <string name="clock_chip_gradient_mask_text_title">Clock text style</string>
@@ -604,7 +587,7 @@
 
     <!-- Statusbar logo color -->
     <string name="status_bar_logo_color_title">Color</string>
-    <string name="status_bar_logo_color_default">Default (White)</string>
+    <string name="status_bar_logo_color_default">Default (status bar color)</string>
     <string name="status_bar_logo_color_accent">Accent</string>
     <string name="status_bar_logo_color_custom">Custom</string>
 
@@ -634,9 +617,9 @@
     <string name="network_traffic_mode_title">Display mode</string>
     <string name="network_traffic_mode_up">Upload only</string>
     <string name="network_traffic_mode_down">Download only</string>
-    <string name="network_traffic_mode_all">Upload and download</string>
+    <string name="network_traffic_mode_all">Faster of upload and download</string>
     <string name="network_traffic_autohide">Auto-hide</string>
-    <string name="network_traffic_autohide_summary">Hide the traffic monitor when inactive</string>
+    <string name="network_traffic_autohide_summary">Hide the monitor unless traffic is above the inactivity threshold</string>
     <string name="network_traffic_autohide_kilobytes" translatable="false">KB/s</string>
     <string name="network_traffic_autohide_threshold">Inactivity threshold</string>
     <string name="network_traffic_refresh_interval_title">Refresh interval</string>
@@ -645,15 +628,15 @@
     <string name="network_traffic_units_bits">Bits per second (b/s)</string>
     <string name="network_traffic_units_bytes">Bytes per second (B/s)</string>
     <string name="network_traffic_hidearrow">Hide arrows</string>
-    <string name="network_traffic_hidearrow_summary">Hide the network traffic indicator arrows</string>
+    <string name="network_traffic_hidearrow_summary">Hide the arrow that shows whether the speed is upload or download</string>
 
     <!-- Status bar/Dynamic Bar -->
     <string name="dynamic_bar">Dynamic Bar</string>
     <string name="dynamic_bar_settings_title">Dynamic Bar settings</string>
-    <string name="dynamic_bar_summary">Smart status bar chip for active events like recording, media, timers, and more</string>
-    <string name="dynamic_bar_enable_summary">Show a dynamic chip in the status bar for live events</string>
+    <string name="dynamic_bar_summary">Ongoing activities in a small chip in the status bar</string>
+    <string name="dynamic_bar_enable_summary">Style, media, calls, notifications</string>
     <string name="dynamic_bar_keyguard_enable">Dynamic Bar on lock screen</string>
-    <string name="dynamic_bar_keyguard_enable_summary">Replace the keyguard indication with a Dynamic Bar chip on the lock screen</string>
+    <string name="dynamic_bar_keyguard_enable_summary">Replace the message at the bottom of the lock screen with a Dynamic Bar chip</string>
     <string name="dynamic_bar_keyguard_battery_chip">Battery info on lock screen</string>
     <string name="dynamic_bar_haptics">Tap haptics</string>
     <string name="dynamic_bar_haptics_summary">Vibrate subtly when tapping the chip</string>
@@ -678,7 +661,7 @@
     <string name="dynamic_bar_event_lyrics">Lyrics</string>
     <string name="dynamic_bar_event_lyrics_summary">Synced lyrics in the expanded media card</string>
     <string name="dynamic_bar_lyrics_title">Lyrics</string>
-    <string name="dynamic_bar_lyrics_settings_summary">Language, translation and screen</string>
+    <string name="dynamic_bar_lyrics_settings_summary">Language, translation and keeping the screen on</string>
     <string name="dynamic_bar_lyrics_language">Lyrics language</string>
     <string name="dynamic_bar_lyrics_language_original">Original</string>
     <string name="dynamic_bar_lyrics_language_romanized">Romanized</string>
@@ -686,13 +669,13 @@
     <string name="dynamic_bar_lyrics_translate_to">Translate to</string>
     <string name="dynamic_bar_lyrics_translate_to_system">System language (%1$s)</string>
     <string name="dynamic_bar_lyrics_device_languages">On-device languages</string>
-    <string name="dynamic_bar_lyrics_device_languages_summary">Download the languages your songs are in, to translate them without sending lyrics anywhere</string>
+    <string name="dynamic_bar_lyrics_device_languages_summary">Download the languages your songs are in to translate lyrics on the device</string>
     <string name="dynamic_bar_lyrics_online_translation">Translate online</string>
-    <string name="dynamic_bar_lyrics_online_translation_summary">When no on-device translator is installed, send lyrics to Google Translate</string>
+    <string name="dynamic_bar_lyrics_online_translation_summary">When lyrics can\'t be translated on the device, send them to Google Translate</string>
     <string name="dynamic_bar_lyrics_keep_screen_on">Keep screen on</string>
     <string name="dynamic_bar_lyrics_keep_screen_on_summary">While the expanded card shows lyrics of a playing song</string>
     <string name="dynamic_bar_lyrics_sources">Custom lyric servers</string>
-    <string name="dynamic_bar_lyrics_sources_message">Asked before lrclib.net, in order. Enter https addresses separated by semicolons: a base address answering /v1/lyrics and /v2/lyrics, or an address ending in /lyrics. Each server receives the title, artist, length and app of every song.</string>
+    <string name="dynamic_bar_lyrics_sources_message">Tried in order before lrclib.net: enter https addresses separated by semicolons, either a base address that answers /v1/lyrics and /v2/lyrics or an address ending in /lyrics. A server that is asked receives the title and artist, and a base address also the length and app name.</string>
     <string name="dynamic_bar_lyrics_sources_none">None, lrclib.net only</string>
     <string name="dynamic_bar_event_notification">Notifications</string>
     <string name="dynamic_bar_event_notification_summary">Incoming notification alerts</string>
@@ -717,7 +700,7 @@
     <string name="dynamic_bar_event_clipboard">Clipboard</string>
     <string name="dynamic_bar_event_clipboard_summary">Copied text and image preview</string>
     <string name="dynamic_bar_event_torch">Flashlight</string>
-    <string name="dynamic_bar_event_torch_summary">Flashlight toggle and brightness</string>
+    <string name="dynamic_bar_event_torch_summary">Turn off the flashlight and change brightness if supported</string>
     <string name="dynamic_bar_event_ongoing">Ongoing activities</string>
     <string name="dynamic_bar_event_ongoing_summary">Navigation, deliveries, and other live activities</string>
     <string name="dynamic_bar_event_sports">Sports</string>
@@ -730,10 +713,10 @@
     <!-- Dynamic Bar guide: expanded timer demo labels -->
     <string name="dynamic_bar_demo_running">Running</string>
     <string name="dynamic_bar_demo_add_minute">+1 min</string>
-    <string name="dynamic_bar_guide_chip">Events appear in the status bar for active events like recording, media playback, and timers</string>
+    <string name="dynamic_bar_guide_chip">Active events such as recording, media playback and timers appear as chips in the status bar</string>
     <string name="dynamic_bar_guide_swipe">When multiple events are active, swipe left or right on the chip to cycle through them</string>
-    <string name="dynamic_bar_guide_expand">Tap a chip to expand it into a detailed card with controls and additional info</string>
-    <string name="dynamic_bar_guide_dismiss">Swipe the expanded card away to dismiss it. The event continues in the background</string>
+    <string name="dynamic_bar_guide_expand">Tap a chip to open its detail card</string>
+    <string name="dynamic_bar_guide_dismiss">Swipe the expanded card away to dismiss it. Dismissing the flashlight card turns the flashlight off</string>
     <string name="dynamic_bar_guide_keyguard">The Dynamic Bar chip also appears at the bottom of the lock screen with playback controls and quick actions</string>
     <string name="dynamic_bar_guide_chip_title">Chip appearance</string>
     <string name="dynamic_bar_guide_swipe_title">Swipe between chips</string>
@@ -741,11 +724,11 @@
     <string name="dynamic_bar_guide_dismiss_title">Swipe to dismiss</string>
     <string name="dynamic_bar_guide_keyguard_title">Lock screen chip</string>
     <string name="dynamic_bar_footer_title">About Dynamic Bar</string>
-    <string name="dynamic_bar_footer_body">Dynamic Bar transforms your status bar into an interactive hub. Chips appear and animate based on system events, giving you at-a-glance info without interrupting your workflow.\n\nEach event type has its own accent color and expanded card with quick actions.</string>
+    <string name="dynamic_bar_footer_body">Dynamic Bar shows what is happening as chips in the status bar.\n\nEach event type has its own accent color. Tap a chip to see its details.</string>
 
     <!-- Status bar/Cutout progress ring -->
     <string name="cutout_progress_title">Cutout progress ring</string>
-    <string name="cutout_progress_summary">Show a progress ring around the camera cutout</string>
+    <string name="cutout_progress_summary">Show a progress ring around the camera cutout, or at the top center if there is none</string>
     <string name="cutout_progress_cat_behaviour">Behavior</string>
     <string name="cutout_progress_cat_bg_ring">Background ring</string>
     <string name="cutout_progress_cat_finish">Finish animation</string>
@@ -763,24 +746,24 @@
     <string name="cutout_progress_opacity_title">Ring opacity</string>
     <string name="cutout_progress_opacity_required_summary">Raise Ring opacity in Appearance to use this</string>
     <string name="cutout_progress_stroke_width_title">Stroke width</string>
-    <string name="cutout_progress_ring_gap_title">Ring gap</string>
+    <string name="cutout_progress_ring_gap_title">Gap around cutout</string>
     <string name="cutout_progress_clockwise_title">Clockwise direction</string>
-    <string name="cutout_progress_clockwise_summary">Fill the ring clockwise; disable for counter-clockwise</string>
+    <string name="cutout_progress_clockwise_summary">Turn off to fill the ring counter-clockwise</string>
     <string name="cutout_progress_min_vis_title">Minimum display time</string>
     <string name="cutout_progress_min_vis_summary">Keep the ring visible for a minimum duration so brief downloads don\'t flash</string>
     <string name="cutout_progress_min_vis_ms_title">Minimum duration</string>
-    <string name="cutout_progress_easing_title">Progress easing</string>
+    <string name="cutout_progress_easing_title">Ring fill curve</string>
     <string name="cutout_progress_bg_ring_enabled_title">Show background ring</string>
     <string name="cutout_progress_bg_ring_enabled_summary">Draw a faint full ring behind the progress arc</string>
     <string name="cutout_progress_bg_ring_opacity_title">Background ring opacity</string>
     <string name="cutout_progress_finish_style_title">Finish animation style</string>
     <string name="cutout_progress_finish_hold_title">Hold duration</string>
     <string name="cutout_progress_finish_exit_title">Exit duration</string>
-    <string name="cutout_progress_finish_flash_title">Flash on finish</string>
-    <string name="cutout_progress_finish_flash_summary">Briefly flash the ring with the finish color when complete</string>
-    <string name="cutout_progress_finish_flash_required_summary">Turn on Flash on finish to use this</string>
+    <string name="cutout_progress_finish_flash_title">Use finish flash color</string>
+    <string name="cutout_progress_finish_flash_summary">When off, the ring color brightens instead</string>
+    <string name="cutout_progress_finish_flash_required_summary">Turn on Use finish flash color to use this</string>
     <string name="cutout_progress_pulse_title">Completion pulse</string>
-    <string name="cutout_progress_pulse_summary">Brief brightness pulse before the finish animation</string>
+    <string name="cutout_progress_pulse_summary">Dim the ring briefly before the finish animation</string>
     <string name="cutout_progress_path_mode_title">Pill mode</string>
     <string name="cutout_progress_path_mode_summary">Use a pill-shaped path for elongated cutouts</string>
     <string name="cutout_progress_scale_x_title">Horizontal scale</string>
@@ -793,14 +776,14 @@
     <string name="cutout_progress_percent_bold_title">Bold percentage</string>
     <string name="cutout_progress_percent_position_title">Percentage position</string>
     <string name="cutout_progress_filename_enabled_title">Show filename</string>
-    <string name="cutout_progress_filename_enabled_summary">Display the name of the file being downloaded</string>
+    <string name="cutout_progress_filename_enabled_summary">Show the notification title when only one download is active</string>
     <string name="cutout_progress_filename_size_title">Filename text size</string>
     <string name="cutout_progress_filename_bold_title">Bold filename</string>
     <string name="cutout_progress_filename_position_title">Filename position</string>
     <string name="cutout_progress_filename_max_chars_title">Max filename length</string>
     <string name="cutout_progress_filename_truncate_title">Filename truncation</string>
     <string name="cutout_progress_badge_title">Show download count badge</string>
-    <string name="cutout_progress_badge_summary">Show a badge with the number of active downloads</string>
+    <string name="cutout_progress_badge_summary">Show the number of downloads when two or more are active</string>
     <string name="cutout_progress_badge_size_title">Badge text size</string>
     <string name="cutout_progress_badge_offset_x_title">Badge horizontal offset</string>
     <string name="cutout_progress_badge_offset_y_title">Badge vertical offset</string>
@@ -812,18 +795,18 @@
     <string name="cutout_progress_glow_enabled_summary">Add a halo around the progress ring</string>
     <string name="cutout_progress_glow_radius_title">Glow radius</string>
     <string name="cutout_progress_battery_indicator_title">Battery indicator ring</string>
-    <string name="cutout_progress_battery_indicator_summary">Show battery level as a ring around the cutout when charging or fully charged</string>
+    <string name="cutout_progress_battery_indicator_summary">Show battery level as a ring around the cutout when not charging</string>
     <string name="cutout_progress_charging_ring_title">Charging ring</string>
-    <string name="cutout_progress_charging_ring_summary">Show battery level as a ring around the cutout while charging</string>
+    <string name="cutout_progress_charging_ring_summary">Show battery level as a ring around the cutout while charging or fully charged</string>
     <string name="cutout_progress_charging_pulse_title">Charging pulse</string>
-    <string name="cutout_progress_charging_pulse_summary">Animate a repeating pulse from the center outward while charging</string>
+    <string name="cutout_progress_charging_pulse_summary">Animate the charging ring growing and shrinking from the bottom</string>
     <string name="cutout_progress_music_title">Music ring</string>
-    <string name="cutout_progress_music_summary">Show a visualizer ring tracking media playback progress</string>
+    <string name="cutout_progress_music_summary">Show media playback progress as a ring around the cutout</string>
     <string name="cutout_progress_music_covered_summary">Turn off Battery indicator ring or Charging ring to use this</string>
     <string name="cutout_progress_music_color_mode_title">Color mode</string>
-    <string name="cutout_progress_music_color_mode_album_icon">Album icon color</string>
+    <string name="cutout_progress_music_color_mode_album_icon">Album main color</string>
     <string name="cutout_progress_music_color_mode_accent">System accent</string>
-    <string name="cutout_progress_music_color_mode_album_art">Album art</string>
+    <string name="cutout_progress_music_color_mode_album_art">Album vibrant color</string>
     <string name="cutout_progress_music_color_mode_custom">Custom color</string>
     <string name="cutout_progress_music_custom_color_title">Custom color</string>
     <string name="cutout_progress_music_opacity_title">Ring opacity</string>
@@ -843,7 +826,7 @@
     <string name="qs_single_tone_summary">Hide the notification scrim for a unified quick settings appearance</string>
     <string name="qs_tile_alternate_color_title">Alternate QS tile color</string>
     <string name="qs_tile_alternate_color_summary">Use an alternative background color for QS tiles</string>
-    <string name="qs_brightness_slider_shape_title">Brightness slider shape</string>
+    <string name="qs_brightness_slider_shape_title">Slider shape</string>
     <string name="media_waveform_seekbar_title">Waveform seekbar</string>
     <string name="media_waveform_seekbar_summary">Show an animated waveform effect for media playback progress</string>
 
@@ -890,11 +873,11 @@
 
     <!-- Shade blur -->
     <string name="qs_shade_blur_title">Shade blur</string>
-    <string name="qs_shade_blur_summary">Blur behind quick settings and notifications. Off, the panels are solid. Other blurs stay as they are</string>
+    <string name="qs_shade_blur_summary">Blur behind quick settings and notifications. Off, the panels are solid and Liquid Glass is not used</string>
 
     <!-- Shade layout -->
     <string name="shade_layout_title">Shade layout</string>
-    <string name="shade_layout_quick_pulldown_unavailable">Not available with the split shade layout</string>
+    <string name="shade_layout_quick_pulldown_unavailable">Set Notifications &amp; Quick Settings to Combined (classic) to use this</string>
     <string name="qs_coloros_media_art_fill_title">Fill media card with art</string>
     <string name="qs_coloros_media_art_fill_summary">Show the album art over the whole media card instead of a thumbnail</string>
     <string name="qs_nothing_color_style_title">Nothing color style</string>
@@ -902,15 +885,15 @@
     <string name="qs_nothing_color_style_translucent">Nothing OS 5.0, translucent</string>
     <string name="qs_nothing_color_style_classic">Classic dark</string>
     <string name="quick_settings_layout_columns_rows_title">Columns and rows</string>
-    <string name="quick_settings_layout_columns_rows_summary">Customize QS columns and rows</string>
+    <string name="quick_settings_layout_columns_rows_summary">Set the tile rows and columns. Some panel styles offer rows only.</string>
     <string name="quick_settings_layout_columns_rows_footer_text">QS rows must be equal to or greater than quick QS rows. Use a higher column count for circle or square tile styles.</string>
     <string name="quick_settings_set_in_editor">Set in the Quick Settings editor</string>
     <string name="quick_settings_columns_portrait_title">Columns (portrait)</string>
     <string name="quick_settings_columns_landscape_title">Columns (landscape)</string>
     <string name="quick_settings_rows_portrait_title">Rows (portrait)</string>
     <string name="quick_settings_rows_landscape_title">Rows (landscape)</string>
-    <string name="quick_settings_qqs_rows_portrait_title">Quick QS rows (portrait)</string>
-    <string name="quick_settings_qqs_rows_landscape_title">Quick QS rows (landscape)</string>
+    <string name="quick_settings_qqs_rows_portrait_title">Collapsed Quick Settings rows (portrait)</string>
+    <string name="quick_settings_qqs_rows_landscape_title">Collapsed Quick Settings rows (landscape)</string>
     <string name="quick_settings_tile_shape_title">Tile shape</string>
     <string name="quick_settings_tile_shape_dynamic">Dynamic</string>
     <string name="quick_settings_tile_shape_circle">Circle</string>
@@ -920,19 +903,19 @@
     <string name="quick_settings_tile_haptic_summary">Vibrate when tapping QS tiles</string>
 
     <!-- Quick settings/Brightness slider -->
-    <string name="quick_settings_brightness_slider_category">Brightness slider</string>
-    <string name="quick_settings_show_brightness_slider_title">Brightness slider</string>
+    <string name="quick_settings_brightness_slider_category">Sliders</string>
+    <string name="quick_settings_show_brightness_slider_title">Show sliders</string>
     <string name="quick_settings_show_brightness_slider_never">Never show</string>
     <string name="quick_settings_show_brightness_slider_expanded">Show when expanded</string>
     <string name="quick_settings_show_brightness_slider_always">Always show</string>
-    <string name="quick_settings_slider_unavailable">Show the brightness slider to use this</string>
+    <string name="quick_settings_slider_unavailable">Not available while Show sliders is set to Never show</string>
     <string name="quick_settings_brightness_slider_position_title">Slider position</string>
     <string name="quick_settings_brightness_slider_position_top">Top</string>
     <string name="quick_settings_brightness_slider_position_bottom">Bottom</string>
-    <string name="quick_settings_auto_brightness_icon_title">Auto-brightness icon</string>
-    <string name="quick_settings_auto_brightness_icon_summary">Show adaptive brightness toggle next to the slider</string>
+    <string name="quick_settings_auto_brightness_icon_title">Adaptive brightness button</string>
+    <string name="quick_settings_auto_brightness_icon_summary">Show an adaptive brightness button with the brightness slider</string>
     <string name="quick_settings_brightness_slider_haptic_title">Haptic feedback</string>
-    <string name="quick_settings_brightness_slider_haptic_summary">Vibrate when adjusting brightness with the slider</string>
+    <string name="quick_settings_brightness_slider_haptic_summary">Vibrate when you move the brightness or volume slider</string>
 
     <!-- Quick settings/Animations -->
     <string name="qs_tile_animation_style_title">Tile animation</string>
@@ -952,9 +935,9 @@
     <!-- Quick settings/Header image -->
     <string name="quick_settings_header_image_title">Header image</string>
     <string name="quick_settings_header_image_summary">Select a background image for quick settings</string>
-    <string name="quick_settings_header_image_error">Failed to save header image</string>
+    <string name="quick_settings_header_image_error">Failed to save logo image</string>
     <string name="quick_settings_header_daylight_pack_title">Image collection</string>
-    <string name="quick_settings_header_shadow_title">Header image shadow</string>
+    <string name="quick_settings_header_shadow_title">Header image transparency</string>
     <string name="quick_settings_header_shadow_summary">Improve visibility on bright images</string>
     <string name="quick_settings_header_static_provider_title">Static image</string>
     <string name="quick_settings_header_daylight_provider_title">Image collection</string>
@@ -966,7 +949,7 @@
     <string name="quick_settings_header_pick_summary">Select an image to use as the static header</string>
     <string name="quick_settings_header_file_select_title">Select image</string>
     <string name="quick_settings_header_file_select_summary">Select a custom image or animated GIF</string>
-    <string name="quick_settings_header_needs_gallery">A gallery app is required</string>
+    <string name="quick_settings_header_needs_gallery">An app that can pick images is required</string>
     <string name="qs_header_preview_title">Header preview</string>
     <string name="qs_header_preview_summary">Pinch to zoom and drag to reposition, or use the sliders. Changes apply to Quick Settings immediately.</string>
     <string name="qs_header_preview_empty">Import an image or select a static header from OmniStyle to adjust its crop.</string>
@@ -974,8 +957,7 @@
     <string name="qs_header_preview_horizontal_value">Horizontal position: %1$d%%</string>
     <string name="qs_header_preview_vertical_value">Vertical position: %1$d%%</string>
     <string name="qs_header_preview_reset">Reset</string>
-    <string name="quick_settings_header_offset_title">Header image offset</string>
-    <string name="quick_settings_header_offset_summary">Adjust the header image size</string>
+    <string name="quick_settings_header_offset_title">Header image height</string>
     <string name="quick_settings_header_file_failed">Couldn\'t load the selected image</string>
 
     <!-- Quick settings/Misc -->
@@ -986,9 +968,9 @@
     <string name="quick_settings_secure_lock_screen_title">QS pull on secure lock screen</string>
     <string name="quick_settings_secure_lock_screen_summary">Allow swiping down on the lock screen to open quick settings</string>
     <string name="quick_settings_require_unlock_title">Secure tiles require unlock</string>
-    <string name="quick_settings_require_unlock_summary">The following tiles require the device to be unlocked before interacting with them: Airplane, Battery saver, Bluetooth, Data saver, Hotspot, Internet, NFC, and Rotation lock</string>
+    <string name="quick_settings_require_unlock_summary">Ask to unlock before these tiles work on the lock screen: Airplane mode, Battery saver, Bluetooth, Data saver, Hotspot, Internet, Mobile data, NFC, Rotation lock, Wi-Fi and Work apps</string>
     <string name="quick_settings_require_unlock_unavailable">Set a screen lock to use this</string>
-    <string name="quick_settings_footer_category">Footer</string>
+    <string name="quick_settings_footer_category">Buttons and data usage</string>
     <string name="quick_settings_footer_edit_icon_title">Edit tiles icon</string>
     <string name="quick_settings_footer_show_power_menu_title">Power menu shortcut</string>
     <string name="quick_settings_footer_settings_icon_title">Settings shortcut</string>
@@ -1011,9 +993,9 @@
     <string name="notifications_alert_display_on_title">Alert while display is on</string>
     <string name="notifications_alert_display_on_summary">Play sound and vibration for notifications while the display is on</string>
     <string name="compact_heads_up_notifications_enabled_title">Compact heads-up</string>
-    <string name="compact_heads_up_notifications_enabled_summary">Display notifications in a compact size</string>
-    <string name="notifications_less_boring_heads_up_title">Less boring</string>
-    <string name="notifications_less_boring_heads_up_summary">Show pop-up notifications only for alarms, calls, and messaging apps</string>
+    <string name="compact_heads_up_notifications_enabled_summary">Show pop-up notifications in a compact size even outside full screen</string>
+    <string name="notifications_less_boring_heads_up_title">Phone, messages and clock only</string>
+    <string name="notifications_less_boring_heads_up_summary">Show pop-up notifications only from phone, messaging and clock apps</string>
     <string name="notification_heads_up_timeout_title">Time out</string>
     <string name="notification_heads_up_timeout_summary">Time to display heads up notifications</string>
     <string name="notification_use_app_icons_title">Use app icons in notifications</string>
@@ -1023,7 +1005,7 @@
     <string name="notification_bg_alternate_color_title">Alternate notification background</string>
     <string name="notification_bg_alternate_color_summary">Use an alternate background color for notifications</string>
     <string name="notification_row_transparency_title">Translucent notifications</string>
-    <string name="notification_row_transparency_summary">Use a translucent background for notifications in quick settings</string>
+    <string name="notification_row_transparency_summary">Use a translucent background for notifications in the notification shade</string>
     <string name="notification_row_transparency_lockscreen_title">Translucent lock screen notifications</string>
     <string name="notification_row_transparency_lockscreen_summary">Use a translucent background for notifications on the lock screen</string>
     <string name="notification_bubble_apps_title">Bubble notifications</string>
@@ -1038,14 +1020,13 @@
     <string name="edge_light_title">Edge light</string>
     <string name="edge_light_summary">Light up the screen edges on notifications or when unlocking</string>
     <string name="edge_light_display_mode_title">Display mode</string>
-    <string name="edge_light_trigger_unlock_only_title">Unlock-only edge light triggering</string>
-    <string name="edge_light_trigger_unlock_only_description">When enabled, the edge light will only trigger when the device is unlocked, and not for notifications</string>
+    <string name="edge_light_trigger_unlock_only_title">Only when unlocking</string>
+    <string name="edge_light_trigger_unlock_only_description">Light the edges when you unlock the device, not for notifications</string>
     <string name="edge_light_display_mode_lockscreen">Lockscreen only</string>
     <string name="edge_light_display_mode_unlocked">Unlocked device only</string>
     <string name="edge_light_display_mode_both">Both</string>
     <string name="edge_light_color_mode_title">Color mode</string>
     <string name="edge_light_pulse_count_title">Pulse count</string>
-    <string name="edge_light_pulse_count_summary">Number of pulses for edge light</string>
     <string name="edge_light_stroke_width_title">Stroke width</string>
     <string name="edge_light_stroke_width_summary">Set thickness of edge light bars</string>
     <string name="edge_light_style_title">Render style</string>
@@ -1063,14 +1044,14 @@
     <string name="edge_light_design_corner_out">Corner Out</string>
     <string name="edge_light_design_fire_dance">Fire Dance</string>
     <string name="edge_light_design_side_ripples">Side Ripples</string>
-    <string name="edge_light_design_flat_ripples">Flat Ripples</string>
-    <string name="edge_light_design_flat_bars">Flat Bars</string>
+    <string name="edge_light_design_flat_ripples">Top and Bottom Ripples</string>
+    <string name="edge_light_design_flat_bars">Top and Bottom Bars</string>
     <string name="edge_light_design_side_bars">Side Bars</string>
-    <string name="edge_light_design_flat_streaks">Flat Streaks</string>
+    <string name="edge_light_design_flat_streaks">Top and Bottom Streaks</string>
     <string name="edge_light_design_side_streaks">Side Streaks</string>
     <string name="edge_light_design_side_flutter">Side Flutter</string>
-    <string name="edge_light_design_flat_flutter">Flat Flutter</string>
-    <string name="edge_light_design_flat_waves">Flat Waves</string>
+    <string name="edge_light_design_flat_flutter">Top and Bottom Flutter</string>
+    <string name="edge_light_design_flat_waves">Top and Bottom Waves</string>
     <string name="edge_light_design_side_waves">Side Waves</string>
     <string name="edge_light_design_waves_around">Waves Around</string>
     <string name="edge_light_design_lights_around">Lights Around</string>
@@ -1084,7 +1065,7 @@
     <string name="edge_light_design_dot_particles">Dot Particles</string>
     <string name="edge_light_design_strings_around">Strings Around</string>
     <string name="edge_light_animation_speed_title">Animation speed</string>
-    <string name="edge_light_animation_speed_summary">How fast the edge design moves</string>
+    <string name="edge_light_animation_speed_summary">How fast the design and color effects move</string>
     <string name="edge_light_design_length_title">Design length</string>
     <string name="edge_light_design_length_summary">Length of trails and the reach of particles</string>
     <string name="edge_light_design_size_title">Design size</string>
@@ -1105,7 +1086,7 @@
     <string name="power_menu_lock_screen_secure_title">Show on secure lock screen</string>
     <string name="power_menu_lock_screen_secure_summary">Show the power menu while the device is locked</string>
     <string name="power_menu_actions_screenshot_title">Screenshot</string>
-    <string name="power_menu_actions_onthego_title">On-The-Go mode</string>
+    <string name="power_menu_actions_onthego_title">On-The-Go mode (camera overlay)</string>
     <string name="power_menu_actions_airplane_title">Airplane mode</string>
     <string name="power_menu_actions_lockdown_title">Lockdown</string>
     <string name="power_menu_actions_lockdown_unavailable">Lockdown is unavailable because the lock screen is not secured</string>
@@ -1135,7 +1116,7 @@
     <string name="common_system_badge">SYS</string>
 
     <!-- Miscellaneous/Smart Pixels -->
-    <string name="smart_pixels_warning_text">Smart Pixels is a power-saving feature that can help improve battery life by turning off selected pixels on your display. However, depending on the number of pixels disabled, it may cause unintended side effects, such as unresponsive touchscreen areas, visual artifacts (e.g. dots appearing in screenshots) or other unexpected display-related issues. Use this feature with caution.</string>
+    <string name="smart_pixels_warning_text">With more pixels off, the screen gets darker and a dot pattern can show</string>
     <string name="smart_pixels_title">Smart Pixels</string>
     <string name="smart_pixels_summary">Save battery by disabling a portion of screen pixels</string>
     <string name="smart_pixels_percent">Percentage of pixels to disable</string>
@@ -1143,7 +1124,7 @@
     <!-- Miscellaneous/Spoofing -->
     <string name="spoofing_title">Spoofing hub</string>
     <string name="spoofing_summary">Play Integrity Fix, device identity, and feature spoofing</string>
-    <string name="spoofing_integrity_category">Play Integrity Fix</string>
+    <string name="spoofing_integrity_category">Play Integrity</string>
     <string name="spoofing_identity_category">Device identity</string>
     <string name="spoofing_features_category">Hardware features</string>
     <string name="spoofing_pixel_props_title">Pixel props</string>
@@ -1157,7 +1138,7 @@
     <string name="spoofing_snap_title">Snapchat</string>
     <string name="spoofing_snap_summary">Spoof Snapchat as a Pixel XL to fix possible chat issues</string>
     <string name="spoofing_applying_changes">Applying spoof changes\u2026</string>
-    <string name="spoofing_reset_defaults_title">Reset to defaults</string>
+    <string name="spoofing_reset_defaults_title">Reset configs and targets</string>
     <string name="spoofing_reset_defaults_dialog_title">Reset spoofing settings?</string>
     <string name="spoofing_reset_defaults_dialog_message">This clears the Play Integrity config, security patch override and GameProps config, and restores the default TrickyStore target list. Your keybox is kept. Play Integrity and the patch level are fetched again shortly afterwards. Enable toggles are not changed.</string>
     <string name="spoofing_reset_defaults_confirm">Reset</string>
@@ -1269,7 +1250,7 @@
     <string name="tricky_store_title">TrickyStore</string>
     <string name="tricky_store_summary">Manage keybox and target apps for strong integrity attestation</string>
     <string name="tricky_store_auto_title">Automatic TrickyStore</string>
-    <string name="tricky_store_auto_summary">Turn TrickyStore off with a valid Canary fingerprint and on with any other</string>
+    <string name="tricky_store_auto_summary">When the fingerprint changes or a Canary expires, turn TrickyStore off for a current Canary and on for other valid fingerprints</string>
     <string name="tricky_store_auto_unavailable">Turn on Play Integrity Fix to use this</string>
     <string name="ts_keybox_management">Keybox management</string>
     <string name="ts_no_keybox">No keybox installed</string>
@@ -1400,9 +1381,8 @@
     <string name="wallpaper_dim_level_title">Dim level</string>
     <string name="glass_blur">Glass blur</string>
     <string name="frosted_blur">Frosted blur</string>
-    <string name="wallpaper_dim_level_summary">Configure wallpaper dim level</string>
-    <string name="wallpaper_styles_footer">For wallpaper effects to work properly, set the lock screen and home screen wallpapers separately. Using the same image is fine, but avoid applying it to both at the same time. This is not required when using the \"Both\" option for blur or dimming.</string>
-    <string name="wallpaper_performance_warning">⚠ Performance notice: These effects are resource-intensive and may impact performance on low-end devices. Effects may cause lag, battery drain, or stuttering on older phones.</string>
+    <string name="wallpaper_styles_footer">To apply an effect to only the lock or home screen, set their wallpapers separately, even if the image is the same. Effects set to \"Both\" work either way.</string>
+    <string name="wallpaper_performance_warning">⚠ These effects can cause lag and use more battery, especially on older devices.</string>
     <string name="wallpaper_saturation_title">Saturation level</string>
     <string name="wallpaper_saturation_summary">Boost or reduce color intensity</string>
     <string name="wallpaper_pixelation_size_title">Pixelation size</string>
@@ -1410,18 +1390,18 @@
     <string name="wallpaper_vignette_intensity_title">Vignette intensity</string>
     <string name="wallpaper_vignette_intensity_summary">Darkness of edges</string>
     <string name="wallpaper_posterize_levels_title">Posterize levels</string>
-    <string name="wallpaper_posterize_levels_summary">Color depth reduction</string>
+    <string name="wallpaper_posterize_levels_summary">Fewer levels mean fewer colors</string>
 
     <!-- Wallpaper Glymps -->
     <string name="lock_glymps_title">Wallpaper Glymps</string>
     <string name="lock_glymps_enable_summary">Change the wallpaper each time the screen turns on</string>
     <string name="lock_glymps_wallpaper_target_title">Apply wallpaper to</string>
-    <string name="lock_glymps_source_category">Wallpaper source</string>
+    <string name="lock_glymps_source_category">Wallpapers</string>
     <string name="lock_glymps_source_title">Wallpaper source</string>
     <string name="lock_glymps_custom_urls_title">Manage custom URLs</string>
     <string name="lock_glymps_custom_urls_summary">Add or remove custom wallpaper URLs</string>
     <string name="lock_glymps_folder_title">Local folder</string>
-    <string name="lock_glymps_folder_summary">View folder location and wallpaper count (max 10 wallpapers)</string>
+    <string name="lock_glymps_folder_summary">View the folder location and number of wallpapers</string>
     <string name="lock_glymps_download_category">Download settings</string>
     <string name="lock_glymps_wifi_only_title">Wi-Fi only</string>
     <string name="lock_glymps_wifi_only_summary">Download wallpapers only when connected to Wi-Fi</string>
@@ -1441,16 +1421,14 @@
     <string name="lock_glymps_custom_urls_hint">https://example.com/image1.jpg\nhttps://example.com/image2.png</string>
     <string name="lock_glymps_custom_urls_saved">Custom URLs saved</string>
     <string name="lock_glymps_clear_cache_dialog_title">Clear Cache</string>
-    <string name="lock_glymps_clear_cache_dialog_message">This will delete all cached wallpapers and they will be re-downloaded. Continue?</string>
+    <string name="lock_glymps_clear_cache_dialog_message">This deletes all cached wallpapers. New ones are downloaded when needed. Continue?</string>
     <string name="lock_glymps_clear_cache_confirm">Clear</string>
-    <string name="lock_glymps_cache_cleared">Cache cleared. New wallpapers will be downloaded.</string>
+    <string name="lock_glymps_cache_cleared">Cache cleared</string>
     <string name="lock_glymps_behavior_category">Behavior</string>
     <string name="lock_glymps_change_on_title">Change wallpaper on</string>
-    <string name="lock_glymps_change_on_summary">When to change the wallpaper</string>
     <string name="lock_glymps_timer_interval_title">Timer interval</string>
-    <string name="lock_glymps_timer_interval_summary">How often to change the wallpaper automatically</string>
     <string name="lock_glymps_footer_title">Information</string>
-    <string name="lock_glymps_footer_text">📁 Local folder: /sdcard/Glymps\n\n⚠ Low-end devices may experience slight lag.\n\n🎨 Tip: Use a custom accent in Monet settings for stable colors.</string>
+    <string name="lock_glymps_footer_text">📁 Local folder: /sdcard/Glymps\n\n⚠ Low-end devices may experience slight lag.\n\n🎨 Tip: To keep system colors steady, turn off Use wallpaper colors in Color customization.</string>
     <string name="lock_glymps_preview_title">Wallpaper preview</string>
     <string name="lock_glymps_preview_summary">Current lock screen and home screen wallpapers</string>
     <string name="lock_glymps_lock_screen">Lock screen</string>
@@ -1471,13 +1449,13 @@
     <string name="gradient_elements_category">System elements</string>
     <string name="gradient_colors_category">Gradient colors</string>
     <string name="qs_tile_gradient_title">QS tiles gradient</string>
-    <string name="qs_tile_gradient_summary">Enable gradient backgrounds for QS tiles</string>
+    <string name="qs_tile_gradient_summary">Gradient background on quick settings tiles that are on</string>
     <string name="qs_brightness_slider_gradient_title">QS brightness slider gradient</string>
-    <string name="qs_brightness_slider_gradient_summary">Enable gradient backgrounds for QS brightness slider</string>
+    <string name="qs_brightness_slider_gradient_summary">Gradient on the brightness and volume sliders in quick settings</string>
     <string name="volume_slider_gradient_title">Volume slider gradient</string>
-    <string name="volume_slider_gradient_summary">Enable gradient backgrounds for volume slider</string>
+    <string name="volume_slider_gradient_summary">Gradient on the volume panel sliders</string>
     <string name="custom_gradient_color_mode_title">Gradient color mode</string>
-    <string name="custom_gradient_color_mode_auto">Auto mode</string>
+    <string name="custom_gradient_color_mode_auto">Auto (theme colors)</string>
     <string name="custom_gradient_color_mode_custom">Custom mode</string>
     <string name="custom_gradient_start_color_title">Gradient start color</string>
     <string name="custom_gradient_end_color_title">Gradient end color</string>
@@ -1517,7 +1495,7 @@
     <string name="liquid_glass_refraction_summary">How far the rim of the glass bends what lies behind it</string>
     <string name="liquid_glass_dispersion_title">Dispersion</string>
     <string name="liquid_glass_dispersion_summary">How far the colors split at the rim of the glass</string>
-    <string name="liquid_glass_slider_style_title">Slider colors</string>
+    <string name="liquid_glass_slider_style_title">Quick settings slider colors</string>
     <string name="liquid_glass_slider_style_theme">Theme</string>
     <string name="liquid_glass_slider_style_ios">iOS</string>
     <string name="liquid_glass_shade_category">Shade</string>
@@ -1533,23 +1511,20 @@
     <string name="liquid_glass_qs_frost_title">Tile frost</string>
     <string name="liquid_glass_qs_frost_summary">How white the glass of the tiles and sliders is</string>
     <string name="liquid_glass_qs_dim_title">Background dim</string>
-    <string name="liquid_glass_qs_dim_summary">How dark the shade is behind the glass. Shows the next time it opens</string>
+    <string name="liquid_glass_qs_dim_summary">How dark the shade is behind dark glass. Shows the next time it opens</string>
     <string name="liquid_glass_notif_category">Notifications</string>
     <string name="liquid_glass_notif_blur_title">Pop-up blur</string>
     <string name="liquid_glass_notif_blur_summary">Blur behind a notification that pops up over an app</string>
     <string name="liquid_glass_notif_tint_title">Card tint</string>
     <string name="liquid_glass_notif_tint_summary">Below zero darkens the cards, above zero lightens them</string>
     <string name="liquid_glass_notif_header_size_title">App name size</string>
-    <string name="liquid_glass_notif_header_size_summary">Size of the app name above a notification</string>
     <string name="liquid_glass_notif_header_weight_title">App name weight</string>
-    <string name="liquid_glass_notif_header_weight_summary">How bold the app name is</string>
     <string name="liquid_glass_notif_title_weight_title">Title weight</string>
-    <string name="liquid_glass_notif_title_weight_summary">How bold the title of a notification is</string>
     <string name="liquid_glass_lock_category">Lock screen</string>
     <string name="liquid_glass_lock_blur_title">Lock screen blur</string>
     <string name="liquid_glass_lock_blur_summary">Blur behind the notifications, lock icon and shortcuts</string>
     <string name="blur_edge_title">Edge highlight</string>
-    <string name="blur_edge_summary">A lit rim around glass and blurred surfaces, in place of the rim of the glass</string>
+    <string name="blur_edge_summary">Light the edges of glass and blurred surfaces, replacing the built-in glass rim</string>
     <string name="blur_edge_style_title">Edge style</string>
     <string name="blur_edge_style_frosted">Frosted</string>
     <string name="blur_edge_style_directional">Directional</string>
@@ -1569,15 +1544,15 @@
     <string name="liquid_glass_tab_bars_apps_summary">Turn glass off for an app, or let its content run under the bar</string>
     <string name="liquid_glass_tab_bar_mode_off">Off</string>
     <string name="liquid_glass_tab_bar_mode_glass">Glass</string>
-    <string name="liquid_glass_tab_bar_mode_float">Float</string>
+    <string name="liquid_glass_tab_bar_mode_float">Glass over content</string>
 
     <!-- ColorOS experience -->
     <string name="coloros_experience_title">ColorOS experience</string>
     <string name="coloros_experience_summary">Lights and motion in the ColorOS style</string>
-    <string name="coloros_experience_all_title">Use all ColorOS features</string>
+    <string name="coloros_experience_all_title">Use ColorOS features</string>
     <string name="coloros_experience_all_summary">Turn every part below, the shade and the volume panel on or off at once</string>
     <string name="coloros_experience_media_title">Media lights</string>
-    <string name="coloros_experience_media_summary">Glow, media card light and seek bar light on the island</string>
+    <string name="coloros_experience_media_summary">Glow and artwork light on the Quick Settings media card</string>
     <string name="coloros_experience_shade_summary">ColorOS glass behind the shade and ColorOS notification cards, whatever the Liquid Glass style is</string>
 
     <string name="coloros_experience_mobile_icons_title">Mobile and Wi-Fi icons</string>
@@ -1587,7 +1562,6 @@
 
     <!-- Volume panel style -->
     <string name="volume_panel_style_title">Volume panel style</string>
-    <string name="volume_panel_style_summary">Look of the volume panel</string>
     <string name="volume_panel_style_stock">Stock</string>
     <string name="volume_panel_style_expandable">Expandable</string>
     <string name="volume_panel_style_oneui">One UI</string>
@@ -1736,7 +1710,7 @@
     <string name="about_current_maintainers_title">Current maintainers</string>
     <string name="about_current_maintainers_loading_summary">Fetching current maintainers from OTA</string>
     <string name="about_current_maintainers_empty_title">No active maintainers found</string>
-    <string name="about_current_maintainers_tap_to_view">Tap to view active maintainers</string>
+    <string name="about_current_maintainers_tap_to_view">Search active maintainers by name or device</string>
     <string name="about_current_maintainers_sheet_subtitle">%1$d active maintainers</string>
     <string name="about_current_maintainers_search_hint">Search maintainers or devices…</string>
     <string name="about_current_maintainers_no_results">No maintainers match your search</string>
@@ -1788,7 +1762,7 @@
 
     <!-- Generic actions & labels -->
     <string name="action_enable">Enable</string>
-    <string name="action_apply">Apply</string>
+    <string name="action_apply">Apply widgets</string>
     <string name="action_delete">Delete</string>
     <string name="action_import">Import</string>
     <string name="action_export">Export</string>
@@ -1819,8 +1793,8 @@
     <string name="shake_gestures_enabled_title">Shake gestures</string>
     <string name="shake_gestures_enabled_summary">Shake your device to perform actions</string>
     <string name="shake_gestures_action_title">Shake gesture action</string>
-    <string name="shake_gestures_intensity_title">Shake sensitivity</string>
-    <string name="shake_gestures_intensity_summary">Adjust the sensitivity of shake detection</string>
+    <string name="shake_gestures_intensity_title">Shake strength</string>
+    <string name="shake_gestures_intensity_summary">Higher values need a stronger shake</string>
     <string name="flashlight_on_call_title">Blink flashlight on incoming call</string>
     <string name="flashlight_on_call_disabled">Disabled</string>
     <string name="flashlight_on_call_ringer">When ringing</string>
@@ -1841,22 +1815,16 @@
     <string name="charging_plug_theme_summary">Choose the animation shown when the device is plugged in</string>
     <string name="charging_preview_mode_lock">Lock screen</string>
     <string name="charging_preview_mode_plug">Plug-in</string>
-    <string name="charging_plug_default_hint">The default plug-in animation plays on the lock screen and is not previewed here</string>
+    <string name="charging_plug_default_hint">The default animation plays when you connect a wired charger and has no preview here</string>
     <string name="charging_plug_preview_label">Charging</string>
-    <string name="charging_ripple_opacity_title">Ripple opacity</string>
-    <string name="charging_ripple_opacity_summary">Adjust ripple wave visibility</string>
+    <string name="charging_ripple_opacity_title">Bubble opacity</string>
     <string name="charging_glow_intensity_title">Glow intensity</string>
-    <string name="charging_glow_intensity_summary">Adjust glow and particle brightness</string>
-    <string name="charging_arc_count_title">Number of waves</string>
-    <string name="charging_arc_count_summary">Set how many waves appear</string>
     <string name="charging_appearance_category_title">Appearance</string>
     <string name="charging_color_mode_title">Color mode</string>
     <string name="charging_display_category_title">Display options</string>
     <string name="charging_display_required_summary">Turn on one of the Display options to use this</string>
     <string name="charging_show_on_lockscreen_title">Show on lock screen</string>
-    <string name="charging_show_on_lockscreen_summary">Show animation when the lock screen is visible</string>
     <string name="charging_show_on_aod_title">Show on always-on display</string>
-    <string name="charging_show_on_aod_summary">Show animation in ambient display mode</string>
 
     <!-- Emoji style -->
     <string name="emoji_style_title">Emoji style</string>
@@ -1888,16 +1856,16 @@
     <string name="qs_show_volume_slider_below">Volume slider below brightness slider</string>
     <string name="qs_show_volume_slider_only">Only volume slider</string>
     <string name="qs_show_ringer_mode_title">Ringer mode</string>
-    <string name="qs_show_ringer_mode_summary">Show ringer mode icon with the volume slider</string>
+    <string name="qs_show_ringer_mode_summary">Show the ringer mode control in Quick Settings</string>
     <string name="qs_show_ringer_mode_unavailable">Choose a Slider mode with a volume slider to use this</string>
 
     <!-- Custom power menu style -->
     <string name="global_actions_use_compose_dialog_title">Redesigned power menu</string>
-    <string name="global_actions_use_compose_dialog_summary">Use the new power menu with a customizable, draggable tile layout. Disable to use the classic power menu.</string>
+    <string name="global_actions_use_compose_dialog_summary">Use a power menu with tiles you can drag to rearrange</string>
 
     <!-- Screenshots -->
     <string name="screenshot_clipboard_only_title">Copy to clipboard only</string>
-    <string name="screenshot_clipboard_only_summary">Copy screenshot to clipboard instead of saving in storage</string>
+    <string name="screenshot_clipboard_only_summary">Copy screenshots to the clipboard without saving them to the gallery</string>
     <string name="hide_status_bar_in_screenshot_title">Hide status bar in screenshots</string>
     <string name="hide_status_bar_in_screenshot_summary">Crop the status bar area out of full screenshots</string>
 
@@ -1910,10 +1878,10 @@
     <string name="hide_screen_capture_status_summary">Hide screen capture/record status from apps and allow capturing protected content. Useful but may risk privacy.</string>
 
     <!-- Dynamic island -->
-    <string name="status_bar_dynamic_island_title">Dynamic island</string>
-    <string name="status_bar_dynamic_island_summary">Centered chip that opens into cards</string>
+    <string name="status_bar_dynamic_island_title">Dynamic Island</string>
+    <string name="status_bar_dynamic_island_summary">Ongoing activities in a pill around the camera or at the top center</string>
     <string name="dynamic_island_footer_title">About Dynamic Island</string>
-    <string name="dynamic_island_intro">Turn on Dynamic island and choose the features you want in the centered chip.</string>
+    <string name="dynamic_island_intro">Turn on Dynamic Island and choose the features you want in it.</string>
     <string name="dynamic_island_appearance_summary">Size, position, spacing, background and animation</string>
     <string name="dynamic_island_media_category_title">Media &amp; calls</string>
     <string name="dynamic_island_connectivity_category_title">Connectivity</string>
@@ -1941,7 +1909,7 @@
     <string name="dynamic_island_live_updates_title">Live updates</string>
     <string name="dynamic_island_live_updates_summary">Show apps\u2019 live updates, like timers, navigation and deliveries, in the island</string>
     <string name="dynamic_island_live_scores_title">Live scores</string>
-    <string name="dynamic_island_live_scores_summary">Show live scores for sports in the island for apps that give live score notification.</string>
+    <string name="dynamic_island_live_scores_summary">Show sports scores from apps that send live score notifications</string>
     <string name="dynamic_island_lyrics_title">Dynamic island lyrics</string>
     <string name="dynamic_island_lyrics_summary">Show lyrics for supported apps in a card below the music card in the island</string>
     <string name="dynamic_island_lyrics_unavailable">Turn on Media controls to use this</string>
@@ -1958,7 +1926,7 @@
     <string name="dynamic_island_timer_title">Timer</string>
     <string name="dynamic_island_timer_summary">Show timer countdown in the island</string>
     <string name="dynamic_island_audio_recording_title">Audio recording</string>
-    <string name="dynamic_island_audio_recording_summary">Show the island while an app is recording audio</string>
+    <string name="dynamic_island_audio_recording_summary">Show the controls from a recorder app\'s notification in the island</string>
     <string name="dynamic_island_now_playing_title">Now playing</string>
     <string name="dynamic_island_now_playing_summary">Show the island when a song is recognized by Now Playing</string>
     <string name="dynamic_island_recent_apps_title">Recent apps</string>
@@ -1994,7 +1962,7 @@
 
     <!-- Shade style -->
     <string name="shade_color_style_title">Shade style</string>
-    <string name="shade_color_style_summary">Choose how the notification shade and lock screen bouncer look</string>
+    <string name="shade_color_style_summary">Choose how the notification shade and unlock screen look</string>
     <string name="shade_color_style_aosp">Stock Android colors</string>
     <string name="shade_color_style_glass">Clear, frosted panel that lets your wallpaper show through</string>
     <string name="shade_color_style_tinted">Panel tinted with your accent color, with or without blur</string>
@@ -2099,9 +2067,9 @@
     <string name="clock_preview_username">Username</string>
     <string name="clock_preview_device_name">Device name</string>
     <string name="clock_preview_no_preview">Nothing analog clock (no preview)</string>
-    <string name="app_handle_mode_title">App handle</string>
+    <string name="app_handle_mode_title">Window handle at top of apps</string>
     <string name="app_handle_mode_show">Show</string>
-    <string name="app_handle_mode_transparent">Transparent</string>
+    <string name="app_handle_mode_transparent">Invisible, still tappable</string>
     <string name="app_handle_mode_off">Off</string>
 
     <!-- Cloned apps manager -->

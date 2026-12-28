@@ -27,15 +27,12 @@
     <string name="themes_lock_screen_clock_font_summary">Définir la police de l\'horloge de l\'écran de verrouillage</string>
     <string name="themes_icons_category">Icônes</string>
     <string name="themes_navigation_bar_icons_title">Style de barre de navigation</string>
-    <string name="themes_navigation_bar_icons_summary">Définir le style de la barre de navigation</string>
     <string name="themes_udfps_icon_title">Icône du capteur d\'empreinte digitale</string>
-    <string name="themes_udfps_icon_summary">Définir le style du capteur d\'enpreintes digitales</string>
     <string name="themes_boot_animation_title">Animation de démarrage</string>
     <string name="themes_screen_off_animation_title">Animation d\'extinction d\'écran</string>
     <string name="themes_screen_off_animation_crt">Tube cathodique</string>
     <string name="themes_screen_off_animation_scale">Échelle</string>
     <string name="themes_udfps_animation_title">Animation du lecteur d\'empreintes sous l\'écran</string>
-    <string name="themes_udfps_animation_summary">Définir le style d\'animation du capteur d\'enpreintes digitales</string>
     <!-- Themes/Boot animation preview -->
     <string name="boot_animation_preview_title">Aperçu de l\'animation de démarrage</string>
     <!-- Themes/Monet Engine -->
@@ -131,7 +128,6 @@
     <string name="status_bar_notif_count_title">Nombre de notifications</string>
     <string name="status_bar_notif_count_summary">Afficher le nombre de notifications non lues sur l\'icône de chaque application</string>
     <string name="status_bar_lyric_title">Paroles dans la barre d\'état</string>
-    <string name="status_bar_lyric_summary">Afficher les paroles dans la barre d\'état (nécessite le support de l\'application)</string>
     <!-- Status bar/Clock & date-->
     <string name="status_bar_clock_position_title">Position de l’horloge</string>
     <string name="status_bar_clock_position_right">À droite</string>
@@ -217,7 +213,6 @@
     <string name="quick_settings_header_file_select_summary">Sélectionner une image personnalisée</string>
     <string name="quick_settings_header_needs_gallery">L\'application gallerie est nécessaire!</string>
     <string name="quick_settings_header_offset_title">Décalage de l\'image de l\'en-tête</string>
-    <string name="quick_settings_header_offset_summary">Ajuster la taille de l\'image d\'en-tête</string>
     <!-- Notifications -->
     <string name="notifications_kill_app_button_title">Forcer l\'arrêt de l\'application</string>
     <string name="notifications_kill_app_button_summary">Afficher un bouton pour forcer l\'arrêt d\'une application dans le menu d\'appui long sur une notification</string>

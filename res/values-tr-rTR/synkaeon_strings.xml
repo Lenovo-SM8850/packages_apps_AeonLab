@@ -35,9 +35,7 @@
     <string name="themes_lock_screen_clock_font_summary">Kilit ekranı saat yazı tipi stilini ayarlayın</string>
     <string name="themes_icons_category">Simgeler</string>
     <string name="themes_navigation_bar_icons_title">Gezinti çubuğu simgeleri</string>
-    <string name="themes_navigation_bar_icons_summary">Gezinme çubuğu simge stilini ayarlayın</string>
     <string name="themes_udfps_icon_title">UDFPS simgesi</string>
-    <string name="themes_udfps_icon_summary">UDFPS simge stilini ayarlayın</string>
     <string name="screen_off_animation_title">Ekran kapanma animasyonu</string>
     <string name="screen_off_animation_colorfade">ColorFade</string>
     <string name="screen_off_animation_crt">CRT</string>
@@ -47,7 +45,6 @@
     <string name="screen_off_animation_shutter">Deklanşör</string>
     <string name="screen_off_animation_blackhole">Karadelik</string>
     <string name="themes_udfps_animation_title">Parmak izi animasyonu</string>
-    <string name="themes_udfps_animation_summary">UDFPS animasyon stilini ayarlayın</string>
     <string name="dialog_blur_title">Diyalog ve tost bulanıklığı</string>
     <string name="dialog_blur_summary">Sistem diyalog ve tostlarının arka planlarını bulanıklaştır</string>
     <!-- Themes/Boot animation -->
@@ -163,7 +160,6 @@
     <string name="pulse_capture_mode_amplitude">Ses şiddeti (Dalga Şekli)</string>
     <string name="pulse_show_on_ambient_title">Ortam ekranında göster</string>
     <string name="pulse_show_on_ambient_summary">Görselleştiriciyi sürekli açık ekran ve ortam modunda görüntüleyin. Yalnızca kilit ekranında göstermek için devre dışı bırakın.</string>
-    <string name="pulse_show_on_ambient_disabled_player">Medya oynatıcı arka planı etkinken ortam ekranı için görselleştirici kullanılamaz</string>
     <string name="pulse_height_multiplier_title">Pulse yüksekliği</string>
     <string name="pulse_height_multiplier_summary">Görselleştirme yüksekliğini ayarla</string>
     <!-- Lockscreen Clock Highlight Guide -->
@@ -176,7 +172,6 @@
     <string name="lockscreen_custom_clock_style_highlight_text">Saat stillerini önizlemek için sola veya sağa kaydırın</string>
     <string name="lockscreen_custom_clock_style_info">Özel saat stili, AOSP saat stillerini özel saatlerle değiştirir. Smartspace devre dışı bırakılacaktır. Bunun yerine özel hava durumunu etkinleştirip kullanabilirsiniz.</string>
     <string name="lockscreen_custom_clock_opacity_title">Saat opaklığı</string>
-    <string name="lockscreen_custom_clock_opacity_summary">Özel saat stilinin şeffaflığını ayarla</string>
     <string name="lockscreen_custom_clock_frame_margin_top_title">Üst kenar boşluğu</string>
     <string name="lockscreen_custom_clock_frame_margin_top_summary">Özel saat stilinin yüksekliğini ayarla</string>
     <string name="lockscreen_custom_clock_color_mode_title">Renk modu</string>
@@ -236,10 +231,7 @@
     <string name="lockscreen_widgets_style2">Material Kare</string>
     <string name="lockscreen_widgets_style3">Kare Yarı saydam</string>
     <string name="lockscreen_widgets_style4">Yuvarlatılmış Yarı saydam</string>
-    <string name="lockscreen_widgets_style5">Kare bulanıklığı</string>
-    <string name="lockscreen_widgets_style6">Oval bulanıklık</string>
     <string name="lockscreen_widgets_transparency_title">Yarı saydam stil saydamlığı</string>
-    <string name="lockscreen_widgets_transparency_summary">Yarı saydam stil widget opaklık seviyesi</string>
     <!-- Lockscreen Weather -->
     <!-- Lock screen/Media art -->
     <string name="ls_media_art_title">Medya kapak görüntüsü</string>
@@ -255,7 +247,6 @@
     <string name="ls_media_art_fade_level_title">Medya kapak resmi solma seviyesi</string>
     <string name="ls_media_art_fade_level_summary">Medya kapak resmi solma seviyesini ayarlama</string>
     <string name="ls_media_art_blur_level_title">Medya Resmi Bulanıklık Seviyesi</string>
-    <string name="ls_media_art_blur_level_summary">Bulanıklık Filtresi Uygulandığındaki Bulanıklık Yoğunluğu</string>
     <string name="ls_media_art_pixel_size_title">Medya sanatı piksel boyutu</string>
     <string name="ls_media_art_pixel_size_summary">Kilit ekranında görüntülenen medya resimlerinin piksel boyutunu ayarlayın.</string>
     <!-- AOD Media Settings -->
@@ -284,9 +275,7 @@
     <string name="lockscreen_weather_summary">Geçerli hava durumu güncellemesini görüntüle</string>
     <string name="lockscreen_weather_enabled_info">Hava durumu hizmetinin etkinleştirilmesi gerekir</string>
     <string name="lockscreen_weather_location_title">Konumu göster</string>
-    <string name="lockscreen_weather_location_summary">Mevcut hava durumu konumunu göster</string>
     <string name="lockscreen_weather_text_title">Durumu göster</string>
-    <string name="lockscreen_weather_text_summary">Mevcut hava durumu özetini görüntüle</string>
     <string name="lockscreen_weather_wind_info_title">Rüzgar bilgisi</string>
     <string name="lockscreen_weather_wind_info_summary">Anlık rüzgar hızını ve yönünü göster</string>
     <string name="lockscreen_weather_humidity_info_title">Nem bilgisi</string>
@@ -368,7 +357,6 @@
     <string name="status_bar_notif_count_title">Bildirim sayısı</string>
     <string name="status_bar_notif_count_summary">Her uygulama simgesinde okunmamış bildirim sayısını görüntüleyin</string>
     <string name="status_bar_lyric_title">Durum çubuğunda şarkı sözleri</string>
-    <string name="status_bar_lyric_summary">Durum çubuğunda şarkı sözü göster</string>
     <!-- Status bar/Carrier -->
     <string name="status_bar_carrier_category_title">Operatör etiketi</string>
     <string name="lockscreen_show_carrier_title">Operatör etiketini göster</string>
@@ -451,7 +439,6 @@
     <string name="status_bar_clock_period_separator_title">Nokta ayırıcısı</string>
     <string name="status_bar_clock_period_separator_summary">Saati iki nokta yerine nokta ile göster (10:45 yerine 10.45)</string>
     <string name="status_bar_clock_bold_title">Kalın saat</string>
-    <string name="status_bar_clock_bold_summary">Durum çubuğu saatini kalın yazı ile göster</string>
     <string name="statusbar_clock_chip_title">Saat arka plan çipi</string>
     <string name="solid_accent">Düz vurgu rengi</string>
     <string name="outline">Çerçeve</string>
@@ -467,9 +454,7 @@
     <string name="solid_gradient_void_light">Renk geçişi boşluğu ışığı</string>
     <string name="clock_chip_custom_gradient">Özel renk geçişi</string>
     <string name="clock_chip_gradient_start_color_title">Renk geçişi başlangıç rengi</string>
-    <string name="clock_chip_gradient_start_color_summary">Renk geçişinin başlangıcındaki renk</string>
     <string name="clock_chip_gradient_end_color_title">Renk geçişi bitiş rengi</string>
-    <string name="clock_chip_gradient_end_color_summary">Renk geçişinin bitişindeki renk</string>
     <string name="clock_chip_gradient_angle_title">Renk geçişi açısı</string>
     <string name="clock_chip_gradient_angle_summary">Renk geçişinin yönü (0° = soldan sağa, 90° = yukarıdan aşağıya)</string>
     <string name="clock_chip_gradient_mask_text_title">Saat yazı tipi stili</string>
@@ -835,7 +820,6 @@
     <string name="qs_header_preview_vertical_value">Dikey konum: %1$d%%</string>
     <string name="qs_header_preview_reset">Sıfırla</string>
     <string name="quick_settings_header_offset_title">Başlık resmi konumu</string>
-    <string name="quick_settings_header_offset_summary">Başlık resmi boyutunu ayarla</string>
     <string name="quick_settings_header_file_failed">Seçilen görsel yüklenemedi</string>
     <!-- Quick settings/Misc -->
     <string name="quick_settings_data_usage_title">Veri kullanımı</string>
@@ -899,7 +883,6 @@
     <string name="edge_light_display_mode_both">Her ikisi</string>
     <string name="edge_light_color_mode_title">Renk Modu</string>
     <string name="edge_light_pulse_count_title">Pulse sayısı</string>
-    <string name="edge_light_pulse_count_summary">Kenar ışığı için pulse sayısı</string>
     <string name="edge_light_stroke_width_title">Kontur genişliği</string>
     <string name="edge_light_stroke_width_summary">Kenar ışık çubukları için kalınlık ayarı</string>
     <string name="edge_light_style_title">Render stili</string>
@@ -1228,7 +1211,6 @@
     <string name="wallpaper_dim_level_title">Duvar kağıdı karartma seviyesi</string>
     <string name="glass_blur">Cam bulanıklığı</string>
     <string name="frosted_blur">Buzlu bulanıklık</string>
-    <string name="wallpaper_dim_level_summary">Duvar kağıdı karartma seviyesini yapılandırma</string>
     <string name="wallpaper_styles_footer">Duvar kağıdı stillerinin etkili bir şekilde çalışması için, kullanıcılar kilit ekranı ve ana ekran için duvar kağıtlarını farklı zamanlarda ayarlamalıdır.\nAynı duvar kağıdı kullanılabilir, ancak aynı anda hem kilit ekranına hem de ana ekrana uygulanmamalıdır.\nDuvar kağıdı bulanıklaştırma ve karartma stilleri için İKİ SEÇENEK kullanıldığında bu isteğe bağlıdır.    </string>
     <string name="wallpaper_performance_warning">⚠ Performans bildirimi: Bu etkiler kaynak yoğun bir yapıya sahiptir ve düşük kaliteli cihazlarda performansı etkileyebilir. Etkiler eski telefonlarda gecikme, pil tüketimi veya takılmaya neden olabilir.</string>
     <string name="wallpaper_saturation_title">Doygunluk seviyesi</string>
@@ -1273,9 +1255,7 @@
     <string name="lock_glymps_cache_cleared">Önbellek temizlendi. Yeni duvar kağıtları indirilecek.</string>
     <string name="lock_glymps_behavior_category">Davranış</string>
     <string name="lock_glymps_change_on_title">Duvar kağıdını değiştir</string>
-    <string name="lock_glymps_change_on_summary">Duvar kağıdı ne zaman değiştirilmelidir</string>
     <string name="lock_glymps_timer_interval_title">Zamanlayıcı aralığı</string>
-    <string name="lock_glymps_timer_interval_summary">Duvar kağıdını otomatik olarak ne sıklıkla değiştireceğiniz</string>
     <string name="lock_glymps_footer_title">Bilgi</string>
     <string name="lock_glymps_footer_text">📁 Yerel klasör: /sdcard/Glymps\n\n⚠ Düşük kaliteli cihazlarda hafif gecikme olabilir.\n\n🎨 İpucu: Sabit renkler için Monet ayarlarında özel bir aksan kullanın.</string>
     <string name="lock_glymps_preview_title">Duvar kağıdı önizlemesi</string>
@@ -1346,7 +1326,6 @@
     <string name="coloros_experience_lockscreen_glass_summary">ColorOS tarzında cam kilit simgesi ve kısayollar</string>
     <!-- Volume panel style -->
     <string name="volume_panel_style_title">Ses paneli stili</string>
-    <string name="volume_panel_style_summary">Ses panelinin görünümü</string>
     <string name="volume_panel_style_stock">Stok</string>
     <string name="volume_panel_style_expandable">Genişletilebilir</string>
     <string name="volume_panel_style_oneui">One UI</string>
@@ -1514,30 +1493,6 @@
     <string name="reboot_required_title">Yeniden başlatma gerekiyor</string>
     <string name="action_later">Daha sonra</string>
     <!-- Hardware key actions (shared by buttons, gestures) -->
-    <string name="hardware_keys_action_nothing">Eylem yok</string>
-    <string name="hardware_keys_action_menu">Menüyü aç/kapat</string>
-    <string name="hardware_keys_action_app_switch">Son uygulamalar geçişi</string>
-    <string name="hardware_keys_action_search">Arama asistanı</string>
-    <string name="hardware_keys_action_voice_search">Sesli arama</string>
-    <string name="hardware_keys_action_in_app_search">Uygulama içi arama</string>
-    <string name="hardware_keys_action_launch_camera">Kamerayı başlat</string>
-    <string name="hardware_keys_action_sleep">Ekranı kapat</string>
-    <string name="hardware_keys_action_last_app">Son uygulama</string>
-    <string name="hardware_keys_action_split_screen">Bölünmüş ekran</string>
-    <string name="hardware_keys_action_close_app">Uygulamayı sonlandır</string>
-    <string name="hardware_keys_action_play_pause_music">Müziği oynat/duraklat</string>
-    <string name="hardware_keys_action_torch">El fenerini aç/kapat</string>
-    <string name="hardware_keys_action_screenshot">Ekran görüntüsü al</string>
-    <string name="hardware_keys_action_partial_screenshot">Kısmi ekran görüntüsü al</string>
-    <string name="hardware_keys_action_volume_panel">Ses panelini aç/kapat</string>
-    <string name="hardware_keys_action_clear_all_notifications">Tüm bildirimleri temizle</string>
-    <string name="hardware_keys_action_notifications_panel">Bildirim panelini aç/kapat</string>
-    <string name="hardware_keys_action_expand_qs_panel">Hızlı ayarlar panelini genişlet</string>
-    <string name="hardware_keys_action_ringer_modes">Zil modunu değiştir</string>
-    <string name="hardware_keys_action_power_menu">Güç menüsü</string>
-    <string name="hardware_keys_action_contextual_search">Daire çizerek Ara</string>
-    <string name="hardware_keys_action_silence_call">Gelen aramayı sessize al</string>
-    <string name="hardware_keys_action_launch_app">Uygulamayı aç</string>
     <string name="launch_app_summary"><xliff:g id="app" example="Chrome">%1$s</xliff:g> uygulamasını aç</string>
     <string name="launch_app_shortcut_summary"><xliff:g id="app" example="Chrome">%1$s</xliff:g> uygulamasını aç: <xliff:g id="shortcut" example="New tab">%2$s</xliff:g></string>
     <string name="launch_app_no_selection">Uygulama seçilmedi</string>
@@ -1570,18 +1525,12 @@
     <string name="charging_plug_default_hint">Varsayılan fişe takma animasyonu kilit ekranında oynatılır ve burada önizlenmez</string>
     <string name="charging_plug_preview_label">Şarj oluyor</string>
     <string name="charging_ripple_opacity_title">Dalga opaklığı</string>
-    <string name="charging_ripple_opacity_summary">Dalga efektinin görünürlüğünü ayarlayın</string>
     <string name="charging_glow_intensity_title">Parlama yoğunluğu</string>
-    <string name="charging_glow_intensity_summary">Parlama ve parçacık parlaklığını ayarlayın</string>
-    <string name="charging_arc_count_title">Dalga sayısı</string>
-    <string name="charging_arc_count_summary">Kaç dalga görüneceğini ayarlayın</string>
     <string name="charging_appearance_category_title">Görünüm</string>
     <string name="charging_color_mode_title">Renk modu</string>
     <string name="charging_display_category_title">Görüntüleme seçenekleri</string>
     <string name="charging_show_on_lockscreen_title">Kilit ekranında göster</string>
-    <string name="charging_show_on_lockscreen_summary">Kilit ekranı görünürken animasyonu göster</string>
     <string name="charging_show_on_aod_title">Her zaman açık ekranda göster</string>
-    <string name="charging_show_on_aod_summary">Her zaman açık ekranda animasyonu göster</string>
     <!-- Emoji style -->
     <string name="emoji_style_title">Emoji stili</string>
     <string name="emoji_style_stock">Varsayılan</string>

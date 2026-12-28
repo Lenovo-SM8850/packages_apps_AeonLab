@@ -35,14 +35,11 @@
     <string name="themes_lock_screen_clock_font_summary">Itt állíthatja be a záróképernyő-óra betűtípusát</string>
     <string name="themes_icons_category">Ikonok</string>
     <string name="themes_navigation_bar_icons_title">A Navigációs sáv ikonjai</string>
-    <string name="themes_navigation_bar_icons_summary">Itt állíthatja be a navigációssáv-ikonok stílusát</string>
     <string name="themes_udfps_icon_title">Ujjlenyomat-ikon</string>
-    <string name="themes_udfps_icon_summary">Itt állíthatja be a képernyőbe épített ujjlenyomatszenzor ikonstílusát</string>
     <string name="themes_screen_off_animation_title">Képernyőkikapcsolási animáció</string>
     <string name="themes_screen_off_animation_crt">Képcső</string>
     <string name="themes_screen_off_animation_scale">Összeugrás</string>
     <string name="themes_udfps_animation_title">Ujjlenyomat-animáció</string>
-    <string name="themes_udfps_animation_summary">Itt állíthatja be az ujjlenyomat-animáció stílusát</string>
     <!-- Themes/Boot animation -->
     <string name="themes_boot_animation_title">Bootanimáció</string>
     <string name="boot_animation_applied_error">A bootanimáció nem alkalmazható</string>
@@ -142,7 +139,6 @@
     <string name="pulse_capture_mode_amplitude">Amplitúdó (Hullámforma)</string>
     <string name="pulse_show_on_ambient_title">Megjelenítés a \'Környezeti kijelző\'-n</string>
     <string name="pulse_show_on_ambient_summary">A vizualizáció megjelenítése \'Mindig bekapcsolva\' és \'Környezeti kijelző\' módokban. Csak lezárt képernyőn nem.</string>
-    <string name="pulse_show_on_ambient_disabled_player">A vizualizáció nem érhető el ha a kiterjesztett képernyőn a médialejátszó-háttér van bekapcsolva</string>
     <string name="pulse_height_multiplier_title">A pulzálás magassága</string>
     <string name="pulse_height_multiplier_summary">Beállíthatja a vizualizáció magasságát</string>
     <!-- Lockscreen Clock Highlight Guide -->
@@ -155,7 +151,6 @@
     <string name="lockscreen_custom_clock_style_highlight_text">Csúsztassa balra vagy jobbra az órastílus-előnézetek megtekintéséhez</string>
     <string name="lockscreen_custom_clock_style_info">Az egyéni órastílus az AOSP órastílusokat egyéni órákra cseréli. A Smartspace letiltásra kerül. Helyette egyéni időjárás-előrejelzést engedélyezhet és használhat.</string>
     <string name="lockscreen_custom_clock_opacity_title">Az Óra átlátszósága</string>
-    <string name="lockscreen_custom_clock_opacity_summary">Az egyéni órastílus átlátszóságának beállítása</string>
     <string name="lockscreen_custom_clock_frame_margin_top_title">Felső margó</string>
     <string name="lockscreen_custom_clock_frame_margin_top_summary">Egyéni óramagasságot állíthat be</string>
     <string name="lockscreen_custom_clock_color_mode_title">Színmód</string>
@@ -213,10 +208,7 @@
     <string name="lockscreen_widgets_style2">Material négyzetes</string>
     <string name="lockscreen_widgets_style3">Négyzetes áttetsző</string>
     <string name="lockscreen_widgets_style4">Lekerekített áttetsző</string>
-    <string name="lockscreen_widgets_style5">Négyzetes elmosás</string>
-    <string name="lockscreen_widgets_style6">Lekerekített elmosás</string>
     <string name="lockscreen_widgets_transparency_title">Az áttetsző stílus átlátszóság-erőssége</string>
-    <string name="lockscreen_widgets_transparency_summary">Szabályzhatja az áttetsző stílus átlátszósági szintjét</string>
     <!-- Lockscreen Weather -->
     <!-- Lock screen/Media art -->
     <string name="ls_media_art_title">Albumborító</string>
@@ -232,7 +224,6 @@
     <string name="ls_media_art_fade_level_title">A Médiaborító elhalványítási szintje</string>
     <string name="ls_media_art_fade_level_summary">Egyéni elhalványítási érték megadása</string>
     <string name="ls_media_art_blur_level_title">A Médiaborító elhomályosítási szintje</string>
-    <string name="ls_media_art_blur_level_summary">Az elmosás intenzitása a szűrő alkalmazásakor</string>
     <string name="ls_media_art_pixel_size_title">A médiaborító pixelmérete</string>
     <string name="ls_media_art_pixel_size_summary">Beállíthatja a záróképernyőn megjelenített médiaelemek képpontméretét</string>
     <!-- AOD Media Settings -->
@@ -270,9 +261,7 @@
     <string name="lockscreen_weather_summary">Az aktuális időjárás megjelenítése a záróképernyőn</string>
     <string name="lockscreen_weather_enabled_info">Engedélyezett időjárási szolgáltatás szükséges hozzá</string>
     <string name="lockscreen_weather_location_title">Hely megjelenítése</string>
-    <string name="lockscreen_weather_location_summary">Az aktuális időjárási hely megjelenítése</string>
     <string name="lockscreen_weather_text_title">Időjárási állapot megjelenítése</string>
-    <string name="lockscreen_weather_text_summary">Az aktuális időjárási állapot megjelenítése</string>
     <string name="lockscreen_weather_wind_info_title">Szél-adatok</string>
     <string name="lockscreen_weather_wind_info_summary">Megjeleníti az aktuális szélsebességet és szélirányt</string>
     <string name="lockscreen_weather_humidity_info_title">Páratartalom-adatok</string>
@@ -346,7 +335,6 @@ Beállítás:
     <string name="status_bar_notif_count_title">Értesítés-számláló</string>
     <string name="status_bar_notif_count_summary">A függőben lévő értesítések számának megjelenítése az alkalmazásikonokon</string>
     <string name="status_bar_lyric_title">Dalszöveg az állapotsoron</string>
-    <string name="status_bar_lyric_summary">Megjelenik a dalszöveg az állapotsoron</string>
     <!-- Status bar/Carrier -->
     <string name="status_bar_carrier_category_title">Szolgáltatói felirat</string>
     <string name="lockscreen_show_carrier_title">Szolgáltatónév megjelenítése</string>
@@ -429,7 +417,6 @@ Beállítás:
     <string name="status_bar_clock_period_separator_title">Elválasztójel</string>
     <string name="status_bar_clock_period_separator_summary">Az időpontot kettőspont helyett ponttal jelzi (09:28 helyett 09.28)</string>
     <string name="status_bar_clock_bold_title">Vastagbetűs óra</string>
-    <string name="status_bar_clock_bold_summary">Állapotsori óra megjelenítése félkövér betűtípussal</string>
     <string name="statusbar_clock_chip_title">Óraszámlap háttérrel</string>
     <string name="solid_accent">Egyszínű kiemelés</string>
     <string name="outline">Körvonal</string>
@@ -445,9 +432,7 @@ Beállítás:
     <string name="solid_gradient_void_light">Világos üres színátmenet</string>
     <string name="clock_chip_custom_gradient">Egyéni színátmenet</string>
     <string name="clock_chip_gradient_start_color_title">A színátmenet kezdeti színe</string>
-    <string name="clock_chip_gradient_start_color_summary">Milyen szín legyen a színátmenet elején</string>
     <string name="clock_chip_gradient_end_color_title">A színátmenet befejező színe</string>
-    <string name="clock_chip_gradient_end_color_summary">Milyen szín legyen a színátmenet végén</string>
     <string name="clock_chip_gradient_angle_title">A színátmenet dőlésszöge</string>
     <string name="clock_chip_gradient_angle_summary">A színátmenet iránya (0° = balról jobbra, 90° = fentről lefelé)</string>
     <string name="clock_chip_gradient_mask_text_title">Az Óra betűstílusa</string>
@@ -751,7 +736,6 @@ Beállítás:
     <string name="quick_settings_header_file_select_summary">Egyéni kép vagy animált GIF kiválasztása</string>
     <string name="quick_settings_header_needs_gallery">Galériaalkalmazás szükséges</string>
     <string name="quick_settings_header_offset_title">Fejléckép-elhelyezés</string>
-    <string name="quick_settings_header_offset_summary">A fejléckép méretének beállítása</string>
     <!-- Quick settings/Misc -->
     <string name="quick_settings_data_usage_title">Adathasználat</string>
     <string name="quick_settings_data_usage_summary">Adathasználat megjelenítése a gyorsbeállítások láblécében</string>
@@ -810,7 +794,6 @@ Beállítás:
     <string name="edge_light_summary">A képernyő széleinek megvilágítása értesítési pulzáláskor</string>
     <string name="edge_light_color_mode_title">Színmód</string>
     <string name="edge_light_pulse_count_title">A pulzálás száma</string>
-    <string name="edge_light_pulse_count_summary">Az élvilágítás villanásainak száma</string>
     <string name="edge_light_stroke_width_title">A körvonal szélessége</string>
     <string name="edge_light_stroke_width_summary">Az oldalvilágítási sávok vastagságának beállítása</string>
     <string name="edge_light_style_title">A fények stílusa</string>
@@ -1058,7 +1041,6 @@ Beállítás:
     <string name="wallpaper_dim_level_title">Sötétítés szintje</string>
     <string name="glass_blur">Üvegszerű elmosás</string>
     <string name="frosted_blur">Fagyásos elmosás</string>
-    <string name="wallpaper_dim_level_summary">Beállíthatja a halványítás erősségét</string>
     <string name="wallpaper_styles_footer">A háttérképstílusok megfelelő működéséhez külön állítsa be a záróképernyő és a kezdőképernyő háttérképét. Használhatja ugyanazt a képet, de ne alkalmazza egyszerre mindkettőre. Az elmosási vagy sötétítési stílusok „Mindkettő” beállításánál ez nem szükséges.</string>
     <string name="wallpaper_performance_warning">⚠ Teljesítményre vonatkozó figyelmeztetés: ezek a hatások erőforrás-igényesek, és gyengébb eszközökön ronthatják a teljesítményt. Régebbi telefonokon akadozást, nagyobb energiafogyasztást vagy megtorpanást okozhatnak.</string>
     <string name="wallpaper_saturation_title">Telítettségi szint</string>
@@ -1089,9 +1071,7 @@ Beállítás:
     <string name="lock_glymps_clear_cache_summary">Az összes gyorsítótárazott háttérkép eltávolítása</string>
     <string name="lock_glymps_behavior_category">Viselkedés</string>
     <string name="lock_glymps_change_on_title">Háttérkép módosításának időpontja</string>
-    <string name="lock_glymps_change_on_summary">Mikor változzon meg a háttérkép</string>
     <string name="lock_glymps_timer_interval_title">Időzítő időköze</string>
-    <string name="lock_glymps_timer_interval_summary">A háttérkép automatikus módosításának gyakorisága</string>
     <string name="lock_glymps_footer_title">Információ</string>
     <string name="lock_glymps_footer_text">📁 Mappa elérése: /sdcard/Glymps\n\n⚠️ Ócska készülékeken némi laggolás lehetséges!\n\n🎨 Tipp: Használjon Egyéni kiemelést a Monet-beállításokban a stabil színekhez.</string>
     <string name="lock_glymps_preview_title">Háttérkép előnézete</string>
@@ -1184,26 +1164,6 @@ Beállítás:
     <string name="reboot_required_title">Újraindítás szükséges</string>
     <string name="action_later">Később</string>
     <!-- Hardware key actions (shared by buttons, gestures) -->
-    <string name="hardware_keys_action_nothing">Nincs művelet</string>
-    <string name="hardware_keys_action_menu">Menünyitás/zárás</string>
-    <string name="hardware_keys_action_app_switch">Legutóbbi alkalmazások</string>
-    <string name="hardware_keys_action_search">Keresőasszisztens</string>
-    <string name="hardware_keys_action_voice_search">Hangalapú keresés</string>
-    <string name="hardware_keys_action_in_app_search">Alkalmazáson belüli keresés</string>
-    <string name="hardware_keys_action_launch_camera">Kameraindítás</string>
-    <string name="hardware_keys_action_sleep">Képernyő-kikapcsolás</string>
-    <string name="hardware_keys_action_last_app">Legutóbbi alkalmazás</string>
-    <string name="hardware_keys_action_split_screen">Osztott képernyő</string>
-    <string name="hardware_keys_action_close_app">Az alkalmazás kilövése</string>
-    <string name="hardware_keys_action_play_pause_music">Zene lejátszása/szüneteltetése</string>
-    <string name="hardware_keys_action_torch">Zseblámpa be- és kikapcsolása</string>
-    <string name="hardware_keys_action_screenshot">Képernyőkép-készítés</string>
-    <string name="hardware_keys_action_partial_screenshot">Részleges képernyőmentés készítése</string>
-    <string name="hardware_keys_action_volume_panel">Hangerőszabályzó-kapcsoló</string>
-    <string name="hardware_keys_action_clear_all_notifications">Minden értesítés törlése</string>
-    <string name="hardware_keys_action_notifications_panel">Értesítési panel be- és kikapcsolása</string>
-    <string name="hardware_keys_action_expand_qs_panel">Gyorsbeállítások kibontása</string>
-    <string name="hardware_keys_action_ringer_modes">Csengésmód-változtatás</string>
     <!-- Gestures -->
     <string name="three_fingers_swipe_title">Háromujjas húzás</string>
     <string name="shake_gestures_enabled_title">Rázási mozdulatok</string>
@@ -1225,16 +1185,10 @@ Beállítás:
     <string name="charging_animation_summary">Vizuális hatások megjelenítése töltéskor a záróképernyőn vagy az AOD-n</string>
     <string name="charging_animation_style_title">Az effekt típusa</string>
     <string name="charging_ripple_opacity_title">A fodrok átlátszósága</string>
-    <string name="charging_ripple_opacity_summary">A hullámeffektus láthatóságának beállítása</string>
     <string name="charging_glow_intensity_title">A ragyogás erőssége</string>
-    <string name="charging_glow_intensity_summary">A ragyogás és a részecskék fényerejének beállítása</string>
-    <string name="charging_arc_count_title">A hullámok száma</string>
-    <string name="charging_arc_count_summary">Állítsa be hány hullám látszódjon</string>
     <string name="charging_appearance_category_title">Megjelenés</string>
     <string name="charging_color_mode_title">Színmód</string>
     <string name="charging_display_category_title">Megjelenítési beállítások</string>
-    <string name="charging_show_on_lockscreen_summary">Animáció megjelenítése látható záróképernyőnél</string>
-    <string name="charging_show_on_aod_summary">Animáció megjelenítése környezeti kijelző módban</string>
     <!-- Emoji style -->
     <string name="emoji_style_title">Az Emoji stílusa</string>
     <string name="emoji_style_stock">Gyári</string>

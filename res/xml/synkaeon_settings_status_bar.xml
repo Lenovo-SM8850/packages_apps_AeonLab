@@ -74,8 +74,7 @@
         <!-- Signal icons -->
         <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="signal_icons"
-            android:title="@string/theme_customization_signal_icon_title"
-            android:summary="@string/theme_customization_signal_icon_summary">
+            android:title="@string/theme_customization_signal_icon_title">
             <intent
                 android:targetPackage="com.crdroid.themestore"
                 android:targetClass="com.crdroid.themestore.signal.SignalIconsActivity" />
@@ -84,8 +83,7 @@
         <!-- Wi-Fi icons -->
         <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="wifi_icons"
-            android:title="@string/theme_customization_wifi_icon_title"
-            android:summary="@string/theme_customization_wifi_icon_summary">
+            android:title="@string/theme_customization_wifi_icon_title">
             <intent
                 android:targetPackage="com.crdroid.themestore"
                 android:targetClass="com.crdroid.themestore.wifi.WifiIconsActivity" />

@@ -35,14 +35,11 @@
     <string name="themes_lock_screen_clock_font_summary">Ange teckensnitt för låsskärmsklockan</string>
     <string name="themes_icons_category">Ikoner</string>
     <string name="themes_navigation_bar_icons_title">Ikoner i navigeringsfältet</string>
-    <string name="themes_navigation_bar_icons_summary">Ange stil för navigeringsfältets ikoner</string>
     <string name="themes_udfps_icon_title">UDFPS-ikon</string>
-    <string name="themes_udfps_icon_summary">Ange stil för UDFPS-ikonen</string>
     <string name="themes_screen_off_animation_title">Animering när skärmen stängs av</string>
     <string name="themes_screen_off_animation_crt">CRT</string>
     <string name="themes_screen_off_animation_scale">Skalning</string>
     <string name="themes_udfps_animation_title">UDFPS-animering</string>
-    <string name="themes_udfps_animation_summary">Ange animationsstil för UDFPS</string>
     <!-- Themes/Boot animation -->
     <string name="themes_boot_animation_title">Startanimering</string>
     <string name="boot_animation_applied_error">Det gick inte att använda startanimeringen</string>
@@ -141,7 +138,6 @@
     <string name="pulse_capture_mode_amplitude">Amplitud (vågform)</string>
     <string name="pulse_show_on_ambient_title">Visa på inaktiv skärm</string>
     <string name="pulse_show_on_ambient_summary">Visa visualiseringen på skärmen som alltid är på och i omgivningsläget. Inaktivera för att endast visa den på låsskärmen.</string>
-    <string name="pulse_show_on_ambient_disabled_player">Visualiseringen är inte tillgänglig på den inaktiva skärmen när mediespelarens bakgrund är aktiverad</string>
     <string name="pulse_height_multiplier_title">Pulshöjd</string>
     <string name="pulse_height_multiplier_summary">Justera visualiseringshöjden</string>
     <!-- Lockscreen Clock Highlight Guide -->
@@ -157,7 +153,6 @@
     <string name="lockscreen_custom_clock_style_highlight_text">Svep åt vänster eller höger för att förhandsgranska klockstilar</string>
     <string name="lockscreen_custom_clock_style_info">Den anpassade klockstilen ersätter AOSP:s klockstilar med anpassade klockor. Smartspace inaktiveras. Du kan aktivera och använda anpassat väder i stället.</string>
     <string name="lockscreen_custom_clock_opacity_title">Klockans opacitet</string>
-    <string name="lockscreen_custom_clock_opacity_summary">Justera den anpassade klockstilens genomskinlighet</string>
     <string name="lockscreen_custom_clock_frame_margin_top_title">Övre marginal</string>
     <string name="lockscreen_custom_clock_frame_margin_top_summary">Justera höjden på den anpassade klockstilen</string>
     <string name="lockscreen_custom_clock_color_mode_title">Färgläge</string>
@@ -215,10 +210,7 @@
     <string name="lockscreen_widgets_style2">Materialfyrkant</string>
     <string name="lockscreen_widgets_style3">Fyrkantig, genomskinlig</string>
     <string name="lockscreen_widgets_style4">Rundad genomskinlig</string>
-    <string name="lockscreen_widgets_style5">Fyrkantig oskärpa</string>
-    <string name="lockscreen_widgets_style6">Rundad oskärpa</string>
     <string name="lockscreen_widgets_transparency_title">Transparens för halvgenomskinlig stil</string>
-    <string name="lockscreen_widgets_transparency_summary">Konfigurera opacitetsnivån för widgetar med genomskinlig stil</string>
     <!-- Lockscreen Weather -->
     <!-- Lock screen/Media art -->
     <string name="ls_media_art_title">Medieomslag</string>
@@ -234,7 +226,6 @@
     <string name="ls_media_art_fade_level_title">Tonningsnivå för omslagsbild</string>
     <string name="ls_media_art_fade_level_summary">Ange toningsnivån för medieomslag</string>
     <string name="ls_media_art_blur_level_title">Oskärpenivå för omslagsbild</string>
-    <string name="ls_media_art_blur_level_summary">Oskärpeintensitet när oskärpefiltret används</string>
     <string name="ls_media_art_pixel_size_title">Pixelstorlek för mediebild</string>
     <string name="ls_media_art_pixel_size_summary">Justera pixelstorleken för mediebilder som visas på låsskärmen</string>
     <!-- AOD Media Settings -->
@@ -272,9 +263,7 @@
     <string name="lockscreen_weather_summary">Visa aktuellt väder på låsskärmen</string>
     <string name="lockscreen_weather_enabled_info">Kräver att en vädertjänst är aktiverad</string>
     <string name="lockscreen_weather_location_title">Visa plats</string>
-    <string name="lockscreen_weather_location_summary">Visa den aktuella väderplatsen</string>
     <string name="lockscreen_weather_text_title">Visa väderförhållanden</string>
-    <string name="lockscreen_weather_text_summary">Visa aktuella väderförhållanden</string>
     <string name="lockscreen_weather_wind_info_title">Vindinformation</string>
     <string name="lockscreen_weather_wind_info_summary">Visa aktuell vindhastighet och riktning</string>
     <string name="lockscreen_weather_humidity_info_title">Luftfuktighet</string>
@@ -345,7 +334,6 @@
     <string name="status_bar_notif_count_title">Antal aviseringar</string>
     <string name="status_bar_notif_count_summary">Visa antalet väntande aviseringar på varje appikon</string>
     <string name="status_bar_lyric_title">Låttext i statusfältet</string>
-    <string name="status_bar_lyric_summary">Visa låttexter i statusfältet</string>
     <!-- Status bar/Carrier -->
     <string name="status_bar_carrier_category_title">Operatörsnamn</string>
     <string name="lockscreen_show_carrier_title">Visa operatörsetikett</string>
@@ -440,9 +428,7 @@
     <string name="solid_gradient_void_light">Ljus tom övertoning</string>
     <string name="clock_chip_custom_gradient">Anpassad övertoning</string>
     <string name="clock_chip_gradient_start_color_title">Övertoningens startfärg</string>
-    <string name="clock_chip_gradient_start_color_summary">Färg i början av övertoningen</string>
     <string name="clock_chip_gradient_end_color_title">Övertoningens slutfärg</string>
-    <string name="clock_chip_gradient_end_color_summary">Färg i slutet av övertoningen</string>
     <string name="clock_chip_gradient_angle_title">Övertoningsvinkel</string>
     <string name="clock_chip_gradient_angle_summary">Övertoningens riktning (0° = vänster till höger, 90° = uppifrån och ned)</string>
     <string name="clock_chip_gradient_mask_text_title">Klocktextens stil</string>
@@ -744,7 +730,6 @@
     <string name="quick_settings_header_file_select_summary">Välj en anpassad bild eller animerad GIF</string>
     <string name="quick_settings_header_needs_gallery">En galleriapp krävs</string>
     <string name="quick_settings_header_offset_title">Rubrikbildens förskjutning</string>
-    <string name="quick_settings_header_offset_summary">Justera rubrikbildens storlek</string>
     <!-- Quick settings/Misc -->
     <string name="quick_settings_data_usage_title">Dataanvändning</string>
     <string name="quick_settings_data_usage_summary">Visa dataanvändning i snabbinställningarnas sidfot</string>
@@ -801,7 +786,6 @@
     <string name="edge_light_summary">Lys upp skärmens kanter vid aviseringspuls</string>
     <string name="edge_light_color_mode_title">Färgläge</string>
     <string name="edge_light_pulse_count_title">Antal pulser</string>
-    <string name="edge_light_pulse_count_summary">Antal pulser för kantljuset</string>
     <string name="edge_light_stroke_width_title">Linjebredd</string>
     <string name="edge_light_stroke_width_summary">Ange tjockleken på kantljusets staplar</string>
     <string name="edge_light_style_title">Renderingsstil</string>
@@ -1038,7 +1022,6 @@
     <string name="wallpaper_dim_level_title">Nedtoningsnivå</string>
     <string name="glass_blur">Glasoskärpa</string>
     <string name="frosted_blur">Frostad oskärpa</string>
-    <string name="wallpaper_dim_level_summary">Konfigurera bakgrundsbildens nedtoningsnivå</string>
     <string name="wallpaper_styles_footer">För att bakgrundsbildsstilarna ska fungera effektivt bör du ange olika bakgrundsbilder för låsskärmen och startskärmen. Du kan använda samma bild, men undvik att tillämpa den på båda samtidigt. Detta krävs inte när alternativet \"Båda\" används för oskärpe- eller nedtoningsstilar.</string>
     <string name="wallpaper_performance_warning">⚠ Prestandavarning: De här effekterna är resurskrävande och kan påverka prestandan på enklare enheter. På äldre telefoner kan effekterna orsaka fördröjningar, högre batteriförbrukning eller hackig visning.</string>
     <string name="wallpaper_saturation_title">Mättnadsnivå</string>
@@ -1069,9 +1052,7 @@
     <string name="lock_glymps_clear_cache_summary">Ta bort alla cachelagrade bakgrundsbilder</string>
     <string name="lock_glymps_behavior_category">Beteende</string>
     <string name="lock_glymps_change_on_title">Ändra bakgrundsbild vid</string>
-    <string name="lock_glymps_change_on_summary">När bakgrundsbilden ska ändras</string>
     <string name="lock_glymps_timer_interval_title">Timerintervall</string>
-    <string name="lock_glymps_timer_interval_summary">Hur ofta bakgrundsbilden ska bytas automatiskt</string>
     <string name="lock_glymps_footer_title">Information</string>
     <string name="lock_glymps_footer_text">📁 Lokal mapp: /sdcard/Glymps\n\n⚠ Enheter i instegssegmentet kan bli något långsammare.\n\n🎨 Tips: Använd en anpassad accentfärg i Monet-inställningarna för enhetliga färger.</string>
     <string name="lock_glymps_preview_title">Förhandsgranskning av bakgrundsbild</string>
@@ -1165,26 +1146,6 @@
     <string name="reboot_required_title">Omstart krävs</string>
     <string name="action_later">Senare</string>
     <!-- Hardware key actions (shared by buttons, gestures) -->
-    <string name="hardware_keys_action_nothing">Ingen åtgärd</string>
-    <string name="hardware_keys_action_menu">Öppna/stäng menyn</string>
-    <string name="hardware_keys_action_app_switch">Senaste apparna</string>
-    <string name="hardware_keys_action_search">Sökassistent</string>
-    <string name="hardware_keys_action_voice_search">Röstsökning</string>
-    <string name="hardware_keys_action_in_app_search">Sökning i app</string>
-    <string name="hardware_keys_action_launch_camera">Starta kameran</string>
-    <string name="hardware_keys_action_sleep">Stäng av skärmen</string>
-    <string name="hardware_keys_action_last_app">Senaste app</string>
-    <string name="hardware_keys_action_split_screen">Delad skärm</string>
-    <string name="hardware_keys_action_close_app">Tvångsavsluta appen</string>
-    <string name="hardware_keys_action_play_pause_music">Spela upp/pausa musik</string>
-    <string name="hardware_keys_action_torch">Slå på eller av ficklampan</string>
-    <string name="hardware_keys_action_screenshot">Ta skärmdump</string>
-    <string name="hardware_keys_action_partial_screenshot">Ta en delskärmdump</string>
-    <string name="hardware_keys_action_volume_panel">Visa eller dölj volympanelen</string>
-    <string name="hardware_keys_action_clear_all_notifications">Rensa alla aviseringar</string>
-    <string name="hardware_keys_action_notifications_panel">Visa eller dölj aviseringspanelen</string>
-    <string name="hardware_keys_action_expand_qs_panel">Utöka snabbinställningarna</string>
-    <string name="hardware_keys_action_ringer_modes">Ändra ringsignalsläge</string>
     <!-- Gestures -->
     <string name="three_fingers_swipe_title">Svep med tre fingrar</string>
     <string name="shake_gestures_enabled_title">Skakgester</string>
@@ -1206,16 +1167,10 @@
     <string name="charging_animation_summary">Visa visuella effekter under laddning på låsskärmen eller alltid på-skärmen</string>
     <string name="charging_animation_style_title">Effekttyp</string>
     <string name="charging_ripple_opacity_title">Krusningens opacitet</string>
-    <string name="charging_ripple_opacity_summary">Justera ringvågens synlighet</string>
     <string name="charging_glow_intensity_title">Glödintensitet</string>
-    <string name="charging_glow_intensity_summary">Justera glödens och partiklarnas ljusstyrka</string>
-    <string name="charging_arc_count_title">Antal vågor</string>
-    <string name="charging_arc_count_summary">Ange hur många vågor som ska visas</string>
     <string name="charging_appearance_category_title">Utseende</string>
     <string name="charging_color_mode_title">Färgläge</string>
     <string name="charging_display_category_title">Visningsalternativ</string>
-    <string name="charging_show_on_lockscreen_summary">Visa animeringen när låsskärmen är synlig</string>
-    <string name="charging_show_on_aod_summary">Visa animeringen på den inaktiva skärmen</string>
     <!-- Emoji style -->
     <string name="emoji_style_title">Emoji-stil</string>
     <string name="emoji_style_stock">Standard</string>

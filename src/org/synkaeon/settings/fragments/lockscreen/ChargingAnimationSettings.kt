@@ -460,14 +460,14 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
             (hasAmbientDisplay(requireContext()) && readInt(KEY_ON_AOD, 1) == 1)
         if (shown == stylingEnabled) return
         stylingEnabled = shown
-        fun update(pref: Preference?, summary: String) {
+        fun update(pref: Preference?, summary: String?) {
             pref?.isEnabled = shown
             pref?.summary =
                 if (shown) summary else getString(R.string.charging_display_required_summary)
         }
         update(animationStylePref, "%s")
-        update(rippleOpacityPref, getString(R.string.charging_ripple_opacity_summary))
-        update(glowIntensityPref, getString(R.string.charging_glow_intensity_summary))
+        update(rippleOpacityPref, null)
+        update(glowIntensityPref, null)
         update(findPreference(KEY_COLOR_MODE), "%s")
     }
 

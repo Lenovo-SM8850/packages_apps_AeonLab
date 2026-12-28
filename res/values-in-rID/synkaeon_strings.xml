@@ -35,9 +35,7 @@
     <string name="themes_lock_screen_clock_font_summary">Atur gaya font jam layar kunci</string>
     <string name="themes_icons_category">Ikon</string>
     <string name="themes_navigation_bar_icons_title">Ikon bilah navigasi</string>
-    <string name="themes_navigation_bar_icons_summary">Atur gaya ikon bilah navigasi</string>
     <string name="themes_udfps_icon_title">Ikon Sidik Jari Dalam Layar</string>
-    <string name="themes_udfps_icon_summary">Setel gaya ikon Sidik Jari Dalam Layar</string>
     <string name="screen_off_animation_title">Animasi layar mati</string>
     <string name="screen_off_animation_colorfade">Warna Pudar</string>
     <string name="screen_off_animation_crt">CRT</string>
@@ -46,7 +44,6 @@
     <string name="screen_off_animation_desaturate">Desaturasi</string>
     <string name="screen_off_animation_shutter">Jepret</string>
     <string name="themes_udfps_animation_title">Animasi Sidik Jari</string>
-    <string name="themes_udfps_animation_summary">Setel gaya animasi Sidik Jari Dalam Layar</string>
     <!-- Themes/Boot animation -->
     <string name="themes_boot_animation_title">Animasi boot</string>
     <string name="boot_animation_applied_error">Animasi boot gagal diterapkan</string>
@@ -150,7 +147,6 @@
     <string name="pulse_capture_mode_amplitude">Amplitudo (Bentuk Gelombang)</string>
     <string name="pulse_show_on_ambient_title">Tampilkan di tampilan ambient</string>
     <string name="pulse_show_on_ambient_summary">Visualisasi tampilan pada mode always-on display dan ambient. Nonaktifkan untuk hanya menampilkan di layar kunci.</string>
-    <string name="pulse_show_on_ambient_disabled_player">Visualizer tidak tersedia untuk tampilan latar belakang saat pemutar media diaktifkan</string>
     <string name="pulse_height_multiplier_title">Tinggi denyut</string>
     <string name="pulse_height_multiplier_summary">Sesuaikan tinggi visualisasi</string>
     <!-- Lockscreen Clock Highlight Guide -->
@@ -163,7 +159,6 @@
     <string name="lockscreen_custom_clock_style_highlight_text">Geser ke kiri atau kanan untuk melihat pratinjau gaya jam</string>
     <string name="lockscreen_custom_clock_style_info">Gaya jam kustom menggantikan gaya jam AOSP dengan jam kustom. Ruang pintar akan dinonaktifkan. Anda dapat mengaktifkan dan menggunakan cuaca kustom sebagai gantinya.</string>
     <string name="lockscreen_custom_clock_opacity_title">Transparansi jam</string>
-    <string name="lockscreen_custom_clock_opacity_summary">Sesuaikan transparansi gaya jam kustom</string>
     <string name="lockscreen_custom_clock_frame_margin_top_title">Margin atas</string>
     <string name="lockscreen_custom_clock_frame_margin_top_summary">Sesuaikan ketinggian gaya jam kustom</string>
     <string name="lockscreen_custom_clock_color_mode_title">Mode warna</string>
@@ -221,10 +216,7 @@
     <string name="lockscreen_widgets_style2">Material Persegi</string>
     <string name="lockscreen_widgets_style3">Persegi Transparan</string>
     <string name="lockscreen_widgets_style4">Bundar Transparan</string>
-    <string name="lockscreen_widgets_style5">Persegi blur</string>
-    <string name="lockscreen_widgets_style6">Bulat blur</string>
     <string name="lockscreen_widgets_transparency_title">Transparansi bergaya tembus cahaya</string>
-    <string name="lockscreen_widgets_transparency_summary">Konfigurasikan tingkat opasitas widget gaya tembus cahaya</string>
     <!-- Lockscreen Weather -->
     <!-- Lock screen/Media art -->
     <string name="ls_media_art_title">Sampul album media</string>
@@ -240,7 +232,6 @@
     <string name="ls_media_art_fade_level_title">Tingkat pudar sampul seni</string>
     <string name="ls_media_art_fade_level_summary">Atur tingkat pudar untuk sampul media</string>
     <string name="ls_media_art_blur_level_title">Tingkat blur sampul seni</string>
-    <string name="ls_media_art_blur_level_summary">Intensitas blur saat filter blur diterapkan</string>
     <string name="ls_media_art_pixel_size_title">Ukuran piksel seni media</string>
     <string name="ls_media_art_pixel_size_summary">Sesuaikan ukuran piksel untuk gambar media yang ditampilkan di layar kunci</string>
     <!-- AOD Media Settings -->
@@ -269,9 +260,7 @@
     <string name="lockscreen_weather_summary">Tampilkan cuaca terkini di layar kunci</string>
     <string name="lockscreen_weather_enabled_info">Membutuhkan layanan cuaca untuk diaktifkan</string>
     <string name="lockscreen_weather_location_title">Tampilkan lokasi</string>
-    <string name="lockscreen_weather_location_summary">Tampilkan cuaca saat ini menurut lokasi</string>
     <string name="lockscreen_weather_text_title">Tampilkan kondisi</string>
-    <string name="lockscreen_weather_text_summary">Tampilkan keadaan saat ini menurut lokasi</string>
     <string name="lockscreen_weather_wind_info_title">Info angin</string>
     <string name="lockscreen_weather_wind_info_summary">Menampilkan kecepatan dan arah angin terkini</string>
     <string name="lockscreen_weather_humidity_info_title">Info kelembapan</string>
@@ -346,7 +335,6 @@
     <string name="status_bar_notif_count_title">Jumlah notifikasi</string>
     <string name="status_bar_notif_count_summary">Tampilkan jumlah notifikasi yang tertunda pada setiap ikon aplikasi</string>
     <string name="status_bar_lyric_title">Lirik bilah status</string>
-    <string name="status_bar_lyric_summary">Tampilkan lirik di bilah status</string>
     <!-- Status bar/Carrier -->
     <string name="status_bar_carrier_category_title">Label operator</string>
     <string name="lockscreen_show_carrier_title">Tampilkan label operator</string>
@@ -429,7 +417,6 @@
     <string name="status_bar_clock_period_separator_title">Pemisah periode</string>
     <string name="status_bar_clock_period_separator_summary">Tampilkan waktu menggunakan tanda titik, bukan tanda titik dua (10.45, bukan 10:45)</string>
     <string name="status_bar_clock_bold_title">Tebalkan jam</string>
-    <string name="status_bar_clock_bold_summary">Tampilkan jam pada bilah status dengan teks tebal</string>
     <string name="statusbar_clock_chip_title">Chip latar belakang jam</string>
     <string name="solid_accent">Aksen solid</string>
     <string name="outline">Garis luar</string>
@@ -445,9 +432,7 @@
     <string name="solid_gradient_void_light">Gradasi void terang</string>
     <string name="clock_chip_custom_gradient">Gradien kustom</string>
     <string name="clock_chip_gradient_start_color_title">Warna awal gradien</string>
-    <string name="clock_chip_gradient_start_color_summary">Warna di awal gradien</string>
     <string name="clock_chip_gradient_end_color_title">Warna akhir gradien</string>
-    <string name="clock_chip_gradient_end_color_summary">Warna di akhir gradien</string>
     <string name="clock_chip_gradient_angle_title">Sudut gradien</string>
     <string name="clock_chip_gradient_angle_summary">Arah gradasi (0° = kiri ke kanan, 90° = atas ke bawah)</string>
     <string name="clock_chip_gradient_mask_text_title">Gaya teks jam</string>
@@ -761,7 +746,6 @@
     <string name="quick_settings_header_file_select_summary">Pilih gambar kustom atau GIF animasi</string>
     <string name="quick_settings_header_needs_gallery">Diperlukan aplikasi galeri</string>
     <string name="quick_settings_header_offset_title">Offset gambar header</string>
-    <string name="quick_settings_header_offset_summary">Sesuaikan ukuran gambar header</string>
     <string name="quick_settings_header_file_failed">Tidak dapat memuat foto terpilih</string>
     <!-- Quick settings/Misc -->
     <string name="quick_settings_data_usage_title">Penggunaan data</string>
@@ -821,7 +805,6 @@
     <string name="edge_light_summary">Menerangi tepi layar saat ada notifikasi baru</string>
     <string name="edge_light_color_mode_title">Mode warna</string>
     <string name="edge_light_pulse_count_title">Hitungan detakan</string>
-    <string name="edge_light_pulse_count_summary">Berapa kali detakan untuk cahaya tepi</string>
     <string name="edge_light_stroke_width_title">Tebal garis</string>
     <string name="edge_light_stroke_width_summary">Atur ketebalan bilah cahaya tepi</string>
     <string name="edge_light_style_title">Gaya render</string>
@@ -1063,7 +1046,6 @@
     <string name="wallpaper_dim_level_title">Tingkat redup</string>
     <string name="glass_blur">Blur kaca</string>
     <string name="frosted_blur">Blur beku</string>
-    <string name="wallpaper_dim_level_summary">Konfigurasikan tingkat redup wallpaper</string>
     <string name="wallpaper_styles_footer">Agar gaya wallpaper berfungsi efektif, atur wallpaper layar kunci dan layar beranda secara terpisah. Menggunakan gambar yang sama tidak masalah, tetapi hindari menerapkannya ke keduanya secara bersamaan. Ini tidak diperlukan saat menggunakan opsi \"Keduanya\" untuk gaya buram atau redup.</string>
     <string name="wallpaper_performance_warning">⚠ Pemberitahuan kinerja: Efek ini membutuhkan banyak sumber daya dan dapat memengaruhi kinerja pada perangkat kelas bawah. Efek ini dapat menyebabkan lag, boros baterai, atau tersendat pada ponsel lama.</string>
     <string name="wallpaper_saturation_title">Tingkat saturasi</string>
@@ -1108,9 +1090,7 @@
     <string name="lock_glymps_cache_cleared">Cache telah dibersihkan. Wallpaper baru akan diunduh.</string>
     <string name="lock_glymps_behavior_category">Perilaku</string>
     <string name="lock_glymps_change_on_title">Ubah wallpaper pada</string>
-    <string name="lock_glymps_change_on_summary">Kapan waktu yang tepat untuk mengganti wallpaper</string>
     <string name="lock_glymps_timer_interval_title">Interval pengatur waktu</string>
-    <string name="lock_glymps_timer_interval_summary">Seberapa sering wallpaper diubah secara otomatis</string>
     <string name="lock_glymps_footer_title">Informasi</string>
     <string name="lock_glymps_footer_text">📁 Folder lokal: /sdcard/Glymps\n\n⚠ Perangkat kelas bawah mungkin mengalami sedikit lag.\n\n🎨 Tip: Gunakan aksen khusus di setelan Monet untuk warna yang stabil.</string>
     <string name="lock_glymps_preview_title">Pratinjau wallpaper</string>
@@ -1224,26 +1204,6 @@
     <string name="reboot_required_title">Mulai ulang diperlukan</string>
     <string name="action_later">Nanti</string>
     <!-- Hardware key actions (shared by buttons, gestures) -->
-    <string name="hardware_keys_action_nothing">Tidak ada tindakan</string>
-    <string name="hardware_keys_action_menu">Buka/Tutup menu</string>
-    <string name="hardware_keys_action_app_switch">Aplikasi baru-baru ini</string>
-    <string name="hardware_keys_action_search">Asisten pencarian</string>
-    <string name="hardware_keys_action_voice_search">Pencarian suara</string>
-    <string name="hardware_keys_action_in_app_search">Penelusuran dalam aplikasi</string>
-    <string name="hardware_keys_action_launch_camera">Membuka kamera</string>
-    <string name="hardware_keys_action_sleep">Matikan layar</string>
-    <string name="hardware_keys_action_last_app">Aplikasi terakhir</string>
-    <string name="hardware_keys_action_split_screen">Layar terpisah</string>
-    <string name="hardware_keys_action_close_app">Matikan aplikasi</string>
-    <string name="hardware_keys_action_play_pause_music">Putar/jeda musik</string>
-    <string name="hardware_keys_action_torch">Tombol senter</string>
-    <string name="hardware_keys_action_screenshot">Ambil tangkapan layar</string>
-    <string name="hardware_keys_action_partial_screenshot">Ambil tangkapan layar sebagian</string>
-    <string name="hardware_keys_action_volume_panel">Tombol alihkan Panel Volume</string>
-    <string name="hardware_keys_action_clear_all_notifications">Hapus semua notifikasi</string>
-    <string name="hardware_keys_action_notifications_panel">Tombol panel notifikasi</string>
-    <string name="hardware_keys_action_expand_qs_panel">Perluas setelan cepat</string>
-    <string name="hardware_keys_action_ringer_modes">Ubah mode dering</string>
     <!-- Gestures -->
     <string name="three_fingers_swipe_title">Gesekan tiga jari</string>
     <string name="shake_gestures_enabled_title">Gestur Goyang</string>
@@ -1265,18 +1225,12 @@
     <string name="charging_animation_summary">Tampilkan efek visual saat mengisi daya di layar kunci atau Always On Display</string>
     <string name="charging_animation_style_title">Jenis efek</string>
     <string name="charging_ripple_opacity_title">Opasitas riak</string>
-    <string name="charging_ripple_opacity_summary">Sesuaikan visibilitas gelombang riak</string>
     <string name="charging_glow_intensity_title">Intensitas cahaya</string>
-    <string name="charging_glow_intensity_summary">Sesuaikan kecerahan cahaya dan partikel</string>
-    <string name="charging_arc_count_title">Jumlah gelombang</string>
-    <string name="charging_arc_count_summary">Atur berapa banyak gelombang yang muncul</string>
     <string name="charging_appearance_category_title">Penampilan</string>
     <string name="charging_color_mode_title">Mode warna</string>
     <string name="charging_display_category_title">Opsi tampilan</string>
     <string name="charging_show_on_lockscreen_title">Tampilkan di layar kunci</string>
-    <string name="charging_show_on_lockscreen_summary">Tampilkan animasi saat layar kunci terlihat</string>
     <string name="charging_show_on_aod_title">Tampilkan di Always On Display</string>
-    <string name="charging_show_on_aod_summary">Tampilkan animasi dalam mode tampilan ambient</string>
     <!-- Emoji style -->
     <string name="emoji_style_title">Gaya emoji</string>
     <string name="emoji_style_stock">Bawaan</string>

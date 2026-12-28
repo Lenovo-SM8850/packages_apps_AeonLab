@@ -126,7 +126,6 @@
         <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
             android:key="lock_screen_custom_clock_opacity"
             android:title="@string/lockscreen_custom_clock_opacity_title"
-            android:summary="@string/lockscreen_custom_clock_opacity_summary"
             android:defaultValue="100"
             android:max="100"
             settings:min="10"

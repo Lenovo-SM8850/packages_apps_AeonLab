@@ -35,9 +35,7 @@
     <string name="themes_lock_screen_clock_font_summary">تعيين نمط خط ساعة شاشة القفل</string>
     <string name="themes_icons_category">الأيقونات</string>
     <string name="themes_navigation_bar_icons_title">أيقونات شريط التنقل</string>
-    <string name="themes_navigation_bar_icons_summary">تعيين نمط أيقونات شريط التنقل</string>
     <string name="themes_udfps_icon_title">أيقونة بصمة الإصبع تحت الشاشة</string>
-    <string name="themes_udfps_icon_summary">تعيين نمط أيقونة بصمة الإصبع تحت الشاشة</string>
     <string name="screen_off_animation_title">مؤثر إغلاق الشاشة</string>
     <string name="screen_off_animation_colorfade">ColorFade</string>
     <string name="screen_off_animation_crt">تأثير CRT</string>
@@ -47,7 +45,6 @@
     <string name="screen_off_animation_shutter">مصراع</string>
     <string name="screen_off_animation_blackhole">الثقب الأسود</string>
     <string name="themes_udfps_animation_title">رسوم UDFPS المتحركة</string>
-    <string name="themes_udfps_animation_summary">تعيين نمط حركة بصمة الإصبع تحت الشاشة</string>
     <string name="dialog_blur_title">ضبابية مربعات الحوار والتنبيهات المنبثقة</string>
     <string name="dialog_blur_summary">ضبابية خلفية مربعات حوار النظام والتنبيهات المنبثقة</string>
     <!-- Themes/Boot animation -->
@@ -160,7 +157,6 @@
     <string name="pulse_capture_mode_amplitude">السعة (الشكل الموجي)</string>
     <string name="pulse_show_on_ambient_title">الإظهار على الشاشة المحيطة</string>
     <string name="pulse_show_on_ambient_summary">عرض المؤثر المرئي على الشاشة الدائمة التشغيل وفي الوضع المحيط. عطّله للعرض على شاشة القفل فقط.</string>
-    <string name="pulse_show_on_ambient_disabled_player">المؤثر المرئي غير متاح على الشاشة المحيطة عند تفعيل خلفية مشغل الوسائط</string>
     <string name="pulse_height_multiplier_title">ارتفاع Pulse</string>
     <string name="pulse_height_multiplier_summary">ضبط ارتفاع المؤثر المرئي</string>
     <!-- Lockscreen Clock Highlight Guide -->
@@ -173,7 +169,6 @@
     <string name="lockscreen_custom_clock_style_highlight_text">اسحب يمينًا أو يسارًا لمعاينة أنماط الساعة</string>
     <string name="lockscreen_custom_clock_style_info">يستبدل نمط الساعة المخصص ساعات AOSP بساعات مخصصة. سيتم تعطيل Smartspace. يمكنك تفعيل الطقس المخصص واستخدامه بدلًا منه.</string>
     <string name="lockscreen_custom_clock_opacity_title">شفافية الساعة</string>
-    <string name="lockscreen_custom_clock_opacity_summary">ضبط شفافية نمط الساعة المخصص</string>
     <string name="lockscreen_custom_clock_frame_margin_top_title">الهامش العلوي</string>
     <string name="lockscreen_custom_clock_frame_margin_top_summary">ضبط ارتفاع نمط الساعة المخصص</string>
     <string name="lockscreen_custom_clock_color_mode_title">وضع اللون</string>
@@ -233,10 +228,7 @@
     <string name="lockscreen_widgets_style2">Material مربع</string>
     <string name="lockscreen_widgets_style3">مربع شبه شفاف</string>
     <string name="lockscreen_widgets_style4">مستدير شبه شفاف</string>
-    <string name="lockscreen_widgets_style5">مربع مموّه</string>
-    <string name="lockscreen_widgets_style6">مستدير مموّه</string>
     <string name="lockscreen_widgets_transparency_title">شفافية النمط شبه الشفاف</string>
-    <string name="lockscreen_widgets_transparency_summary">ضبط مستوى شفافية الأدوات ذات النمط شبه الشفاف</string>
     <!-- Lockscreen Weather -->
     <!-- Lock screen/Media art -->
     <string name="ls_media_art_title">غلاف الوسائط</string>
@@ -252,7 +244,6 @@
     <string name="ls_media_art_fade_level_title">مستوى تلاشي الغلاف</string>
     <string name="ls_media_art_fade_level_summary">تعيين مستوى تلاشي غلاف الوسائط</string>
     <string name="ls_media_art_blur_level_title">مستوى تمويه الغلاف</string>
-    <string name="ls_media_art_blur_level_summary">شدة التمويه عند تطبيق مرشح التمويه</string>
     <string name="ls_media_art_pixel_size_title">حجم بكسلات غلاف الوسائط</string>
     <string name="ls_media_art_pixel_size_summary">ضبط حجم البكسلات لغلاف الوسائط المعروض على شاشة القفل</string>
     <!-- AOD Media Settings -->
@@ -281,9 +272,7 @@
     <string name="lockscreen_weather_summary">عرض الطقس الحالي على شاشة القفل</string>
     <string name="lockscreen_weather_enabled_info">يتطلب تفعيل خدمة طقس</string>
     <string name="lockscreen_weather_location_title">إظهار الموقع</string>
-    <string name="lockscreen_weather_location_summary">عرض موقع الطقس الحالي</string>
     <string name="lockscreen_weather_text_title">إظهار الحالة</string>
-    <string name="lockscreen_weather_text_summary">عرض حالة الطقس الحالية</string>
     <string name="lockscreen_weather_wind_info_title">معلومات الرياح</string>
     <string name="lockscreen_weather_wind_info_summary">عرض سرعة الرياح واتجاهها حاليًا</string>
     <string name="lockscreen_weather_humidity_info_title">معلومات الرطوبة</string>
@@ -359,7 +348,6 @@
     <string name="status_bar_notif_count_title">عدد الإشعارات</string>
     <string name="status_bar_notif_count_summary">عرض عدد الإشعارات المعلقة على أيقونة كل تطبيق</string>
     <string name="status_bar_lyric_title">كلمات الأغنية في شريط الحالة</string>
-    <string name="status_bar_lyric_summary">إظهار كلمات الأغنية في شريط الحالة</string>
     <!-- Status bar/Carrier -->
     <string name="status_bar_carrier_category_title">اسم مشغل الشبكة</string>
     <string name="lockscreen_show_carrier_title">إظهار اسم شركة الاتصالات</string>
@@ -442,7 +430,6 @@
     <string name="status_bar_clock_period_separator_title">فاصل النقطة</string>
     <string name="status_bar_clock_period_separator_summary">عرض الوقت بنقطة بدلاً من النقطتين (10.45 بدلاً من 10:45)</string>
     <string name="status_bar_clock_bold_title">ساعة بخط عريض</string>
-    <string name="status_bar_clock_bold_summary">عرض ساعة شريط الحالة بخط عريض</string>
     <string name="statusbar_clock_chip_title">شريحة خلفية الساعة</string>
     <string name="solid_accent">لون تمييز مصمت</string>
     <string name="outline">حد خارجي</string>
@@ -458,9 +445,7 @@
     <string name="solid_gradient_void_light">تدرج مجوف فاتح</string>
     <string name="clock_chip_custom_gradient">تدرج مخصص</string>
     <string name="clock_chip_gradient_start_color_title">لون بداية التدرج</string>
-    <string name="clock_chip_gradient_start_color_summary">اللون عند بداية التدرج</string>
     <string name="clock_chip_gradient_end_color_title">لون نهاية التدرج</string>
-    <string name="clock_chip_gradient_end_color_summary">اللون عند نهاية التدرج</string>
     <string name="clock_chip_gradient_angle_title">زاوية التدرج</string>
     <string name="clock_chip_gradient_angle_summary">اتجاه التدرج (0° = من اليسار إلى اليمين، 90° = من الأعلى إلى الأسفل)</string>
     <string name="clock_chip_gradient_mask_text_title">نمط نص الساعة</string>
@@ -826,7 +811,6 @@
     <string name="qs_header_preview_vertical_value">الموضع الرأسي: %1$d%%</string>
     <string name="qs_header_preview_reset">إعادة ضبط</string>
     <string name="quick_settings_header_offset_title">إزاحة صورة الترويسة</string>
-    <string name="quick_settings_header_offset_summary">ضبط حجم صورة الرأس</string>
     <string name="quick_settings_header_file_failed">تعذّر تحميل الصورة المحددة</string>
     <!-- Quick settings/Misc -->
     <string name="quick_settings_data_usage_title">استخدام البيانات</string>
@@ -890,7 +874,6 @@
     <string name="edge_light_display_mode_both">كلاهما</string>
     <string name="edge_light_color_mode_title">وضع اللون</string>
     <string name="edge_light_pulse_count_title">عدد النبضات</string>
-    <string name="edge_light_pulse_count_summary">عدد نبضات إضاءة الحواف</string>
     <string name="edge_light_stroke_width_title">سُمك الخط</string>
     <string name="edge_light_stroke_width_summary">تعيين سُمك أشرطة إضاءة الحواف</string>
     <string name="edge_light_style_title">نمط الرسم</string>
@@ -1203,7 +1186,6 @@
     <string name="wallpaper_dim_level_title">مستوى التعتيم</string>
     <string name="glass_blur">تمويه زجاجي</string>
     <string name="frosted_blur">تمويه ضبابي</string>
-    <string name="wallpaper_dim_level_summary">ضبط مستوى تعتيم الخلفية</string>
     <string name="wallpaper_styles_footer">لكي تعمل أنماط الخلفية بفاعلية، عيّن خلفية شاشة القفل وخلفية الشاشة الرئيسية بشكل منفصل. يمكن استخدام الصورة نفسها، لكن تجنب تطبيقها على كلتيهما في الوقت نفسه. لا يلزم ذلك عند استخدام خيار «كلاهما» لأنماط التمويه أو التعتيم.</string>
     <string name="wallpaper_performance_warning">⚠ تنبيه الأداء: هذه التأثيرات كثيفة الاستهلاك للموارد وقد تؤثر في أداء الأجهزة منخفضة المواصفات. قد تسبب التأثيرات بطئًا أو استنزافًا للبطارية أو تقطعًا على الهواتف الأقدم.</string>
     <string name="wallpaper_saturation_title">مستوى التشبع</string>
@@ -1248,9 +1230,7 @@
     <string name="lock_glymps_cache_cleared">تم محو الذاكرة المؤقتة. سيتم تنزيل خلفيات جديدة.</string>
     <string name="lock_glymps_behavior_category">السلوك</string>
     <string name="lock_glymps_change_on_title">تغيير الخلفية عند</string>
-    <string name="lock_glymps_change_on_summary">متى يتم تغيير الخلفية</string>
     <string name="lock_glymps_timer_interval_title">فاصل المؤقت</string>
-    <string name="lock_glymps_timer_interval_summary">مدى تكرار تغيير الخلفية تلقائيًا</string>
     <string name="lock_glymps_footer_title">معلومات</string>
     <string name="lock_glymps_footer_text">📁 المجلد المحلي: /sdcard/Glymps\n\n⚠ قد تلاحظ الأجهزة منخفضة المواصفات بعض البطء.\n\n🎨 نصيحة: استخدم لون تمييز مخصصًا في إعدادات Monet للحصول على ألوان مستقرة.</string>
     <string name="lock_glymps_preview_title">معاينة الخلفية</string>
@@ -1321,7 +1301,6 @@
     <string name="coloros_experience_lockscreen_glass_summary">أيقونة القفل الزجاجية والاختصارات بأسلوب ColorOS</string>
     <!-- Volume panel style -->
     <string name="volume_panel_style_title">نمط لوحة مستوى الصوت</string>
-    <string name="volume_panel_style_summary">مظهر لوحة مستوى الصوت</string>
     <string name="volume_panel_style_stock">الأصلي</string>
     <string name="volume_panel_style_expandable">قابلة للتوسيع</string>
     <string name="volume_panel_style_oneui">One UI</string>
@@ -1493,30 +1472,6 @@
     <string name="reboot_required_title">إعادة التشغيل مطلوبة</string>
     <string name="action_later">لاحقًا</string>
     <!-- Hardware key actions (shared by buttons, gestures) -->
-    <string name="hardware_keys_action_nothing">بلا إجراء</string>
-    <string name="hardware_keys_action_menu">فتح/إغلاق القائمة</string>
-    <string name="hardware_keys_action_app_switch">التطبيقات الأخيرة</string>
-    <string name="hardware_keys_action_search">مساعد البحث</string>
-    <string name="hardware_keys_action_voice_search">البحث الصوتي</string>
-    <string name="hardware_keys_action_in_app_search">البحث في التطبيق</string>
-    <string name="hardware_keys_action_launch_camera">تشغيل الكاميرا</string>
-    <string name="hardware_keys_action_sleep">إغلاق الشاشة</string>
-    <string name="hardware_keys_action_last_app">آخر تطبيق</string>
-    <string name="hardware_keys_action_split_screen">تقسيم الشاشة</string>
-    <string name="hardware_keys_action_close_app">إنهاء التطبيق</string>
-    <string name="hardware_keys_action_play_pause_music">تشغيل/إيقاف الموسيقى مؤقتًا</string>
-    <string name="hardware_keys_action_torch">تبديل المصباح</string>
-    <string name="hardware_keys_action_screenshot">التقاط لقطة شاشة</string>
-    <string name="hardware_keys_action_partial_screenshot">التقاط لقطة شاشة جزئية</string>
-    <string name="hardware_keys_action_volume_panel">تبديل لوحة الصوت</string>
-    <string name="hardware_keys_action_clear_all_notifications">مسح كافة الإشعارات</string>
-    <string name="hardware_keys_action_notifications_panel">تبديل لوحة الإشعارات</string>
-    <string name="hardware_keys_action_expand_qs_panel">توسيع الإعدادات السريعة</string>
-    <string name="hardware_keys_action_ringer_modes">تغيير وضع الرنين</string>
-    <string name="hardware_keys_action_power_menu">قائمة الطاقة</string>
-    <string name="hardware_keys_action_contextual_search">الدائرة للبحث</string>
-    <string name="hardware_keys_action_silence_call">كتم صوت المكالمة الواردة</string>
-    <string name="hardware_keys_action_launch_app">فتح تطبيق</string>
     <string name="launch_app_summary">فتح <xliff:g id="app" example="Chrome">%1$s</xliff:g></string>
     <string name="launch_app_shortcut_summary">فتح <xliff:g id="app" example="Chrome">%1$s</xliff:g>: <xliff:g id="shortcut" example="New tab">%2$s</xliff:g></string>
     <string name="launch_app_no_selection">لم يتم اختيار تطبيق</string>
@@ -1549,18 +1504,12 @@
     <string name="charging_plug_default_hint">تُعرض حركة التوصيل الافتراضية على شاشة القفل ولا تتم معاينتها هنا</string>
     <string name="charging_plug_preview_label">قيد الشحن</string>
     <string name="charging_ripple_opacity_title">شفافية التموج</string>
-    <string name="charging_ripple_opacity_summary">ضبط وضوح موجة التموج</string>
     <string name="charging_glow_intensity_title">شدة التوهج</string>
-    <string name="charging_glow_intensity_summary">ضبط سطوع التوهج والجسيمات</string>
-    <string name="charging_arc_count_title">عدد الموجات</string>
-    <string name="charging_arc_count_summary">تعيين عدد الموجات الظاهرة</string>
     <string name="charging_appearance_category_title">المظهر</string>
     <string name="charging_color_mode_title">وضع اللون</string>
     <string name="charging_display_category_title">خيارات العرض</string>
     <string name="charging_show_on_lockscreen_title">العرض على شاشة القفل</string>
-    <string name="charging_show_on_lockscreen_summary">إظهار الحركة عندما تكون شاشة القفل ظاهرة</string>
     <string name="charging_show_on_aod_title">العرض على الشاشة الدائمة التشغيل</string>
-    <string name="charging_show_on_aod_summary">إظهار الحركة في وضع الشاشة المحيطة</string>
     <!-- Emoji style -->
     <string name="emoji_style_title">نمط الرموز التعبيرية</string>
     <string name="emoji_style_stock">افتراضي</string>

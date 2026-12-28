@@ -150,7 +150,6 @@
         <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
             android:key="liquid_glass_notif_header_size"
             android:title="@string/liquid_glass_notif_header_size_title"
-            android:summary="@string/liquid_glass_notif_header_size_summary"
             android:max="130"
             settings:min="80"
             settings:interval="5"
@@ -160,7 +159,6 @@
         <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
             android:key="liquid_glass_notif_header_weight"
             android:title="@string/liquid_glass_notif_header_weight_title"
-            android:summary="@string/liquid_glass_notif_header_weight_summary"
             android:max="900"
             settings:min="300"
             settings:interval="50"
@@ -169,7 +167,6 @@
         <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
             android:key="liquid_glass_notif_title_weight"
             android:title="@string/liquid_glass_notif_title_weight_title"
-            android:summary="@string/liquid_glass_notif_title_weight_summary"
             android:max="900"
             settings:min="300"
             settings:interval="50"

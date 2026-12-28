@@ -35,9 +35,7 @@
     <string name="themes_lock_screen_clock_font_summary">Встановити стиль шрифту годинника на екрані блокування</string>
     <string name="themes_icons_category">Іконки</string>
     <string name="themes_navigation_bar_icons_title">Навігаційна панель</string>
-    <string name="themes_navigation_bar_icons_summary">Встановити стиль значка панелі навігації</string>
     <string name="themes_udfps_icon_title">Значок UDFPS</string>
-    <string name="themes_udfps_icon_summary">Установити стиль значка UDFPS</string>
     <string name="screen_off_animation_title">Анімація вимкнення екрану</string>
     <string name="screen_off_animation_colorfade">Згасання кольору</string>
     <string name="screen_off_animation_crt">Ефект старого телевізора</string>
@@ -56,7 +54,6 @@
     <string name="screen_off_animation_peel">Чистити</string>
     <string name="screen_off_animation_ripple">Пульсація</string>
     <string name="themes_udfps_animation_title">Анімації відбитка пальця</string>
-    <string name="themes_udfps_animation_summary">Встановити стиль анімації UDFPS</string>
     <string name="dialog_blur_title">Розмиття діалогового вікна та спливаючого повідомлення</string>
     <string name="dialog_blur_summary">Розмивайте фон системних діалогових вікон і спливаючих повідомлень</string>
     <!-- Themes/Boot animation -->
@@ -172,7 +169,6 @@
     <string name="pulse_capture_mode_amplitude">Амплітуда (Waveform)</string>
     <string name="pulse_show_on_ambient_title">Показувати на Ambient дисплеї</string>
     <string name="pulse_show_on_ambient_summary">Візуалізатор на постійному екрані і Ambient режим. Вимкніть тільки на екрані блокування.</string>
-    <string name="pulse_show_on_ambient_disabled_player">Візуалізатор недоступний для Ambient дисплея, коли фон медіа-плеєра увімкнено</string>
     <string name="pulse_height_multiplier_title">Висота Імпульсу</string>
     <string name="pulse_height_multiplier_summary">Налаштуйте висоту візуалізації</string>
     <!-- Lockscreen Clock Highlight Guide -->
@@ -185,7 +181,6 @@
     <string name="lockscreen_custom_clock_style_highlight_text">Проведіть вліво або вправо, щоб переглянути стиль годинника</string>
     <string name="lockscreen_custom_clock_style_info">Користувацький стиль годинника замінює стилі годинника AOSP на користувальницькі clocks. Smartspace буде вимкнено. Ви можете включити і використовувати користувальницькі погоду.</string>
     <string name="lockscreen_custom_clock_opacity_title">Прозорість годинника</string>
-    <string name="lockscreen_custom_clock_opacity_summary">Налаштування прозорості стилю годинника</string>
     <string name="lockscreen_custom_clock_frame_margin_top_title">Верхній відступ</string>
     <string name="lockscreen_custom_clock_frame_margin_top_summary">Регулювати висоту стилю годинника</string>
     <string name="lockscreen_custom_clock_color_mode_title">Режим кольору</string>
@@ -245,10 +240,7 @@
     <string name="lockscreen_widgets_style2">Матеріал Square</string>
     <string name="lockscreen_widgets_style3">Квадратний прозорий</string>
     <string name="lockscreen_widgets_style4">Округлені напівпрозорі</string>
-    <string name="lockscreen_widgets_style5">Квадратне розмиття</string>
-    <string name="lockscreen_widgets_style6">Закруглене розмиття</string>
     <string name="lockscreen_widgets_transparency_title">Прозорість стилю</string>
-    <string name="lockscreen_widgets_transparency_summary">Налаштування непрозорості віджета напівпрозорого стилю</string>
     <!-- Lockscreen Weather -->
     <!-- Lock screen/Media art -->
     <string name="ls_media_art_title">Обкладинка медіа</string>
@@ -264,7 +256,6 @@
     <string name="ls_media_art_fade_level_title">Рівень плавного затухання обкладинки</string>
     <string name="ls_media_art_fade_level_summary">Встановити рівень затухання для обкладинки мультимедіа</string>
     <string name="ls_media_art_blur_level_title">Рівень розмиття обкладинки</string>
-    <string name="ls_media_art_blur_level_summary">Інтенсивність розмиття при застосуванні фільтра</string>
     <string name="ls_media_art_pixel_size_title">Розмір пікселя медіаарт</string>
     <string name="ls_media_art_pixel_size_summary">Налаштування розміру пікселів для медіаілюстрацій показуватися</string>
     <!-- AOD Media Settings -->
@@ -293,9 +284,7 @@
     <string name="lockscreen_weather_summary">Відображення поточної погоди на екрані блокування</string>
     <string name="lockscreen_weather_enabled_info">Потрібно ввімкнути метеорологічний сервіс</string>
     <string name="lockscreen_weather_location_title">Показувати місцезнаходження</string>
-    <string name="lockscreen_weather_location_summary">Відображення поточного місцезнаходження з даними про погоду</string>
     <string name="lockscreen_weather_text_title">Показати стан</string>
-    <string name="lockscreen_weather_text_summary">Відображення поточного стану погоди</string>
     <string name="lockscreen_weather_wind_info_title">Інформація вітру</string>
     <string name="lockscreen_weather_wind_info_summary">Відображення поточної швидкості та напрямку вітру</string>
     <string name="lockscreen_weather_humidity_info_title">Інформація про вологість</string>
@@ -376,7 +365,6 @@
     <string name="status_bar_notif_count_title">Лічильник сповіщень</string>
     <string name="status_bar_notif_count_summary">Відображати кількість сповіщень, що очікують на розгляд, на кожному значку програми</string>
     <string name="status_bar_lyric_title">Тексти пісень в рядку стану</string>
-    <string name="status_bar_lyric_summary">Показувати тексти в рядку стану</string>
     <!-- Status bar/Carrier -->
     <string name="status_bar_carrier_category_title">Ім\'я оператора</string>
     <string name="lockscreen_show_carrier_title">Назва оператора</string>
@@ -459,7 +447,6 @@
     <string name="status_bar_clock_period_separator_title">Розділювач циклів</string>
     <string name="status_bar_clock_period_separator_summary">Показати час з періодом замість двокрапки (10.45 замість 10:45)</string>
     <string name="status_bar_clock_bold_title">Жирний годинник</string>
-    <string name="status_bar_clock_bold_summary">Показувати годинник у жирному тексті</string>
     <string name="statusbar_clock_chip_title">Колір фонової підкладки годинника</string>
     <string name="solid_accent">Суцільний акцент</string>
     <string name="outline">Контур</string>
@@ -475,9 +462,7 @@
     <string name="solid_gradient_void_light">Градієнтне порожнече світло</string>
     <string name="clock_chip_custom_gradient">Власний градієнт</string>
     <string name="clock_chip_gradient_start_color_title">Градієнт початкового кольору</string>
-    <string name="clock_chip_gradient_start_color_summary">Колір на початку градієнту</string>
     <string name="clock_chip_gradient_end_color_title">Градієнт кінцевого кольору</string>
-    <string name="clock_chip_gradient_end_color_summary">Колір у кінці градієнту</string>
     <string name="clock_chip_gradient_angle_title">Градієнтний кут</string>
     <string name="clock_chip_gradient_angle_summary">Напрямок градієнта (0° = зліва направо, 90° = знизу вгору)</string>
     <string name="clock_chip_gradient_mask_text_title">Стиль тексту годинника</string>
@@ -843,7 +828,6 @@
     <string name="qs_header_preview_vertical_value">Вертикальне положення: %1$d%%</string>
     <string name="qs_header_preview_reset">Скинути</string>
     <string name="quick_settings_header_offset_title">Зміщення зображення заголовка</string>
-    <string name="quick_settings_header_offset_summary">Налаштуйте розмір зображення заголовка</string>
     <string name="quick_settings_header_file_failed">Не вдалося завантажити вибране зображення</string>
     <!-- Quick settings/Misc -->
     <string name="quick_settings_data_usage_title">Використання даних</string>
@@ -907,7 +891,6 @@
     <string name="edge_light_display_mode_both">Обидва</string>
     <string name="edge_light_color_mode_title">Колір підсвічування контуру</string>
     <string name="edge_light_pulse_count_title">Кількість імпульсів</string>
-    <string name="edge_light_pulse_count_summary">Кількість імпульсів для світла по краях</string>
     <string name="edge_light_stroke_width_title">Ширина штриха</string>
     <string name="edge_light_stroke_width_summary">Встановити товщину світлових смуг на краях</string>
     <string name="edge_light_style_title">Стиль візуалізації</string>
@@ -1236,7 +1219,6 @@
     <string name="wallpaper_dim_level_title">Рівень затемнення</string>
     <string name="glass_blur">Скляне розмиття</string>
     <string name="frosted_blur">Розмиття заморожених</string>
-    <string name="wallpaper_dim_level_summary">Налаштування рівня затемнення шпалери</string>
     <string name="wallpaper_styles_footer">Для ефективної роботи стилів шпалер ефективно, встановіть фон екрану блокування та шпалери головного екрану. Використання одного зображення чудове, але не застосовуйте його до обох одночасно. Це не потрібно для використання опції \"обидва\" для розмиття або затемнення.</string>
     <string name="wallpaper_performance_warning">⚠️ Примітка продуктивності: Ці ефекти є ресурсоємкими та можуть вплинути на продуктивність низьких пристроїв. Ефект може викликати відставання, витік батареї або тупик на старих телефонах.</string>
     <string name="wallpaper_saturation_title">Рівень насиченості</string>
@@ -1281,9 +1263,7 @@
     <string name="lock_glymps_cache_cleared">Кеш очищено. Нові шпалери буде завантажено.</string>
     <string name="lock_glymps_behavior_category">Поведінка</string>
     <string name="lock_glymps_change_on_title">Змінити шпалери на</string>
-    <string name="lock_glymps_change_on_summary">При зміні шпалер</string>
     <string name="lock_glymps_timer_interval_title">Інтервал таймера</string>
-    <string name="lock_glymps_timer_interval_summary">Як часто автоматично змінювати шпалери</string>
     <string name="lock_glymps_footer_title">Інформація</string>
     <string name="lock_glymps_footer_text">📁 Локальна папка: /sdcard/Glymps\n\n⚠️ На низькоякісних пристроях може спостерігатися незначне затримування\n\n🎨 Порада: Використовуйте функцію «Налаштування акценту» в налаштуваннях Monet для стабільних кольорів.</string>
     <string name="lock_glymps_preview_title">Попередній перегляд шпалер</string>
@@ -1354,7 +1334,6 @@
     <string name="coloros_experience_lockscreen_glass_summary">Скляна піктограма замка та ярлики в стилі ColorOS</string>
     <!-- Volume panel style -->
     <string name="volume_panel_style_title">Стиль панелі гучності</string>
-    <string name="volume_panel_style_summary">Вигляд панелі гучності</string>
     <string name="volume_panel_style_stock">Стандартний</string>
     <string name="volume_panel_style_expandable">Розширювальний</string>
     <string name="volume_panel_style_oneui">One UI</string>
@@ -1525,30 +1504,6 @@
     <string name="reboot_required_title">Потрібне перезавантаження</string>
     <string name="action_later">Пізніше</string>
     <!-- Hardware key actions (shared by buttons, gestures) -->
-    <string name="hardware_keys_action_nothing">Жодної дії</string>
-    <string name="hardware_keys_action_menu">Відкрити/закрити меню</string>
-    <string name="hardware_keys_action_app_switch">Нещодавні застосунки</string>
-    <string name="hardware_keys_action_search">Помічник пошуку</string>
-    <string name="hardware_keys_action_voice_search">Голосовий пошук</string>
-    <string name="hardware_keys_action_in_app_search">Пошук в додатку</string>
-    <string name="hardware_keys_action_launch_camera">Запустити камеру</string>
-    <string name="hardware_keys_action_sleep">Вимкнути екран</string>
-    <string name="hardware_keys_action_last_app">Остання програма</string>
-    <string name="hardware_keys_action_split_screen">Розділення екрана</string>
-    <string name="hardware_keys_action_close_app">Завершити додаток</string>
-    <string name="hardware_keys_action_play_pause_music">Відтворити/Призупинити музику</string>
-    <string name="hardware_keys_action_torch">Увімкнути/вимкнути ліхтарик</string>
-    <string name="hardware_keys_action_screenshot">Зробити знімок екрану</string>
-    <string name="hardware_keys_action_partial_screenshot">Частковий знімок екрану</string>
-    <string name="hardware_keys_action_volume_panel">Перемикач панелі гучності</string>
-    <string name="hardware_keys_action_clear_all_notifications">Очистити всі сповіщення</string>
-    <string name="hardware_keys_action_notifications_panel">Перемикання панелі сповіщень</string>
-    <string name="hardware_keys_action_expand_qs_panel">Розгорнути швидкі налаштування</string>
-    <string name="hardware_keys_action_ringer_modes">Змінити режим дзвінка</string>
-    <string name="hardware_keys_action_power_menu">Меню живлення</string>
-    <string name="hardware_keys_action_contextual_search">Коло для пошуку</string>
-    <string name="hardware_keys_action_silence_call">Вимкнути звук вхідного дзвінка</string>
-    <string name="hardware_keys_action_launch_app">Відкрити додаток</string>
     <string name="launch_app_summary">Відкрити <xliff:g id="app" example="Chrome">%1$s</xliff:g></string>
     <string name="launch_app_shortcut_summary">Відкрити <xliff:g id="app" example="Chrome">%1$s</xliff:g>: <xliff:g id="shortcut" example="New tab">%2$s</xliff:g></string>
     <string name="launch_app_no_selection">Додаток не вибрано</string>
@@ -1581,18 +1536,12 @@
     <string name="charging_plug_default_hint">Стандартна анімація підключення відтворюється на екрані блокування і тут не відображається.</string>
     <string name="charging_plug_preview_label">Заряджається</string>
     <string name="charging_ripple_opacity_title">Прозорість пульсації</string>
-    <string name="charging_ripple_opacity_summary">Налаштування видимості хвиль</string>
     <string name="charging_glow_intensity_title">Інтенсивність світіння</string>
-    <string name="charging_glow_intensity_summary">Налаштуйте яскравість світіння та частинок</string>
-    <string name="charging_arc_count_title">Кількість хвиль</string>
-    <string name="charging_arc_count_summary">Налаштуйте скільки хвиль з’являється</string>
     <string name="charging_appearance_category_title">Зовнішній вигляд</string>
     <string name="charging_color_mode_title">Колір підсвічування контуру</string>
     <string name="charging_display_category_title">Параметри відображення</string>
     <string name="charging_show_on_lockscreen_title">Показати на екрані блокування</string>
-    <string name="charging_show_on_lockscreen_summary">Показувати анімацію, коли видно екран блокування</string>
     <string name="charging_show_on_aod_title">Показувати на завжди ввімкненому дисплеї</string>
-    <string name="charging_show_on_aod_summary">Показати анімацію в режимі активного екрану</string>
     <!-- Emoji style -->
     <string name="emoji_style_title">Стиль емодзі</string>
     <string name="emoji_style_stock">Стандартний</string>

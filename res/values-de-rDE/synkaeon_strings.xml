@@ -27,15 +27,12 @@
     <string name="themes_lock_screen_clock_font_summary">Schriftart der Sperrbildschirmuhr festlegen</string>
     <string name="themes_icons_category">Symbole</string>
     <string name="themes_navigation_bar_icons_title">Navigationsleisten Symbole</string>
-    <string name="themes_navigation_bar_icons_summary">Stil der Navigationsleiste festlegen</string>
     <string name="themes_udfps_icon_title">UDFPS-Symbol</string>
-    <string name="themes_udfps_icon_summary">UDFPS-Symbolstil festlegen</string>
     <string name="themes_boot_animation_title">Boot-Animation</string>
     <string name="themes_screen_off_animation_title">Ausschaltanimation</string>
     <string name="themes_screen_off_animation_crt">Röhrenbildschirm (CRT)</string>
     <string name="themes_screen_off_animation_scale">Skalierung</string>
     <string name="themes_udfps_animation_title">Animation des Fingerabdrucksymbols</string>
-    <string name="themes_udfps_animation_summary">UDFPS Animationsstil festlegen</string>
     <!-- Themes/Boot animation preview -->
     <string name="boot_animation_preview_title">Vorschau der Boot-Animation</string>
     <!-- Themes/Monet Engine -->
@@ -134,7 +131,6 @@
     <string name="status_bar_notif_count_title">Benachrichtigungszähler</string>
     <string name="status_bar_notif_count_summary">Anzahl ungelesener Benachrichtigungen pro App anzeigen</string>
     <string name="status_bar_lyric_title">Songtexte in der Status-Bar</string>
-    <string name="status_bar_lyric_summary">Songtexte in der Statusleiste (benötigt App-Support)</string>
     <!-- Status bar/Clock & date-->
     <string name="status_bar_clock_position_title">Position der Uhr</string>
     <string name="status_bar_clock_position_right">Rechts</string>
@@ -224,7 +220,6 @@
     <string name="quick_settings_header_file_select_summary">Benutzerdefiniertes Bild auswählen</string>
     <string name="quick_settings_header_needs_gallery">Dafür muss eine Galerie-App installiert sein!</string>
     <string name="quick_settings_header_offset_title">Bildversatz Kopfzeile</string>
-    <string name="quick_settings_header_offset_summary">Größe des Kopfzeilenbilds anpassen</string>
     <!-- Notifications -->
     <string name="notifications_kill_app_button_title">Anwendung beenden</string>
     <string name="notifications_kill_app_button_summary">\"App beenden\" Schaltfläche anzeigen, wenn eine Benachrichtigung lang gedrückt ist</string>
@@ -309,7 +304,6 @@
     <string name="wallpaper_blur_filter">Hintergrundbild Unschärfe Stil</string>
     <string name="wallpaper_dim_title">Hintergrundbild abdunkeln</string>
     <string name="wallpaper_dim_level_title">Hintergrundbild Abdunklungsstärke</string>
-    <string name="wallpaper_dim_level_summary">Hintergrundbild Abdunklungsstärke einstellen</string>
     <string name="glass_blur">Glasunschärfe</string>
     <string name="frosted_blur">Raureif-Unschärfe</string>
     <string name="wallpaper_styles_footer">        damit Hintergrundbilder effektiv funktionieren müssen Benutzer die Hintergründe für den Sperrbildschirm und den Startbildschirm zu verschiedenen Zeiten festlegen.\nDas selbe Hintergrundbild kann verwendet werden, sollte aber nicht gleichzeitig auf den Sperrbildschirm und den Homescreen angewendet werden.\nDies ist optional, wenn Sie die BOTH OPTION für Wallpaper Unschärfe und Dimmen verwenden.
@@ -331,9 +325,7 @@
     <string name="lockscreen_weather_summary">Aktuelle Wetterinfo anzeigen</string>
     <string name="lockscreen_weather_enabled_info">Erfordert die Aktivierung des Wetterdienstes</string>
     <string name="lockscreen_weather_location_title">Aktueller Standort</string>
-    <string name="lockscreen_weather_location_summary">Aktuellen Standort des Wetters anzeigen</string>
     <string name="lockscreen_weather_text_title">Aktuelle Bedingungen</string>
-    <string name="lockscreen_weather_text_summary">Zusammenfassung aktueller Wetterbedingungen anzeigen</string>
     <!-- AOD Settings -->
     <!-- AOD custom image -->
     <string name="lockscreen_custom_image_enabled_title">AOD-Bild</string>
@@ -370,7 +362,6 @@
     <string name="lockscreen_widgets_style3">Transluzent (quadratisch)</string>
     <string name="lockscreen_widgets_style4">Transluzent (abgerundet)</string>
     <string name="lockscreen_widgets_transparency_title">Widget-Transparenz im transluzenten Stil</string>
-    <string name="lockscreen_widgets_transparency_summary">Deckkraft des Widgets im transparenten Stil konfigurieren</string>
     <!-- Font styles -->
     <string name="font_styles_title">Schriftartstil</string>
     <string name="font_styles_summary">System-Schriftart ändern</string>

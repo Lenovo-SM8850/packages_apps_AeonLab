@@ -25,14 +25,11 @@
     <string name="themes_lock_screen_clock_font_summary">Nastaviť štýl písma hodín na obrazovke uzamknutia</string>
     <string name="themes_icons_category">Ikony</string>
     <string name="themes_navigation_bar_icons_title">Štýl navigačného panela</string>
-    <string name="themes_navigation_bar_icons_summary">Nastavenie vlastného štýlu navigačného panela</string>
     <string name="themes_udfps_icon_title">Ikona UDFPS</string>
-    <string name="themes_udfps_icon_summary">Nastaviť štýl ikony UDFPS</string>
     <string name="themes_screen_off_animation_title">Animácia vypnutia obrazovky</string>
     <string name="themes_screen_off_animation_crt">CRT</string>
     <string name="themes_screen_off_animation_scale">Mierka</string>
     <string name="themes_udfps_animation_title">UDFPS animácia</string>
-    <string name="themes_udfps_animation_summary">Nastaviť štýl animácie UDFPS</string>
     <!-- Themes/Monet Engine -->
     <string name="monet_engine_style_tonal_spot">Tónový bod (predvolené nastavenie)</string>
     <string name="monet_engine_style_vibrant">Vibrujúca</string>

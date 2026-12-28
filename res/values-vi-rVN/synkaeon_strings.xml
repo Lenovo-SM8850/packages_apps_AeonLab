@@ -35,9 +35,7 @@
     <string name="themes_lock_screen_clock_font_summary">Đặt kiểu phông chữ đồng hồ màn hình khóa</string>
     <string name="themes_icons_category">Biểu tượng</string>
     <string name="themes_navigation_bar_icons_title">Biểu tượng thanh điều hướng</string>
-    <string name="themes_navigation_bar_icons_summary">Đặt kiểu biểu tượng thanh điều hướng</string>
     <string name="themes_udfps_icon_title">Biểu tượng vân tay</string>
-    <string name="themes_udfps_icon_summary">Đặt kiểu biểu tượng cảm biến vân tay</string>
     <string name="screen_off_animation_title">Hiệu ứng tắt màn hình</string>
     <string name="screen_off_animation_colorfade">Mờ dần</string>
     <string name="screen_off_animation_crt">CRT</string>
@@ -47,7 +45,6 @@
     <string name="screen_off_animation_shutter">Cửa trập</string>
     <string name="screen_off_animation_blackhole">Hố đen</string>
     <string name="themes_udfps_animation_title">Hiệu ứng vân tay trên màn hình</string>
-    <string name="themes_udfps_animation_summary">Đặt kiểu hiệu ứng cảm biến vân tay</string>
     <string name="dialog_blur_title">Làm mờ hộp thoại và thông báo ngắn</string>
     <string name="dialog_blur_summary">Làm mờ nền hộp thoại hệ thống và thông báo ngắn</string>
     <!-- Themes/Boot animation -->
@@ -163,7 +160,6 @@
     <string name="pulse_capture_mode_amplitude">Biên độ (dạng sóng)</string>
     <string name="pulse_show_on_ambient_title">Hiện trên màn hình Ambient</string>
     <string name="pulse_show_on_ambient_summary">Hiện hiệu ứng trực quan hóa âm thanh trên màn hình luôn bật và màn hình Ambient. Tắt để chỉ hiện trên màn hình khóa.</string>
-    <string name="pulse_show_on_ambient_disabled_player">Không thể hiện hiệu ứng trực quan hóa trên màn hình Ambient khi đã bật nền trình phát</string>
     <string name="pulse_height_multiplier_title">Độ cao xung</string>
     <string name="pulse_height_multiplier_summary">Điều chỉnh chiều cao hiệu ứng</string>
     <!-- Lockscreen Clock Highlight Guide -->
@@ -176,7 +172,6 @@
     <string name="lockscreen_custom_clock_style_highlight_text">Vuốt sang trái hoặc phải để xem trước các kiểu đồng hồ</string>
     <string name="lockscreen_custom_clock_style_info">Kiểu đồng hồ tuỳ chỉnh thay thế kiểu đồng hồ AOSP bằng đồng hồ tuỳ chỉnh. Smartspace sẽ bị vô hiệu hóa. Bạn có thể bật và sử dụng thời tiết tuỳ chỉnh để thay thế.</string>
     <string name="lockscreen_custom_clock_opacity_title">Độ mờ của đồng hồ tuỳ chỉnh</string>
-    <string name="lockscreen_custom_clock_opacity_summary">Điều chỉnh độ trong suốt của kiểu đồng hồ tuỳ chỉnh</string>
     <string name="lockscreen_custom_clock_frame_margin_top_title">Chiều cao đồng hồ tuỳ chỉnh</string>
     <string name="lockscreen_custom_clock_frame_margin_top_summary">Điều chỉnh chiều cao của kiểu đồng hồ tuỳ chỉnh</string>
     <string name="lockscreen_custom_clock_color_mode_title">Chế độ màu đồng hồ tuỳ chỉnh</string>
@@ -236,10 +231,7 @@
     <string name="lockscreen_widgets_style2">Material vuông</string>
     <string name="lockscreen_widgets_style3">Vuông bán trong suốt</string>
     <string name="lockscreen_widgets_style4">Bo tròn bán trong suốt</string>
-    <string name="lockscreen_widgets_style5">Vuông làm mờ</string>
-    <string name="lockscreen_widgets_style6">Bo tròn làm mờ</string>
     <string name="lockscreen_widgets_transparency_title">Độ trong suốt của kiểu bán trong suốt</string>
-    <string name="lockscreen_widgets_transparency_summary">Chỉnh độ mờ của tiện ích kiểu bán trong suốt</string>
     <!-- Lockscreen Weather -->
     <!-- Lock screen/Media art -->
     <string name="ls_media_art_title">Ảnh bìa phương tiện</string>
@@ -255,7 +247,6 @@
     <string name="ls_media_art_fade_level_title">Độ mờ ảnh bìa</string>
     <string name="ls_media_art_fade_level_summary">Đặt độ mờ cho ảnh bìa nhạc</string>
     <string name="ls_media_art_blur_level_title">Mức độ làm mờ nghệ thuật truyền thông</string>
-    <string name="ls_media_art_blur_level_summary">Cường độ mờ khi áp dụng bộ lọc mờ</string>
     <string name="ls_media_art_pixel_size_title">Kích thước điểm ảnh của ảnh bìa</string>
     <string name="ls_media_art_pixel_size_summary">Điều chỉnh kích thước điểm ảnh của ảnh bìa trên màn hình khóa</string>
     <!-- AOD Media Settings -->
@@ -284,9 +275,7 @@
     <string name="lockscreen_weather_summary">Hiển thị thông tin thời tiết hiện tại</string>
     <string name="lockscreen_weather_enabled_info">Yêu cầu bật dịch vụ thời tiết</string>
     <string name="lockscreen_weather_location_title">Vị trí hiện tại</string>
-    <string name="lockscreen_weather_location_summary">Hiển thị vị trí thời tiết</string>
     <string name="lockscreen_weather_text_title">Tình trạng hiện tại</string>
-    <string name="lockscreen_weather_text_summary">Hiển thị tóm tắt tình trạng thời tiết</string>
     <string name="lockscreen_weather_wind_info_title">Thông tin gió</string>
     <string name="lockscreen_weather_wind_info_summary">Hiển thị tốc độ cùng hướng gió hiện tại</string>
     <string name="lockscreen_weather_humidity_info_title">Thông tin độ ẩm</string>
@@ -363,7 +352,6 @@
     <string name="status_bar_notif_count_title">Số thông báo</string>
     <string name="status_bar_notif_count_summary">Hiển thị số thông báo chưa đọc trên biểu tượng ứng dụng</string>
     <string name="status_bar_lyric_title">Lời bài hát thanh trạng thái</string>
-    <string name="status_bar_lyric_summary">Hiển thị lời bài hát trên thanh trạng thái (cần ứng dụng hỗ trợ)</string>
     <!-- Status bar/Carrier -->
     <string name="status_bar_carrier_category_title">Tên nhà mạng</string>
     <string name="lockscreen_show_carrier_title">Hiện tên nhà mạng</string>
@@ -446,7 +434,6 @@
     <string name="status_bar_clock_period_separator_title">Phân cách bằng dấu chấm</string>
     <string name="status_bar_clock_period_separator_summary">Hiện giờ với dấu chấm phân cách, chẳng hạn 10.45 thay cho 10:45</string>
     <string name="status_bar_clock_bold_title">Đồng hồ in đậm</string>
-    <string name="status_bar_clock_bold_summary">In đậm đồng hồ trên thanh trạng thái</string>
     <string name="statusbar_clock_chip_title">Nền chip của đồng hồ</string>
     <string name="solid_accent">Điểm nhấn màu trơn</string>
     <string name="outline">Đường nét</string>
@@ -462,9 +449,7 @@
     <string name="solid_gradient_void_light">Ánh sáng khoảng trống chuyển sắc</string>
     <string name="clock_chip_custom_gradient">Gradient tuỳ chỉnh</string>
     <string name="clock_chip_gradient_start_color_title">Màu bắt đầu gradient</string>
-    <string name="clock_chip_gradient_start_color_summary">Màu ở điểm bắt đầu của gradient</string>
     <string name="clock_chip_gradient_end_color_title">Màu kết thúc gradient</string>
-    <string name="clock_chip_gradient_end_color_summary">Màu ở điểm kết thúc của gradient</string>
     <string name="clock_chip_gradient_angle_title">Góc độ gradient</string>
     <string name="clock_chip_gradient_angle_summary">Hướng của gradient (0° = trái→phải, 90° = trên→dưới)</string>
     <string name="clock_chip_gradient_mask_text_title">Kiểu chữ đồng hồ</string>
@@ -830,7 +815,6 @@
     <string name="qs_header_preview_vertical_value">Vị trí dọc: %1$d%%</string>
     <string name="qs_header_preview_reset">Thiết lập lại</string>
     <string name="quick_settings_header_offset_title">Căn chỉnh ảnh</string>
-    <string name="quick_settings_header_offset_summary">Điều chỉnh kích thước ảnh đầu bảng</string>
     <string name="quick_settings_header_file_failed">Không thể tải ảnh đã chọn</string>
     <!-- Quick settings/Misc -->
     <string name="quick_settings_data_usage_title">Dung lượng dữ liệu</string>
@@ -894,7 +878,6 @@
     <string name="edge_light_display_mode_both">Cả hai</string>
     <string name="edge_light_color_mode_title">Chế độ màu</string>
     <string name="edge_light_pulse_count_title">Số lượng xung</string>
-    <string name="edge_light_pulse_count_summary">Số lượng xung cho ánh sáng cạnh</string>
     <string name="edge_light_stroke_width_title">Độ rộng viền</string>
     <string name="edge_light_stroke_width_summary">Đặt độ dày cho thanh đèn cạnh</string>
     <string name="edge_light_style_title">Kiểu kết xuất</string>
@@ -1223,7 +1206,6 @@
     <string name="wallpaper_dim_level_title">Mức độ làm tối</string>
     <string name="glass_blur">Làm mờ kính</string>
     <string name="frosted_blur">Làm mờ sương</string>
-    <string name="wallpaper_dim_level_summary">Tùy chỉnh mức độ làm tối hình nền</string>
     <string name="wallpaper_styles_footer">        Để kiểu hình nền hoạt động hiệu quả, người dùng cần đặt hình nền riêng cho màn hình khóa và màn hình chính.\nCó thể dùng chung hình nền, nhưng không nên áp dụng đồng thời cho cả hai.\nTùy chọn khi dùng chế độ làm mờ và làm tối hình nền cho CẢ HAI.
     </string>
     <string name="wallpaper_performance_warning">⚠ Lưu ý về Hiệu năng: Các hiệu ứng hình ảnh này tiêu tốn nhiều tài nguyên và có thể ảnh hưởng đến hiệu năng trên các thiết bị cấu hình thấp. Để có trải nghiệm tối ưu, hãy sử dụng trên các thiết bị tầm trung hoặc cao cấp.\nCác hiệu ứng có thể gây lag, hao pin hoặc gián đoạn trên các điện thoại cũ hơn.</string>
@@ -1269,9 +1251,7 @@
     <string name="lock_glymps_cache_cleared">Đã xóa bộ nhớ đệm. Hình nền mới sẽ được tải xuống.</string>
     <string name="lock_glymps_behavior_category">Hành vi</string>
     <string name="lock_glymps_change_on_title">Thay đổi hình nền khi</string>
-    <string name="lock_glymps_change_on_summary">Khi nào thay đổi hình nền màn hình</string>
     <string name="lock_glymps_timer_interval_title">Khoảng thời gian hẹn giờ</string>
-    <string name="lock_glymps_timer_interval_summary">Tần suất tự động thay đổi hình nền</string>
     <string name="lock_glymps_footer_title">Thông tin quan trọng</string>
     <string name="lock_glymps_footer_text">📁 Thư mục cục bộ: /sdcard/Glymps\n\n⚠️ Thiết bị cấu hình thấp có thể bị giật nhẹ\n\n🎨 Mẹo: Sử dụng Màu nhấn tùy chỉnh trong cài đặt Monet để có màu ổn định</string>
     <string name="lock_glymps_preview_title">Xem trước hình nền</string>
@@ -1342,7 +1322,6 @@
     <string name="coloros_experience_lockscreen_glass_summary">Biểu tượng khóa và lối tắt hiệu ứng kính theo phong cách ColorOS</string>
     <!-- Volume panel style -->
     <string name="volume_panel_style_title">Kiểu bảng âm lượng</string>
-    <string name="volume_panel_style_summary">Giao diện của bảng âm lượng</string>
     <string name="volume_panel_style_stock">Mặc định</string>
     <string name="volume_panel_style_expandable">Có thể mở rộng</string>
     <string name="volume_panel_style_oneui">One UI</string>
@@ -1509,30 +1488,6 @@
     <string name="reboot_required_title">Cần khởi động lại</string>
     <string name="action_later">Để sau</string>
     <!-- Hardware key actions (shared by buttons, gestures) -->
-    <string name="hardware_keys_action_nothing">Không có hành động</string>
-    <string name="hardware_keys_action_menu">Mở/đóng menu</string>
-    <string name="hardware_keys_action_app_switch">Chuyển đổi các ứng dụng gần đây</string>
-    <string name="hardware_keys_action_search">Trợ lý tìm kiếm</string>
-    <string name="hardware_keys_action_voice_search">Tìm kiếm bằng giọng nói</string>
-    <string name="hardware_keys_action_in_app_search">Tìm kiếm trong ứng dụng</string>
-    <string name="hardware_keys_action_launch_camera">Mở máy ảnh</string>
-    <string name="hardware_keys_action_sleep">Tắt màn hình</string>
-    <string name="hardware_keys_action_last_app">Ứng dụng cuối</string>
-    <string name="hardware_keys_action_split_screen">Chia đôi màn hình</string>
-    <string name="hardware_keys_action_close_app">Dừng ứng dụng</string>
-    <string name="hardware_keys_action_play_pause_music">Phát/tạm dừng nhạc</string>
-    <string name="hardware_keys_action_torch">Bật/tắt đèn pin</string>
-    <string name="hardware_keys_action_screenshot">Chụp ảnh màn hình</string>
-    <string name="hardware_keys_action_partial_screenshot">Chụp một phần màn hình</string>
-    <string name="hardware_keys_action_volume_panel">Bật/tắt bảng điều khiển âm lượng</string>
-    <string name="hardware_keys_action_clear_all_notifications">Xóa tất cả thông báo</string>
-    <string name="hardware_keys_action_notifications_panel">Ẩn/hiện bảng thông báo</string>
-    <string name="hardware_keys_action_expand_qs_panel">Mở cài đặt nhanh</string>
-    <string name="hardware_keys_action_ringer_modes">Thay đổi chế độ chuông</string>
-    <string name="hardware_keys_action_power_menu">Menu nguồn</string>
-    <string name="hardware_keys_action_contextual_search">Khoanh tròn để tìm kiếm</string>
-    <string name="hardware_keys_action_silence_call">Tắt chuông cuộc gọi đến</string>
-    <string name="hardware_keys_action_launch_app">Mở ứng dụng</string>
     <string name="launch_app_summary">Mở <xliff:g id="app" example="Chrome">%1$s</xliff:g></string>
     <string name="launch_app_shortcut_summary">Mở <xliff:g id="app" example="Chrome">%1$s</xliff:g>: <xliff:g id="shortcut" example="New tab">%2$s</xliff:g></string>
     <string name="launch_app_no_selection">Chưa chọn ứng dụng nào</string>
@@ -1565,18 +1520,12 @@
     <string name="charging_plug_default_hint">Hiệu ứng mặc định khi cắm sạc chỉ phát trên màn hình khóa và không xem trước được tại đây</string>
     <string name="charging_plug_preview_label">Pin trung bình</string>
     <string name="charging_ripple_opacity_title">Độ mờ hiệu ứng gợn sóng khi sạc</string>
-    <string name="charging_ripple_opacity_summary">Điều chỉnh độ hiển thị của hiệu ứng gợn sóng</string>
     <string name="charging_glow_intensity_title">Cường độ phát sáng</string>
-    <string name="charging_glow_intensity_summary">Điều chỉnh cường độ sáng khi sạc</string>
-    <string name="charging_arc_count_title">Số lượng sóng</string>
-    <string name="charging_arc_count_summary">Thiết lập số lượng gợn sóng hiển thị</string>
     <string name="charging_appearance_category_title">Giao diện</string>
     <string name="charging_color_mode_title">Chế độ màu</string>
     <string name="charging_display_category_title">Tùy chọn hiển thị</string>
     <string name="charging_show_on_lockscreen_title">Hiện trên màn hình khóa</string>
-    <string name="charging_show_on_lockscreen_summary">Hiển thị hiệu ứng khi đang ở màn hình khóa</string>
     <string name="charging_show_on_aod_title">Hiện trên màn hình luôn bật</string>
-    <string name="charging_show_on_aod_summary">Hiển thị hiệu ứng ở màn hình xem nhanh</string>
     <!-- Emoji style -->
     <string name="emoji_style_title">Kiểu emoji</string>
     <string name="emoji_style_stock">Mặc định</string>

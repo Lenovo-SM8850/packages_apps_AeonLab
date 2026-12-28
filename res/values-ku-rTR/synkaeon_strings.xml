@@ -35,14 +35,11 @@
     <string name="themes_lock_screen_clock_font_summary">دانانی شێوازی فۆنتی کاتژمێری قوفڵی ڕوونما</string>
     <string name="themes_icons_category">ئایکۆنەکان</string>
     <string name="themes_navigation_bar_icons_title">وێنۆچکەکانی شریتی ڕێدۆزی</string>
-    <string name="themes_navigation_bar_icons_summary">دانانی شێوازی وێنۆچکەکانی شریتی ڕێدۆزی</string>
     <string name="themes_udfps_icon_title">وێنۆچکەی UDFPS</string>
-    <string name="themes_udfps_icon_summary">دیاریکردنی شێوازی وێنۆچکەی پەنجەمۆری ژێر ڕوونما</string>
     <string name="themes_screen_off_animation_title">ئەنیمەیشنی کوژانەوەی ڕوونما</string>
     <string name="themes_screen_off_animation_crt">تەلەفزیۆنی کۆن (CRT)</string>
     <string name="themes_screen_off_animation_scale">بچووکبوونەوە بەرەو ناوەڕاست (Scale)</string>
     <string name="themes_udfps_animation_title">ئەنیمەیشنی UDFPS</string>
-    <string name="themes_udfps_animation_summary">دیاریکردنی شێوازی جووڵەی پەنجەمۆری ژێر ڕوونما</string>
     <!-- Themes/Boot animation -->
     <string name="themes_boot_animation_title">جووڵەی کارپێکردن (Boot animation)</string>
     <string name="boot_animation_applied_error">جێبەجێکردنی جووڵەی کارپێکردن سەرکەوتوو نەبوو</string>
@@ -110,7 +107,6 @@
     <string name="lockscreen_custom_clock_style_highlight_text">بۆ چەپ یان ڕاست بخلیسکێنە بۆ پێشبینینی شێوازەکان</string>
     <string name="lockscreen_custom_clock_style_info">شێوازی کاتژمێری تایبەت جێگەی شێوازەکانی کاتژمێری AOSP دەگرێتەوە. Smartspace ناچالاک دەبێت. لەبری ئەوە دەتوانیت کەشوهەوای تایبەت چالاک بکەیت.</string>
     <string name="lockscreen_custom_clock_opacity_title">ڕوونیی کاتژمێر (Opacity)</string>
-    <string name="lockscreen_custom_clock_opacity_summary">ڕێکخستنی شەفافیەتی کاتژمێرە تایبەتەکە</string>
     <string name="lockscreen_custom_clock_frame_margin_top_title">بەرزی کاتژمێر</string>
     <string name="lockscreen_custom_clock_frame_margin_top_summary">ڕێکخستنی شوێنی ستوونی کاتژمێرە تایبەتەکە</string>
     <string name="lockscreen_custom_clock_color_mode_title">دۆخی ڕەنگی کاتژمێر</string>
@@ -130,7 +126,6 @@
     <string name="ls_media_art_fade_level_title">ئاستی کاڵبوونەوەی وێنەی بەرگ</string>
     <string name="ls_media_art_fade_level_summary">دانانی ئاستی کاڵبوونەوە بۆ وێنەی بەرگی میدیا</string>
     <string name="ls_media_art_blur_level_title">ئاستی لێڵبوونی وێنەی بەرگ</string>
-    <string name="ls_media_art_blur_level_summary">خەستی لێڵی کاتێک فلتەری لێڵکردن جێبەجێ دەکرێت</string>
     <string name="ls_media_art_pixel_size_title">قەبارەی پیکسڵی هونەری میدیا</string>
     <string name="ls_media_art_pixel_size_summary">ڕێکخستنی قەبارەی پیکسڵ بۆ هونەری میدیا کە لەسەر ڕوونمای قوفڵ پیشان دەدرێت</string>
     <!-- AOD Media Settings -->
@@ -164,9 +159,7 @@
     <string name="lockscreen_weather_summary">پیشاندانی کەشوهەوای ئێستا لەسەر قوفڵی ڕوونما</string>
     <string name="lockscreen_weather_enabled_info">پێویستی بەوەیە خزمەتگوزارییەکی کەشوهەوا چالاک بکرێت</string>
     <string name="lockscreen_weather_location_title">پیشاندانی شوێن</string>
-    <string name="lockscreen_weather_location_summary">پیشاندانی شوێنی ئێستای کەشوهەوا</string>
     <string name="lockscreen_weather_text_title">پیشاندانی دۆخ</string>
-    <string name="lockscreen_weather_text_summary">پیشاندانی دۆخی ئێستای کەشوهەوا</string>
     <string name="lockscreen_weather_wind_info_title">زانیاری با</string>
     <string name="lockscreen_weather_wind_info_summary">نیشاندانی خێرایی و ئاراستەی با</string>
     <string name="lockscreen_weather_humidity_info_title">زانیاری شێ</string>
@@ -292,9 +285,7 @@
     <string name="solid_gradient_void_light">پلەبەپلەیی ڕووناکی بەتاڵ</string>
     <string name="clock_chip_custom_gradient">پلەی ڕەنگی دەستکرد</string>
     <string name="clock_chip_gradient_start_color_title">ڕەنگی دەستپێکی پلەبەندی</string>
-    <string name="clock_chip_gradient_start_color_summary">ئەو ڕەنگەی کە پلەبەپلەییەکەی لێوە دەست پێ دەکات</string>
     <string name="clock_chip_gradient_end_color_title">ڕەنگی کۆتایی پلەبەندی</string>
-    <string name="clock_chip_gradient_end_color_summary">ئەو ڕەنگەی کە پلەبەپلەییەکەی پێ کۆتایی دێت</string>
     <string name="clock_chip_gradient_angle_title">گۆشەی پلەبەندی</string>
     <string name="clock_chip_gradient_angle_summary">ئاراستەی پلەبەپلەییەکە (٠° = چەپ بۆ ڕاست، ٩٠° = سەرەوە بۆ خوارەوە)</string>
     <string name="clock_chip_gradient_mask_text_title">شێوازی دەقی کاتژمێر</string>
@@ -587,7 +578,6 @@
     <string name="quick_settings_header_file_select_summary">وێنەیەکی تایبەت یان GIFـی جووڵاو هەڵبژێرە</string>
     <string name="quick_settings_header_needs_gallery">پێویست بە بەرنامەیەکی گالەری دەکات</string>
     <string name="quick_settings_header_offset_title">لادانی وێنەی سەرەوە</string>
-    <string name="quick_settings_header_offset_summary">ڕێکخستنی قەبارەی وێنەی سەرەوە</string>
     <!-- Quick settings/Misc -->
     <string name="quick_settings_data_usage_title">بەکارهێنانی داتا</string>
     <string name="quick_settings_data_usage_summary">پیشاندانی بەکارهێنانی داتا لە خوارەوەی ڕێکخستنە خێراکان</string>
@@ -643,7 +633,6 @@
     <string name="edge_light_summary">درەوشانەوەی لێوارەکانی ڕوونما لە کاتی هاتنی ئاگاداری</string>
     <string name="edge_light_color_mode_title">شێوازی ڕەنگ</string>
     <string name="edge_light_pulse_count_title">ژمارەی ترپەکان</string>
-    <string name="edge_light_pulse_count_summary">ژمارەی ترپەکانی ڕووناکی لێوار</string>
     <string name="edge_light_stroke_width_title">ئەستووریی هێڵ</string>
     <string name="edge_light_stroke_width_summary">دیاریکردنی ئەستووریی هێڵەکانی ڕووناکی لێوار</string>
     <string name="edge_light_style_title">شێوازی پێشکەشکردن</string>
@@ -826,7 +815,6 @@
     <string name="wallpaper_dim_level_title">ئاستی تاریککردن</string>
     <string name="glass_blur">لێڵی شووشەیی</string>
     <string name="frosted_blur">لێڵی بەستوو (Frosted)</string>
-    <string name="wallpaper_dim_level_summary">دیاریکردنی ئاستی تاریککردنی وێنەی پاشبنەما</string>
     <string name="wallpaper_styles_footer">بۆ ئەوەی شێوازەکانی وێنەی پشتێنە بە دروستی کار بکەن، وێنەی ڕوونمای قوفڵ و ڕوونمای سەرەکی بە جیا دابنێ. بەکارهێنانی هەمان وێنە ئاساییە، بەڵام لە یەک کاتدا بۆ هەردووکیان جێبەجێی مەکە. ئەمە پێویست نییە کاتێک بژاردەی \"هەردووکیان\" بەکاردەهێنیت بۆ شێوازی لێڵکردن یان تاریککردن.</string>
     <string name="wallpaper_performance_warning">⚠ تێبینیی ئاستی کارکردن: ئەم کاریگەرییانە پێویستیان بە سەرچاوەی زۆرە و لەوانەیە کار بکەنە سەر ئاستی کارکردنی ئامێرە لاوازەکان. کاریگەرییەکان لەوانەیە ببنە هۆی خاوبوونەوە، خەرجکردنی باتری، یان گیرکردن لە مۆبایلە کۆنەکاندا.</string>
     <string name="wallpaper_saturation_title">ئاستی تێریی ڕەنگ</string>
@@ -857,9 +845,7 @@
     <string name="lock_glymps_clear_cache_summary">لابردنی هەموو ئەو وێنانەی لە کاشدا پاشەکەوت کراون</string>
     <string name="lock_glymps_behavior_category">ڕەفتار</string>
     <string name="lock_glymps_change_on_title">گۆڕینی وێنە لە کاتی</string>
-    <string name="lock_glymps_change_on_summary">کاتی گۆڕینی وێنەی پشتێنە</string>
     <string name="lock_glymps_timer_interval_title">ماوەی کاتژمێر</string>
-    <string name="lock_glymps_timer_interval_summary">گۆڕینی وێنەی پشتێنە چەندە زوو بێت بە شێوەی خۆکار</string>
     <string name="lock_glymps_footer_title">زانیاری</string>
     <string name="lock_glymps_footer_text">📁 بوخچەی ناوخۆیی: /sdcard/Glymps\n\n⚠ ئامێرە لاوازەکان ڕەنگە کەمێک خاوبوونەوەیان هەبێت.\n\n🎨 ئامۆژگاری: ڕەنگێکی بنچینەیی تایبەت لە ڕێکخستنەکانی Monet بەکاربهێنە بۆ ڕەنگی جێگیر.</string>
     <string name="lock_glymps_preview_title">پێشبینینی وێنەی پشتێنە</string>
@@ -949,25 +935,6 @@
     <string name="reboot_required_title">پێکردنەوە پێویستە</string>
     <string name="action_later">دواتر</string>
     <!-- Hardware key actions (shared by buttons, gestures) -->
-    <string name="hardware_keys_action_nothing">هیچ کردارێک</string>
-    <string name="hardware_keys_action_menu">کردنەوە/داخستنی مینیۆ</string>
-    <string name="hardware_keys_action_app_switch">دوایین بەرنامەکان</string>
-    <string name="hardware_keys_action_search">یاریدەدەری گەڕان</string>
-    <string name="hardware_keys_action_voice_search">گەڕانی دەنگی</string>
-    <string name="hardware_keys_action_in_app_search">گەڕانی ناو-بەرنامە</string>
-    <string name="hardware_keys_action_launch_camera">کردنەوەی کامێرا</string>
-    <string name="hardware_keys_action_sleep">کوژاندنەوەی ڕوونما</string>
-    <string name="hardware_keys_action_last_app">دوایین بەرنامە</string>
-    <string name="hardware_keys_action_split_screen">دابەشکردنی ڕوونما</string>
-    <string name="hardware_keys_action_close_app">داخستنی بەرنامە</string>
-    <string name="hardware_keys_action_play_pause_music">لێدان/ڕاگرتنی مۆسیقا</string>
-    <string name="hardware_keys_action_torch">داگیرساندنی فلاش</string>
-    <string name="hardware_keys_action_screenshot">گرتنی وێنەی ڕوونما</string>
-    <string name="hardware_keys_action_volume_panel">گۆڕینی پانێڵی دەنگ</string>
-    <string name="hardware_keys_action_clear_all_notifications">سڕینەوەی هەموو ئاگادارییەکان</string>
-    <string name="hardware_keys_action_notifications_panel">کردنەوە/داخستنی پانێڵی ئاگادارییەکان</string>
-    <string name="hardware_keys_action_expand_qs_panel">فراوانکردنی ڕێکخستنە خێراکان</string>
-    <string name="hardware_keys_action_ringer_modes">گۆڕینی دۆخی زەنگ</string>
     <!-- Gestures -->
     <string name="three_fingers_swipe_title">خلیسکاندن بە سێ پەنجە</string>
     <string name="shake_gestures_enabled_title">ئاماژەکانی ڕاوەشاندن</string>
@@ -988,16 +955,10 @@
     <string name="charging_animation_summary">پیشاندانی کاریگەرییە بینراوەکان لە کاتی بارگاویکردنەوە لەسەر قوفڵی ڕوونما یان AOD</string>
     <string name="charging_animation_style_title">شێوازی جووڵەی بارگاویکردنەوە</string>
     <string name="charging_ripple_opacity_title">ڕوونیی شەپۆلەکە (Ripple)</string>
-    <string name="charging_ripple_opacity_summary">ڕێکخستنی ڕادەی دیاربوونی شەپۆلی بارگاویکردنەوە</string>
     <string name="charging_glow_intensity_title">خەستیی درەوشانەوە</string>
-    <string name="charging_glow_intensity_summary">ڕێکخستنی ڕووناکیی درەوشانەوە و تەنۆلکەکان</string>
-    <string name="charging_arc_count_title">ژمارەی کەوانەکان</string>
-    <string name="charging_arc_count_summary">دیاریکردنی ژمارەی ئەو کەوانانەی دەردەکەون</string>
     <string name="charging_appearance_category_title">شێوەی دەرکەوتن</string>
     <string name="charging_color_mode_title">دۆخی ڕەنگ</string>
     <string name="charging_display_category_title">بژاردەکانی نیشاندان</string>
-    <string name="charging_show_on_lockscreen_summary">پیشاندانی ئەنیمەیشن کاتێک قوفڵی ڕوونما دیارە</string>
-    <string name="charging_show_on_aod_summary">پیشاندانی ئەنیمەیشن لە دۆخی ڕوونمای ئامبیێنت</string>
     <!-- Emoji style -->
     <string name="emoji_style_title">شێوازی ئیمۆجی</string>
     <string name="emoji_style_stock">بنەڕەتی</string>

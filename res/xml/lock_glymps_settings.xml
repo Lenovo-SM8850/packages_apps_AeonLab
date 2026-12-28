@@ -56,7 +56,7 @@
         <org.synkaeon.settings.preferences.SystemSettingListPreference
             android:key="lock_glymps_change_on"
             android:title="@string/lock_glymps_change_on_title"
-            android:summary="@string/lock_glymps_change_on_summary"
+            android:summary="%s"
             android:entries="@array/lock_glymps_change_on_entries"
             android:entryValues="@array/lock_glymps_change_on_values"
             android:defaultValue="1" />
@@ -64,7 +64,7 @@
         <org.synkaeon.settings.preferences.SystemSettingListPreference
             android:key="lock_glymps_timer_interval"
             android:title="@string/lock_glymps_timer_interval_title"
-            android:summary="@string/lock_glymps_timer_interval_summary"
+            android:summary="%s"
             android:entries="@array/lock_glymps_timer_entries"
             android:entryValues="@array/lock_glymps_timer_values"
             android:defaultValue="1800000"

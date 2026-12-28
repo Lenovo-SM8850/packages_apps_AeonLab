@@ -40,7 +40,6 @@
     <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
         android:key="edge_light_pulse_count"
         android:title="@string/edge_light_pulse_count_title"
-        android:summary="@string/edge_light_pulse_count_summary"
         android:defaultValue="3"
         android:max="5"
         settings:min="1"

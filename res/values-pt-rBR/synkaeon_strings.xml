@@ -35,9 +35,7 @@
     <string name="themes_lock_screen_clock_font_summary">Definir estilo da fonte do relógio na tela de bloqueio</string>
     <string name="themes_icons_category">Ícones</string>
     <string name="themes_navigation_bar_icons_title">Ícones da barra de navegação</string>
-    <string name="themes_navigation_bar_icons_summary">Definir o estilo do ícone da barra de navegação</string>
     <string name="themes_udfps_icon_title">Ícone de impressão digital</string>
-    <string name="themes_udfps_icon_summary">Definir estilo do ícone da impressão digital</string>
     <string name="screen_off_animation_title">Animação ao desligar a tela</string>
     <string name="screen_off_animation_colorfade">Desvanecer</string>
     <string name="screen_off_animation_crt">CRT</string>
@@ -47,7 +45,6 @@
     <string name="screen_off_animation_shutter">Obturador</string>
     <string name="screen_off_animation_blackhole">Buraco negro</string>
     <string name="themes_udfps_animation_title">Animação da impressão digital</string>
-    <string name="themes_udfps_animation_summary">Definir estilo de animação da impressão digital</string>
     <string name="dialog_blur_title">Desfoque em diálogos e avisos rápidos</string>
     <string name="dialog_blur_summary">Desfoca o fundo dos diálogos do sistema e dos avisos rápidos</string>
     <!-- Themes/Boot animation -->
@@ -164,7 +161,6 @@
     <string name="pulse_capture_mode_amplitude">Amplitude (forma de onda)</string>
     <string name="pulse_show_on_ambient_title">Mostrar na tela ambiente</string>
     <string name="pulse_show_on_ambient_summary">Mostrar o visualizador na tela sempre ativa e na tela ambiente. Desative para mostrar apenas na tela de bloqueio.</string>
-    <string name="pulse_show_on_ambient_disabled_player">O visualizador não está disponível para a tela ambiente quando o plano de fundo do reprodutor de mídia está ativado</string>
     <string name="pulse_height_multiplier_title">Altura do Pulse</string>
     <string name="pulse_height_multiplier_summary">Ajustar a altura da visualização</string>
     <!-- Lockscreen Clock Highlight Guide -->
@@ -177,7 +173,6 @@
     <string name="lockscreen_custom_clock_style_highlight_text">Deslize para a esquerda ou para a direita para pré-visualizar os estilos de relógio</string>
     <string name="lockscreen_custom_clock_style_info">O estilo de relógio personalizado substitui os estilos de relógio AOSP por relógios personalizados. O Smartspace estará desativado. Você pode ativar e usar o clima personalizado.</string>
     <string name="lockscreen_custom_clock_opacity_title">Opacidade do relógio</string>
-    <string name="lockscreen_custom_clock_opacity_summary">Ajustar a transparência do estilo de relógio personalizado</string>
     <string name="lockscreen_custom_clock_frame_margin_top_title">Margem superior</string>
     <string name="lockscreen_custom_clock_frame_margin_top_summary">Ajustar a altura do estilo do relógio personalizado</string>
     <string name="lockscreen_custom_clock_color_mode_title">Modo de cor</string>
@@ -237,10 +232,7 @@
     <string name="lockscreen_widgets_style2">Material quadrado</string>
     <string name="lockscreen_widgets_style3">Quadrado translúcido</string>
     <string name="lockscreen_widgets_style4">Arredondado translúcido</string>
-    <string name="lockscreen_widgets_style5">Desfoque quadrado</string>
-    <string name="lockscreen_widgets_style6">Desfoque arredondado</string>
     <string name="lockscreen_widgets_transparency_title">Transparência de estilo translúcido</string>
-    <string name="lockscreen_widgets_transparency_summary">Configurar o nível de opacidade do widget de estilo translúcido</string>
     <!-- Lockscreen Weather -->
     <!-- Lock screen/Media art -->
     <string name="ls_media_art_title">Arte de capa da mídia</string>
@@ -256,7 +248,6 @@
     <string name="ls_media_art_fade_level_title">Nível de esmaecimento da arte da capa</string>
     <string name="ls_media_art_fade_level_summary">Definir o nível de esmaecimento da capa da mídia</string>
     <string name="ls_media_art_blur_level_title">Nível de desfoque da arte da capa</string>
-    <string name="ls_media_art_blur_level_summary">Intensidade do desfoque quando o filtro de desfoque é aplicado</string>
     <string name="ls_media_art_pixel_size_title">Tamanho de pixel da capa da mídia</string>
     <string name="ls_media_art_pixel_size_summary">Ajustar o tamanho do pixel de arte de mídia mostrado na tela de bloqueio</string>
     <!-- AOD Media Settings -->
@@ -285,9 +276,7 @@
     <string name="lockscreen_weather_summary">Mostrar o clima atual na tela de bloqueio</string>
     <string name="lockscreen_weather_enabled_info">Requer que um serviço meteorológico seja ativado</string>
     <string name="lockscreen_weather_location_title">Mostrar localização</string>
-    <string name="lockscreen_weather_location_summary">Mostrar a localização do clima atual</string>
     <string name="lockscreen_weather_text_title">Mostrar condições</string>
-    <string name="lockscreen_weather_text_summary">Mostrar a condição climática atual</string>
     <string name="lockscreen_weather_wind_info_title">Informações sobre o vento</string>
     <string name="lockscreen_weather_wind_info_summary">Mostrar velocidade e direção atuais do vento</string>
     <string name="lockscreen_weather_humidity_info_title">Informações de umidade</string>
@@ -363,7 +352,6 @@
     <string name="status_bar_notif_count_title">Contador de notificações</string>
     <string name="status_bar_notif_count_summary">Mostrar o número de notificações pendentes em cada ícone do app</string>
     <string name="status_bar_lyric_title">Letra da música na barra de status</string>
-    <string name="status_bar_lyric_summary">Mostrar letra da música na barra de status</string>
     <!-- Status bar/Carrier -->
     <string name="status_bar_carrier_category_title">Nome da operadora</string>
     <string name="lockscreen_show_carrier_title">Mostrar nome da operadora de rede</string>
@@ -446,7 +434,6 @@
     <string name="status_bar_clock_period_separator_title">Separador de período</string>
     <string name="status_bar_clock_period_separator_summary">Mostrar a hora com ponto em vez de dois-pontos (10.45 em vez de 10:45)</string>
     <string name="status_bar_clock_bold_title">Relógio em negrito</string>
-    <string name="status_bar_clock_bold_summary">Mostrar o relógio da barra de status em negrito</string>
     <string name="statusbar_clock_chip_title">Chip de fundo do relógio</string>
     <string name="solid_accent">Destaque sólido</string>
     <string name="outline">Contorno</string>
@@ -462,9 +449,7 @@
     <string name="solid_gradient_void_light">Gradiente vazado claro</string>
     <string name="clock_chip_custom_gradient">Gradiente personalizado</string>
     <string name="clock_chip_gradient_start_color_title">Cor inicial do gradiente</string>
-    <string name="clock_chip_gradient_start_color_summary">Cor no início do gradiente</string>
     <string name="clock_chip_gradient_end_color_title">Cor final do gradiente</string>
-    <string name="clock_chip_gradient_end_color_summary">Cor no final do gradiente</string>
     <string name="clock_chip_gradient_angle_title">Ângulo do gradiente</string>
     <string name="clock_chip_gradient_angle_summary">Direção do gradiente (0° = esquerda para a direita, 90° = inferior para cima)</string>
     <string name="clock_chip_gradient_mask_text_title">Estilo do texto do relógio</string>
@@ -830,7 +815,6 @@
     <string name="qs_header_preview_vertical_value">Posição vertical: %1$d%%</string>
     <string name="qs_header_preview_reset">Redefinir</string>
     <string name="quick_settings_header_offset_title">Deslocamento da imagem do cabeçalho</string>
-    <string name="quick_settings_header_offset_summary">Ajustar o tamanho da imagem do cabeçalho</string>
     <string name="quick_settings_header_file_failed">Não foi possível carregar a imagem selecionada</string>
     <!-- Quick settings/Misc -->
     <string name="quick_settings_data_usage_title">Uso de dados</string>
@@ -894,7 +878,6 @@
     <string name="edge_light_display_mode_both">Ambos</string>
     <string name="edge_light_color_mode_title">Modo de cor</string>
     <string name="edge_light_pulse_count_title">Contagem de pulso</string>
-    <string name="edge_light_pulse_count_summary">Número de pulsos para a luz de borda</string>
     <string name="edge_light_stroke_width_title">Largura do traço</string>
     <string name="edge_light_stroke_width_summary">Definir espessura das barras de luz de borda</string>
     <string name="edge_light_style_title">Estilo de renderização</string>
@@ -1223,7 +1206,6 @@
     <string name="wallpaper_dim_level_title">Nível de escurecimento</string>
     <string name="glass_blur">Desfoque de vidro</string>
     <string name="frosted_blur">Desfoque fosco</string>
-    <string name="wallpaper_dim_level_summary">Configurar o nível de escurecimento do papel de parede</string>
     <string name="wallpaper_styles_footer">Para que os estilos de papel de parede funcionem de maneira eficaz, defina os papéis de parede da tela de bloqueio e da tela inicial separadamente. Usar a mesma imagem não é problema, mas evite aplicá-la nas duas ao mesmo tempo. Isso não é necessário ao usar a opção \"Ambos\" para estilos de desfoque ou de escurecimento.</string>
     <string name="wallpaper_performance_warning">⚠ Aviso de desempenho: esses efeitos consomem muitos recursos e podem afetar o desempenho em dispositivos de baixo custo. Os efeitos podem causar atraso, consumo de bateria ou travamentos em telefones mais antigos.</string>
     <string name="wallpaper_saturation_title">Nível de saturação</string>
@@ -1268,9 +1250,7 @@
     <string name="lock_glymps_cache_cleared">Cache limpo. Novos papéis de parede serão baixados.</string>
     <string name="lock_glymps_behavior_category">Comportamento</string>
     <string name="lock_glymps_change_on_title">Alterar papel de parede quando</string>
-    <string name="lock_glymps_change_on_summary">Quando mudar o papel de parede</string>
     <string name="lock_glymps_timer_interval_title">Intervalo do temporizador</string>
-    <string name="lock_glymps_timer_interval_summary">Com que frequência alterar o papel de parede automaticamente</string>
     <string name="lock_glymps_footer_title">Informação</string>
     <string name="lock_glymps_footer_text">📁 Pasta local: /sdcard/Glymps\n\n⚠ Dispositivos de baixo custo podem apresentar um leve atraso.\n\n🎨 Dica: use um destaque personalizado nas configurações do Monet para obter cores estáveis.</string>
     <string name="lock_glymps_preview_title">Pré-visualização do papel de parede</string>
@@ -1341,7 +1321,6 @@
     <string name="coloros_experience_lockscreen_glass_summary">Ícone de cadeado e atalhos de vidro no estilo ColorOS</string>
     <!-- Volume panel style -->
     <string name="volume_panel_style_title">Estilo do painel de volume</string>
-    <string name="volume_panel_style_summary">Aparência do painel de volume</string>
     <string name="volume_panel_style_stock">Padrão</string>
     <string name="volume_panel_style_expandable">Expansível</string>
     <string name="volume_panel_style_oneui">One UI</string>
@@ -1510,30 +1489,6 @@
     <string name="reboot_required_title">É necessário reiniciar</string>
     <string name="action_later">Mais tarde</string>
     <!-- Hardware key actions (shared by buttons, gestures) -->
-    <string name="hardware_keys_action_nothing">Nenhuma ação</string>
-    <string name="hardware_keys_action_menu">Abrir/fechar menu</string>
-    <string name="hardware_keys_action_app_switch">Apps recentes</string>
-    <string name="hardware_keys_action_search">Assistente de pesquisa</string>
-    <string name="hardware_keys_action_voice_search">Pesquisa por voz</string>
-    <string name="hardware_keys_action_in_app_search">Pesquisa no app</string>
-    <string name="hardware_keys_action_launch_camera">Abrir câmera</string>
-    <string name="hardware_keys_action_sleep">Desligar a tela</string>
-    <string name="hardware_keys_action_last_app">Último app</string>
-    <string name="hardware_keys_action_split_screen">Dividir a tela</string>
-    <string name="hardware_keys_action_close_app">Encerrar app</string>
-    <string name="hardware_keys_action_play_pause_music">Reproduzir/pausar música</string>
-    <string name="hardware_keys_action_torch">Ligar/desligar a lanterna</string>
-    <string name="hardware_keys_action_screenshot">Tirar uma captura de tela</string>
-    <string name="hardware_keys_action_partial_screenshot">Captura parcial da tela</string>
-    <string name="hardware_keys_action_volume_panel">Alternar painel de volume</string>
-    <string name="hardware_keys_action_clear_all_notifications">Limpar todas as notificações</string>
-    <string name="hardware_keys_action_notifications_panel">Alternar painel de notificações</string>
-    <string name="hardware_keys_action_expand_qs_panel">Expandir Configurações rápidas</string>
-    <string name="hardware_keys_action_ringer_modes">Alterar modo de toque</string>
-    <string name="hardware_keys_action_power_menu">Menu liga/desliga</string>
-    <string name="hardware_keys_action_contextual_search">Circule para pesquisar</string>
-    <string name="hardware_keys_action_silence_call">Silenciar chamada recebida</string>
-    <string name="hardware_keys_action_launch_app">Abrir app</string>
     <string name="launch_app_summary">Abrir <xliff:g id="app" example="Chrome">%1$s</xliff:g></string>
     <string name="launch_app_shortcut_summary">Abrir <xliff:g id="app" example="Chrome">%1$s</xliff:g>: <xliff:g id="shortcut" example="New tab">%2$s</xliff:g></string>
     <string name="launch_app_no_selection">Nenhum app selecionado</string>
@@ -1566,18 +1521,12 @@
     <string name="charging_plug_default_hint">A animação de conexão padrão é exibida na tela de bloqueio e não tem pré-visualização aqui</string>
     <string name="charging_plug_preview_label">Carregando</string>
     <string name="charging_ripple_opacity_title">Opacidade da ondulação</string>
-    <string name="charging_ripple_opacity_summary">Ajustar a visibilidade das ondas</string>
     <string name="charging_glow_intensity_title">Intensidade do halo</string>
-    <string name="charging_glow_intensity_summary">Ajustar o halo e o brilho das partículas</string>
-    <string name="charging_arc_count_title">Número de ondas</string>
-    <string name="charging_arc_count_summary">Definir quantas ondas aparecem</string>
     <string name="charging_appearance_category_title">Aparência</string>
     <string name="charging_color_mode_title">Modo de cor</string>
     <string name="charging_display_category_title">Opções de exibição</string>
     <string name="charging_show_on_lockscreen_title">Mostrar na tela de bloqueio</string>
-    <string name="charging_show_on_lockscreen_summary">Mostrar animação quando a tela de bloqueio estiver visível</string>
     <string name="charging_show_on_aod_title">Mostrar na tela sempre ativa</string>
-    <string name="charging_show_on_aod_summary">Mostrar animação no modo tela ambiente</string>
     <!-- Emoji style -->
     <string name="emoji_style_title">Estilo de emoji</string>
     <string name="emoji_style_stock">Padrão</string>

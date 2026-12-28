@@ -61,7 +61,6 @@
     <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
         android:key="status_bar_custom_header_height"
         android:title="@string/quick_settings_header_offset_title"
-        android:summary="@string/quick_settings_header_offset_summary"
         android:max="200"
         settings:min="100"
         android:defaultValue="142"
