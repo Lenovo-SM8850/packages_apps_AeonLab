@@ -34,6 +34,7 @@ class ColorOSExperienceSettings : SettingsPreferenceFragment() {
                 putInt(part.key, if (on) 1 else 0)
                 findPreference<SwitchPreferenceCompat>(part.key)?.isChecked = on
             }
+            if (!on) leaveColorOSVolumeStyle()
             true
         }
         PARTS.forEach { part ->
@@ -59,13 +60,23 @@ class ColorOSExperienceSettings : SettingsPreferenceFragment() {
     }
 
     // The part if it was set, else the master switch, else off. This is the order SystemUI
-    // reads them in.
+    // reads them in, and its volume panel style turns the volume part on as well.
     private fun readPart(part: Part): Boolean {
+        if (part.key == KEY_VOLUME && isColorOSVolumeStyle()) return true
         val resolver = requireContext().contentResolver
         val own = Settings.Secure.getIntForUser(resolver, part.key, UNSET, UserHandle.USER_CURRENT)
         if (own != UNSET) return own == 1
         return Settings.Secure.getIntForUser(
             resolver, KEY_MASTER, 0, UserHandle.USER_CURRENT) == 1
+    }
+
+    // SystemUI draws the ColorOS volume panel for this style too, whatever cos_volume says.
+    private fun isColorOSVolumeStyle(): Boolean =
+        Settings.Secure.getIntForUser(requireContext().contentResolver, KEY_VOLUME_PANEL_STYLE,
+            VolumePanelPreviewView.STOCK, UserHandle.USER_CURRENT) == VolumePanelPreviewView.COLOR_OS
+
+    private fun leaveColorOSVolumeStyle() {
+        if (isColorOSVolumeStyle()) putInt(KEY_VOLUME_PANEL_STYLE, VolumePanelPreviewView.STOCK)
     }
 
     private fun putInt(key: String, value: Int) =
@@ -78,11 +89,13 @@ class ColorOSExperienceSettings : SettingsPreferenceFragment() {
 
     private companion object {
         const val KEY_MASTER = "cos_experience"
+        const val KEY_VOLUME = "cos_volume"
+        const val KEY_VOLUME_PANEL_STYLE = "volume_panel_style"
         const val UNSET = -1
 
         val PARTS = listOf(
             Part("cos_media"),
-            Part("cos_volume"),
+            Part(KEY_VOLUME),
             Part("cos_mobile_icons"),
             Part("cos_lockscreen_glass"),
             Part("cos_shade"),

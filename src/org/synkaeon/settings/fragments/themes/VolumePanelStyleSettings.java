@@ -113,7 +113,7 @@ public class VolumePanelStyleSettings extends SettingsPreferenceFragment impleme
         final int style = Settings.Secure.getIntForUser(resolver, KEY_VOLUME_PANEL_STYLE, 0,
                 UserHandle.USER_CURRENT);
         return style >= 0 && style <= VolumePanelPreviewView.PLASMA
-                && style != VolumePanelPreviewView.COLOR_OS ? style : VolumePanelPreviewView.STOCK;
+                ? style : VolumePanelPreviewView.STOCK;
     }
 
     private void applyStyle(int style) {
