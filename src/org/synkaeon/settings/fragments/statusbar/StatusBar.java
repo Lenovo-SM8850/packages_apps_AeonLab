@@ -115,10 +115,9 @@ public class StatusBar extends TilePageFragment implements
                 (LineageSystemSettingListPreference) findPreference(QUICK_PULLDOWN);
         mQuickPulldown.setOnPreferenceChangeListener(this);
 
-        // Adjust status bar preferences for RTL
-        if (getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) {
+        // The sides are the start and the end of the status bar.
+        if (isRtl()) {
             mQuickPulldown.setEntries(R.array.status_bar_quick_qs_pulldown_entries_rtl);
-            mQuickPulldown.setEntryValues(R.array.status_bar_quick_qs_pulldown_values_rtl);
         }
 
         mIconsCategory = findPreference(KEY_ICONS_CATEGORY);
@@ -434,6 +433,10 @@ public class StatusBar extends TilePageFragment implements
         }
     }
 
+    private boolean isRtl() {
+        return getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+    }
+
     private void updateQuickPulldownSummary(int value) {
         String summary="";
         switch (value) {
@@ -449,7 +452,7 @@ public class StatusBar extends TilePageFragment implements
             case PULLDOWN_DIR_RIGHT:
                 summary = getResources().getString(
                     R.string.status_bar_quick_qs_pulldown_summary,
-                    getResources().getString(value == PULLDOWN_DIR_LEFT
+                    getResources().getString((value == PULLDOWN_DIR_LEFT) != isRtl()
                         ? R.string.status_bar_quick_qs_pulldown_summary_left
                         : R.string.status_bar_quick_qs_pulldown_summary_right));
                 break;

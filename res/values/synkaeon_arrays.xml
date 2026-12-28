@@ -191,13 +191,6 @@
         <item>3</item>
     </string-array>
 
-    <string-array name="status_bar_quick_qs_pulldown_values_rtl" translatable="false">
-        <item>2</item>
-        <item>1</item>
-        <item>0</item>
-        <item>3</item>
-    </string-array>
-
     <!-- Status bar/Clock & date-->
     <string-array name="status_bar_clock_position_entries" translatable="false">
         <item>@string/status_bar_clock_position_right</item>
