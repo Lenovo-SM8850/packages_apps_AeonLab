@@ -21,6 +21,11 @@
         android:key="quick_settings_interface_category"
         android:title="@string/quick_settings_interface_category">
 
+        <org.synkaeon.settings.preferences.FeatureTilePreference
+            android:key="qs_panel_style_page"
+            android:title="@string/qs_panel_style_title"
+            android:fragment="org.synkaeon.settings.fragments.quicksettings.QsPanelStyleSettings" />
+
         <!-- QS Header -->
         <org.synkaeon.settings.preferences.SystemSettingPrimarySwitchPreference
             android:key="status_bar_custom_header"
@@ -151,19 +156,6 @@
             android:title="@string/qs_widget_slider_corner_title"
             android:summary="@string/qs_widget_slider_corner_summary"
             android:defaultValue="false" />-->
-
-        <org.synkaeon.settings.preferences.FeatureTilePreference
-            android:key="qs_panel_style_page"
-            android:title="@string/qs_panel_style_title"
-            android:fragment="org.synkaeon.settings.fragments.quicksettings.QsPanelStyleSettings" />
-
-        <!-- Shade look and blur, a link to the page under Themes -->
-        <org.synkaeon.settings.preferences.FeatureTilePreference
-            android:key="glass_blur_settings"
-            android:title="@string/glass_blur_title"
-            android:summary="@string/glass_blur_summary"
-            android:fragment="org.synkaeon.settings.fragments.themes.GlassBlurSettings"
-            settings:searchable="false" />
 
         <!-- Shade layout -->
         <org.synkaeon.settings.preferences.FeatureTilePreference
