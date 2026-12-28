@@ -29,7 +29,6 @@ import org.json.JSONObject
 import org.synkaeon.settings.preferences.CustomSeekBarPreference
 import org.synkaeon.settings.preferences.colorpicker.ColorPickerPreference
 import org.synkaeon.settings.utils.WallpaperAppUtils
-import org.synkaeon.settings.utils.toArgb
 
 class ColorsSettingsFragment : SettingsPreferenceFragment(), 
     Preference.OnPreferenceChangeListener {
@@ -104,6 +103,14 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         useSecondarySeed.onPreferenceChangeListener = this
 
         secondarySeedColorPref.onPreferenceChangeListener = this
+
+        // Registered here so that a dialog restored with the page still reports its color.
+        parentFragmentManager.setFragmentResultListener(
+            WallpaperColorPickerDialogFragment.REQUEST_KEY, this
+        ) { _, result ->
+            applySeedColor(result.getInt(WallpaperColorPickerDialogFragment.RESULT_COLOR))
+            updateSeedColor()
+        }
     }
 
     override fun onResume() {
@@ -185,10 +192,6 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
     private fun showWallpaperColorPickerDialog() {
         try {
             val dialog = WallpaperColorPickerDialogFragment.newInstance()
-            dialog.setOnColorSelectedListener { color ->
-                applySeedColor(color.toArgb())
-                updateSeedColor()
-            }
             dialog.show(parentFragmentManager, WallpaperColorPickerDialogFragment.TAG)
         } catch (e: Exception) {
             e.printStackTrace()

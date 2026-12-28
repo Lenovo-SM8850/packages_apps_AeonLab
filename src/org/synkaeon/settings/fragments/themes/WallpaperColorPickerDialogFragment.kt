@@ -20,16 +20,14 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.DialogFragment
 import org.synkaeon.settings.fragments.miscellaneous.ExpressiveTheme
 import org.synkaeon.settings.utils.WallpaperColorPickerDialog
+import org.synkaeon.settings.utils.toArgb
 
 class WallpaperColorPickerDialogFragment : DialogFragment() {
-
-    private var onColorSelected: ((Color) -> Unit)? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,7 +47,10 @@ class WallpaperColorPickerDialogFragment : DialogFragment() {
                     WallpaperColorPickerDialog(
                         onDismiss = { dismiss() },
                         onColorSelected = { color ->
-                            onColorSelected?.invoke(color)
+                            parentFragmentManager.setFragmentResult(
+                                REQUEST_KEY,
+                                Bundle().apply { putInt(RESULT_COLOR, color.toArgb()) }
+                            )
                             dismiss()
                         }
                     )
@@ -58,12 +59,10 @@ class WallpaperColorPickerDialogFragment : DialogFragment() {
         }
     }
 
-    fun setOnColorSelectedListener(listener: (Color) -> Unit) {
-        onColorSelected = listener
-    }
-
     companion object {
         const val TAG = "WallpaperColorPickerDialogFragment"
+        const val REQUEST_KEY = "wallpaper_seed_color_request"
+        const val RESULT_COLOR = "color"
 
         fun newInstance(): WallpaperColorPickerDialogFragment {
             return WallpaperColorPickerDialogFragment()
