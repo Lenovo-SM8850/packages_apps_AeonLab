@@ -54,7 +54,7 @@ class LaunchAppPicker : RadioButtonPickerFragment() {
     }
 
     override fun getDefaultKey(): String? =
-        LaunchAppAction.getApp(requireContext(), actionSetting)?.flattenToString()
+        LaunchAppAction.getSelectedApp(requireContext(), actionSetting)?.flattenToString()
 
     override fun setDefaultKey(key: String): Boolean {
         if (actionSetting.isEmpty()) return false

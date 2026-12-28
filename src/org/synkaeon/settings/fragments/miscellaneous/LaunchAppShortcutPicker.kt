@@ -17,6 +17,8 @@ import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
 import com.android.settings.widget.RadioButtonPickerFragment
 import com.android.settingslib.widget.CandidateInfo
+import org.lineageos.internal.util.DeviceKeysConstants.Action
+import org.lineageos.internal.util.KeyActions
 
 class LaunchAppShortcutPicker : RadioButtonPickerFragment() {
 
@@ -44,8 +46,7 @@ class LaunchAppShortcutPicker : RadioButtonPickerFragment() {
             ?.getIcon(DisplayMetrics.DENSITY_DEVICE_STABLE)
 
         val candidates = mutableListOf<CandidateInfo>(
-            Candidate(KEY_APP, context.getString(R.string.hardware_keys_action_launch_app),
-                appIcon))
+            Candidate(KEY_APP, KeyActions.getLabel(context, Action.LAUNCH_APP), appIcon))
         LaunchAppAction.queryShortcuts(context, app.packageName).forEach {
             candidates.add(ShortcutCandidate(launcherApps, it))
         }
@@ -54,7 +55,7 @@ class LaunchAppShortcutPicker : RadioButtonPickerFragment() {
 
     override fun getDefaultKey(): String? {
         val context = requireContext()
-        if (LaunchAppAction.getApp(context, actionSetting) != app) return null
+        if (LaunchAppAction.getSelectedApp(context, actionSetting) != app) return null
         val shortcutId = LaunchAppAction.getShortcut(context, actionSetting) ?: return KEY_APP
         return SHORTCUT_PREFIX + shortcutId
     }

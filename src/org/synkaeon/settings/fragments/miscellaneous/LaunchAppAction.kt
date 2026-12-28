@@ -16,6 +16,7 @@ import android.content.pm.ShortcutInfo
 import android.os.Bundle
 import android.os.Process
 import android.os.UserHandle
+import android.provider.Settings
 import android.util.Log
 import com.android.settings.R
 import com.android.settings.core.SubSettingLauncher
@@ -23,6 +24,7 @@ import lineageos.providers.LineageSettings
 import org.lineageos.internal.util.DeviceKeysConstants.Action
 import org.lineageos.internal.util.DeviceKeysConstants.getLaunchAppSetting
 import org.lineageos.internal.util.DeviceKeysConstants.getLaunchShortcutSetting
+import org.lineageos.internal.util.KeyActions
 
 object LaunchAppAction {
     private const val TAG = "LaunchAppAction"
@@ -30,10 +32,43 @@ object LaunchAppAction {
     const val EXTRA_ACTION_SETTING = "launch_app_action_setting"
     const val EXTRA_COMPONENT = "launch_app_component"
 
-    /** The list preference value of the "Open app" action. */
-    @JvmField val VALUE: String = Action.LAUNCH_APP.ordinal.toString()
+    /** Status bar taps are stored in Settings.System, all other gestures in LineageSettings. */
+    private fun isSystemSetting(actionSetting: String): Boolean =
+        actionSetting == Settings.System.STATUS_BAR_DOUBLE_TAP_ACTION ||
+            actionSetting == Settings.System.STATUS_BAR_TRIPLE_TAP_ACTION
 
-    @JvmStatic fun isLaunchApp(value: Any?): Boolean = value?.toString() == VALUE
+    @JvmStatic
+    fun getAction(context: Context, actionSetting: String, default: Action): Action {
+        val resolver = context.contentResolver
+        return Action.fromIntSafe(if (isSystemSetting(actionSetting)) {
+            Settings.System.getIntForUser(resolver, actionSetting, default.value,
+                UserHandle.USER_CURRENT)
+        } else {
+            LineageSettings.System.getIntForUser(resolver, actionSetting, default.value,
+                UserHandle.USER_CURRENT)
+        })
+    }
+
+    @JvmStatic
+    fun setAction(context: Context, actionSetting: String, action: Action) {
+        val resolver = context.contentResolver
+        if (isSystemSetting(actionSetting)) {
+            Settings.System.putIntForUser(resolver, actionSetting, action.value,
+                UserHandle.USER_CURRENT)
+        } else {
+            LineageSettings.System.putIntForUser(resolver, actionSetting, action.value,
+                UserHandle.USER_CURRENT)
+        }
+    }
+
+    /** Label of [action], or of what it opens if it is "Open app". */
+    @JvmStatic
+    fun getActionSummary(context: Context, actionSetting: String, action: Action): CharSequence =
+        if (action == Action.LAUNCH_APP) {
+            getSummary(context, actionSetting)
+        } else {
+            KeyActions.getLabel(context, action)
+        }
 
     /** Opens the app picker that sets [actionSetting] to "Open app" once an app is picked. */
     @JvmStatic
@@ -42,7 +77,7 @@ object LaunchAppAction {
         SubSettingLauncher(context)
             .setDestination(LaunchAppPicker::class.java.name)
             .setArguments(Bundle().apply { putString(EXTRA_ACTION_SETTING, actionSetting) })
-            .setTitleText(title ?: context.getString(R.string.hardware_keys_action_launch_app))
+            .setTitleText(title ?: KeyActions.getLabel(context, Action.LAUNCH_APP))
             .setSourceMetricsCategory(sourceMetricsCategory)
             .launch()
     }
@@ -53,6 +88,15 @@ object LaunchAppAction {
             getLaunchAppSetting(actionSetting), UserHandle.USER_CURRENT)
         return if (app.isNullOrEmpty()) null else ComponentName.unflattenFromString(app)
     }
+
+    /** The app [actionSetting] opens, or null while it is set to another action. */
+    @JvmStatic
+    fun getSelectedApp(context: Context, actionSetting: String): ComponentName? =
+        if (getAction(context, actionSetting, Action.NOTHING) == Action.LAUNCH_APP) {
+            getApp(context, actionSetting)
+        } else {
+            null
+        }
 
     @JvmStatic
     fun getShortcut(context: Context, actionSetting: String): String? {
@@ -69,8 +113,7 @@ object LaunchAppAction {
             app.flattenToString(), UserHandle.USER_CURRENT)
         LineageSettings.System.putStringForUser(resolver, getLaunchShortcutSetting(actionSetting),
             shortcutId ?: "", UserHandle.USER_CURRENT)
-        LineageSettings.System.putIntForUser(resolver, actionSetting,
-            Action.LAUNCH_APP.ordinal, UserHandle.USER_CURRENT)
+        setAction(context, actionSetting, Action.LAUNCH_APP)
     }
 
     /** Label of the app (and shortcut) [actionSetting] opens, for list summaries. */

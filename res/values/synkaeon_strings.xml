@@ -1807,38 +1807,12 @@
     <string name="reboot_required_title">Reboot required</string>
     <string name="action_later">Later</string>
 
-    <!-- Hardware key actions (shared by buttons, gestures) -->
-    <string name="hardware_keys_action_nothing">No action</string>
-    <string name="hardware_keys_action_menu">Open/close menu</string>
-    <string name="hardware_keys_action_app_switch">Recent apps</string>
-    <string name="hardware_keys_action_search">Search assistant</string>
-    <string name="hardware_keys_action_voice_search">Voice search</string>
-    <string name="hardware_keys_action_in_app_search">In-app search</string>
-    <string name="hardware_keys_action_launch_camera">Launch camera</string>
-    <string name="hardware_keys_action_sleep">Turn screen off</string>
-    <string name="hardware_keys_action_last_app">Last app</string>
-    <string name="hardware_keys_action_split_screen">Split screen</string>
-    <string name="hardware_keys_action_close_app">Kill app</string>
-    <string name="hardware_keys_action_play_pause_music">Play/pause music</string>
-    <string name="hardware_keys_action_torch">Toggle flashlight</string>
-    <string name="hardware_keys_action_screenshot">Take screenshot</string>
-    <string name="hardware_keys_action_partial_screenshot">Take partial screenshot</string>
-    <string name="hardware_keys_action_volume_panel">Toggle volume panel</string>
-    <string name="hardware_keys_action_clear_all_notifications">Clear all notifications</string>
-    <string name="hardware_keys_action_notifications_panel">Toggle notification panel</string>
-    <string name="hardware_keys_action_expand_qs_panel">Expand quick settings</string>
-    <string name="hardware_keys_action_ringer_modes">Change ringer mode</string>
-    <string name="hardware_keys_action_power_menu">Power menu</string>
-    <string name="hardware_keys_action_contextual_search">Circle to Search</string>
-    <string name="hardware_keys_action_silence_call">Silence incoming call</string>
-    <string name="hardware_keys_action_launch_app">Open app</string>
+    <!-- "Open app" action of keys and gestures -->
     <string name="launch_app_summary">Open <xliff:g id="app" example="Chrome">%1$s</xliff:g></string>
     <string name="launch_app_shortcut_summary">Open <xliff:g id="app" example="Chrome">%1$s</xliff:g>: <xliff:g id="shortcut" example="New tab">%2$s</xliff:g></string>
     <string name="launch_app_no_selection">No app selected</string>
     <string name="launch_app_not_installed">App not installed</string>
     <string name="launch_app_shortcuts_a11y">Shortcuts of <xliff:g id="app" example="Chrome">%1$s</xliff:g></string>
-
-    <string name="hardware_keys_action_floating_window">Floating window</string>
 
     <!-- Gestures -->
     <string name="three_fingers_swipe_title">Three-finger swipe</string>
