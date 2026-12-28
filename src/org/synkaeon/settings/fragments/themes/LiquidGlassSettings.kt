@@ -6,10 +6,9 @@ package org.synkaeon.settings.fragments.themes
 
 import android.content.Context
 import android.os.Bundle
-import android.os.UserHandle
-import android.provider.Settings
 import android.view.View
 import androidx.preference.Preference
+import androidx.preference.PreferenceGroup
 
 import com.android.internal.logging.nano.MetricsProto
 
@@ -17,6 +16,8 @@ import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settingslib.search.SearchIndexable
+
+import org.synkaeon.settings.utils.PreferenceUtils
 
 /**
  * The fine tuning of Liquid Glass, whose switch and style are on [GlassBlurSettings]. A preview of
@@ -51,13 +52,44 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
 
     override fun onResume() {
         super.onResume()
-        // Search opens this page with Liquid Glass off too.
-        preferenceScreen.isEnabled = Settings.Secure.getIntForUser(
-            requireContext().contentResolver, ShadeLook.KEY_LIQUID_GLASS, 0,
-            UserHandle.USER_CURRENT) != 0
+        updateStates(ShadeLook.read(requireContext()))
         val hidden = hiddenKeys(requireContext())
-        IOS_KEYS.forEach { findPreference<Preference>(it)?.isVisible = it !in hidden }
+        (IOS_KEYS + LiquidGlassPreviewView.KEY_SLIDER_STYLE).forEach {
+            findPreference<Preference>(it)?.isVisible = it !in hidden
+        }
         applyToPreview { }
+    }
+
+    // Search opens this page with Liquid Glass off too.
+    private fun updateStates(look: ShadeLook) {
+        PreferenceUtils.getAllPreferences(preferenceScreen)
+            .filter { it !is PreferenceGroup && it.key != KEY_INFO }
+            .forEach { it.isEnabled = isUsed(it.key, look) }
+        findPreference<Preference>(KEY_INFO)?.apply {
+            isVisible = !look.isLiquidGlassOn || !look.isShadeBlurOn
+            setTitle(
+                if (look.isLiquidGlassOn) R.string.liquid_glass_fine_tuning_needs_blur
+                else R.string.liquid_glass_fine_tuning_needs_glass
+            )
+        }
+        findPreference<Preference>(LiquidGlassPreviewView.KEY_DUAL_TONE)?.setSummary(
+            when {
+                !look.isLiquidGlassOn -> R.string.liquid_glass_dual_tone_summary
+                look.kind == ShadeLook.Kind.NOTHING_PANEL -> R.string.shade_look_not_nothing
+                look.kind == ShadeLook.Kind.COLOROS -> R.string.shade_look_not_coloros
+                !look.isBlurred -> R.string.shade_look_not_blurred
+                else -> R.string.liquid_glass_dual_tone_summary
+            }
+        )
+    }
+
+    private fun isUsed(key: String, look: ShadeLook): Boolean = when {
+        !look.isLiquidGlassOn -> look.kind == ShadeLook.Kind.COLOROS && key in COLOROS_SHADE_KEYS
+        key == LiquidGlassPreviewView.KEY_DUAL_TONE ->
+            look.kind == ShadeLook.Kind.LIQUID_GLASS ||
+                look.kind == ShadeLook.Kind.COLOROS_WITH_LIQUID_GLASS
+        !look.isShadeBlurOn -> key in WINDOW_KEYS
+        else -> true
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -85,13 +117,23 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
         private val IOS_KEYS =
             listOf(LiquidGlassPreviewView.KEY_REFRACTION, "liquid_glass_dispersion")
 
-        // The ColorOS style is frosted and does not refract.
-        private fun hiddenKeys(context: Context): List<String> =
-            if (LiquidGlassPreviewView.readStyle(context) == LiquidGlassPreviewView.STYLE_IOS) {
-                emptyList()
-            } else {
-                IOS_KEYS
+        private const val KEY_INFO = "liquid_glass_fine_tuning_info"
+
+        /** What the ColorOS shade takes with Liquid Glass off. */
+        private val COLOROS_SHADE_KEYS = setOf("liquid_glass_qs_blur", "liquid_glass_notif_tint")
+
+        /** What the window manager hands to the glass of all windows, with the shade blur off too. */
+        private val WINDOW_KEYS =
+            IOS_KEYS + listOf("liquid_glass_tint", "liquid_glass_highlight")
+
+        // The ColorOS style is frosted and does not refract. The modular panels have sliders of
+        // their own.
+        private fun hiddenKeys(context: Context): List<String> = buildList {
+            if (LiquidGlassPreviewView.readStyle(context) != LiquidGlassPreviewView.STYLE_IOS) {
+                addAll(IOS_KEYS)
             }
+            if (ShadeLook.hasModularPanel(context)) add(LiquidGlassPreviewView.KEY_SLIDER_STYLE)
+        }
 
         @JvmField
         val SEARCH_INDEX_DATA_PROVIDER =

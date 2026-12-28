@@ -8,6 +8,14 @@
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/liquid_glass_fine_tuning_title">
 
+    <!-- Why settings below are disabled -->
+    <Preference
+        android:key="liquid_glass_fine_tuning_info"
+        android:title="@string/liquid_glass_fine_tuning_needs_glass"
+        android:selectable="false"
+        settings:isPreferenceVisible="false"
+        settings:searchable="false" />
+
     <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="liquid_glass_category"
         android:title="@string/liquid_glass_title">

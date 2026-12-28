@@ -43,6 +43,7 @@ import com.android.settingslib.widget.LayoutPreference;
 
 import com.android.settings.core.SubSettingLauncher;
 import org.synkaeon.settings.preferences.SecureSettingListPreference;
+import org.synkaeon.settings.preferences.SecureSettingSwitchPreference;
 import org.synkaeon.settings.utils.DeviceUtils;
 import org.synkaeon.settings.utils.PreferenceUtils;
 
@@ -64,6 +65,11 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
     private static final String KEY_GRADIENT_COLOR_START = "lock_screen_custom_clock_gradient_color_start";
     private static final String KEY_GRADIENT_COLOR_END = "lock_screen_custom_clock_gradient_color_end";
     private static final String KEY_CLOCK_FONT = "lock_clock_font";
+    private static final String KEY_ALBUM_ART_COLOR = "lock_screen_custom_clock_album_art_color";
+    private static final String KEY_COLOR_CATEGORY = "lock_screen_custom_clock_color_category";
+    private static final String KEY_GRADIENT_CATEGORY = "lock_screen_custom_clock_gradient_category";
+    private static final String KEY_MARGIN_START = "lock_screen_custom_clock_margin_start";
+    private static final String KEY_DOUBLE_LINE_CLOCK = "lockscreen_double_line_clock_link";
 
     private static final String KEY_CLOCK_COLOR_MODE = "lock_screen_custom_clock_color_mode";
 
@@ -77,6 +83,7 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
     private Preference mClockFontPref;
     private Preference mClockColorPref;
     private SecureSettingListPreference mClockColorModePref;
+    private SecureSettingSwitchPreference mGradientEnabledPref;
     private Preference mGradientColorStartPref;
     private Preference mGradientColorEndPref;
 
@@ -123,14 +130,44 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
             updateClockPrefs(mClockColorModePref, mClockColorModePref.getValue());
         }
 
+        mGradientEnabledPref = findPreference(KEY_GRADIENT_ENABLED);
+        mGradientEnabledPref.setOnPreferenceChangeListener(this);
+        updateSolidColorPrefs(mGradientEnabledPref.isChecked());
     }
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         if (preference == mClockColorModePref) {
             updateClockPrefs(mClockColorModePref, newValue);
+        } else if (preference == mGradientEnabledPref) {
+            updateSolidColorPrefs((Boolean) newValue);
         }
         return true;
+    }
+
+    /** The gradient replaces every other color of the clock. */
+    private void updateSolidColorPrefs(boolean gradientEnabled) {
+        final Preference albumArtColor = findPreference(KEY_ALBUM_ART_COLOR);
+        albumArtColor.setEnabled(!gradientEnabled);
+        albumArtColor.setSummary(gradientEnabled
+                ? R.string.lockscreen_custom_clock_gradient_overrides
+                : R.string.clock_album_art_color_summary);
+        mClockColorModePref.setEnabled(!gradientEnabled);
+        mClockColorModePref.setSummary(gradientEnabled
+                ? getString(R.string.lockscreen_custom_clock_gradient_overrides) : "%s");
+        mClockColorPref.setEnabled(!gradientEnabled);
+    }
+
+    /** The lock screen widgets keep the clock at its small size. */
+    private void updateDoubleLineClockPref() {
+        final boolean widgetsEnabled = Settings.System.getIntForUser(
+                getContext().getContentResolver(), "lockscreen_widgets_enabled", 0,
+                UserHandle.USER_CURRENT) != 0;
+        final Preference doubleLineClock = findPreference(KEY_DOUBLE_LINE_CLOCK);
+        doubleLineClock.setEnabled(!widgetsEnabled);
+        doubleLineClock.setSummary(widgetsEnabled
+                ? R.string.lockscreen_double_line_clock_widgets_info
+                : R.string.lockscreen_settings_title);
     }
 
     @Override
@@ -164,6 +201,11 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
                                 p.setVisible(true);
                             }
                         }
+                        final ClockUtils.ClockDef clock = CLOCKS.get(mClockPosition);
+                        findPreference(KEY_COLOR_CATEGORY).setVisible(!clock.getNoColor());
+                        findPreference(KEY_GRADIENT_CATEGORY).setVisible(!clock.getNoColor());
+                        findPreference(KEY_MARGIN_START)
+                                .setVisible(!clock.getNoHorizontalMargin());
                     }
                 }
             }
@@ -353,6 +395,7 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
         syncWithAppliedClock();
         updateClockName(mClockPosition);
         updateClockPrefs(clockPreviewPref);
+        updateDoubleLineClockPref();
         updateClockColorSummary();
         updateGradientColorSummary(mGradientColorStartPref, KEY_GRADIENT_COLOR_START, 0xFF00E5FF);
         updateGradientColorSummary(mGradientColorEndPref, KEY_GRADIENT_COLOR_END, 0xFFFF2DAA);

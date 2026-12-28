@@ -32,6 +32,10 @@ import com.android.settingslib.search.SearchIndexable;
 import java.util.Collections;
 import java.util.List;
 
+import org.synkaeon.settings.preferences.SystemSettingSeekBarPreference;
+
+import org.json.JSONObject;
+
 @SearchIndexable
 public class LayoutSettings extends SettingsPreferenceFragment {
 
@@ -77,9 +81,29 @@ public class LayoutSettings extends SettingsPreferenceFragment {
         for (String key : AOSP_GRID_KEYS) {
             findPreference(key).setVisible(visible);
         }
+
+        // The Quick Settings editor has columns and rows of its own for the Remix style.
+        final JSONObject tweaks = QsPanelState.getRemixTweaks(getContext());
+        final int columnsReason = tweaks != null && tweaks.has("columns")
+                ? R.string.quick_settings_set_in_editor : 0;
+        final int rowsReason = tweaks != null
+                && (tweaks.optBoolean("scroll") || tweaks.has("rowsPerPage"))
+                ? R.string.quick_settings_set_in_editor : 0;
+        setUnavailable("qs_tiles_columns", columnsReason);
+        setUnavailable("qs_tiles_columns_landscape", columnsReason);
+        setUnavailable("qs_tiles_rows", rowsReason);
+        setUnavailable("qs_tiles_rows_landscape", rowsReason);
+        setUnavailable("qqs_tiles_rows", QsPanelState.isDualShade(getContext())
+                ? R.string.shade_layout_quick_pulldown_unavailable : 0);
     }
 
-    private static boolean usesAospGrid(Context context) {
+    private void setUnavailable(String key, int reason) {
+        final SystemSettingSeekBarPreference pref = findPreference(key);
+        pref.setEnabled(reason == 0);
+        pref.setSummary(reason == 0 ? null : getText(reason));
+    }
+
+    static boolean usesAospGrid(Context context) {
         switch (Settings.System.getIntForUser(context.getContentResolver(),
                 Settings.System.QS_PANEL_STYLE, QsPanelStyleSettings.PANEL_STYLE_AOSP,
                 UserHandle.USER_CURRENT)) {

@@ -36,6 +36,7 @@ import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settings.SettingsPreferenceFragment;
 import com.android.settingslib.search.SearchIndexable;
 
+import java.util.Arrays;
 import java.util.Date;
 
 import lineageos.preference.LineageSystemSettingListPreference;
@@ -56,6 +57,11 @@ public class Clock extends SettingsPreferenceFragment
 
     private static final String KEY_CLOCK_CHIP = "statusbar_clock_chip";
     private static final String STATUS_BAR_CLOCK_STYLE = "status_bar_clock";
+    private static final String STATUS_BAR_CLOCK_AUTO_HIDE = "status_bar_clock_auto_hide";
+    private static final String CLOCK_POSITION_LEFT = "2";
+    // Written by the status bar tuner of SystemUI
+    private static final String ICON_HIDE_LIST = "icon_blacklist";
+    private static final String CLOCK_SLOT = "clock";
     private static final String STATUS_BAR_AM_PM = "status_bar_am_pm";
     private static final String CLOCK_DATE_DISPLAY = "status_bar_clock_date_display";
     private static final String CLOCK_DATE_POSITION = "status_bar_clock_date_position";
@@ -100,27 +106,14 @@ public class Clock extends SettingsPreferenceFragment
 
         addPreferencesFromResource(R.xml.status_bar_clock);
 
-        ContentResolver resolver = getActivity().getContentResolver();
-        final Context context = getContext();
-
         mStatusBarClock = findPreference(STATUS_BAR_CLOCK_STYLE);
-
-        // Adjust status bar preferences for RTL
-        if (getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) {
-            if (DeviceUtils.hasCenteredCutout(context)) {
-                mStatusBarClock.setEntries(R.array.status_bar_clock_position_entries_notch_rtl);
-                mStatusBarClock.setEntryValues(R.array.status_bar_clock_position_values_notch_rtl);
-            } else {
-                mStatusBarClock.setEntries(R.array.status_bar_clock_position_entries_rtl);
-                mStatusBarClock.setEntryValues(R.array.status_bar_clock_position_values_rtl);
-            }
-        } else if (DeviceUtils.hasCenteredCutout(context)) {
-            mStatusBarClock.setEntries(R.array.status_bar_clock_position_entries_notch);
-            mStatusBarClock.setEntryValues(R.array.status_bar_clock_position_values_notch);
-        }
+        mStatusBarClock.setOnPreferenceChangeListener((preference, newValue) -> {
+            // Follows the value again after a center that could not be shown.
+            preference.setSummary("%s");
+            return true;
+        });
 
         mClockChip = findPreference(KEY_CLOCK_CHIP);
-        updateClockChipSummary();
 
         mClockChipGradientColorMode = (SystemSettingListPreference)
                 findPreference(KEY_CLOCK_CHIP_GRADIENT_COLOR_MODE);
@@ -138,42 +131,22 @@ public class Clock extends SettingsPreferenceFragment
         mClockChipGradientMaskText = findPreference(KEY_CLOCK_CHIP_GRADIENT_MASK_TEXT);
         mClockChipGradientMaskText.setOnPreferenceChangeListener(this);
 
-        int currentChipStyle = Settings.System.getIntForUser(
-                resolver,
-                Settings.System.STATUSBAR_CLOCK_CHIP,
-                0,
-                UserHandle.USER_CURRENT);
-        updateClockChipGradientPrefsVisibility(currentChipStyle,
-                getClockChipGradientColorMode());
-
         mStatusBarAmPm =
                 (LineageSystemSettingListPreference) findPreference(STATUS_BAR_AM_PM);
-
-        if (DateFormat.is24HourFormat(getActivity())) {
-            mStatusBarAmPm.setEnabled(false);
-            mStatusBarAmPm.setSummary(R.string.status_bar_am_pm_info);
-        }
-
-        int dateDisplay = Settings.System.getIntForUser(resolver,
-                Settings.System.STATUS_BAR_CLOCK_DATE_DISPLAY, 0, UserHandle.USER_CURRENT);
 
         mClockDateDisplay = (SystemSettingListPreference) findPreference(CLOCK_DATE_DISPLAY);
         mClockDateDisplay.setOnPreferenceChangeListener(this);
 
         mClockDatePosition = (SystemSettingListPreference) findPreference(CLOCK_DATE_POSITION);
-        mClockDatePosition.setEnabled(dateDisplay > 0);
         mClockDatePosition.setOnPreferenceChangeListener(this);
 
         mClockDateStyle = (SystemSettingListPreference) findPreference(CLOCK_DATE_STYLE);
-        mClockDateStyle.setEnabled(dateDisplay > 0);
         mClockDateStyle.setOnPreferenceChangeListener(this);
 
         mClockDateFormat = (ListPreference) findPreference(CLOCK_DATE_FORMAT);
         if (mClockDateFormat.getValue() == null) {
             mClockDateFormat.setValue("EEE");
         }
-        parseClockDateFormats();
-        mClockDateFormat.setEnabled(dateDisplay > 0);
         mClockDateFormat.setOnPreferenceChangeListener(this);
     }
 
@@ -183,7 +156,18 @@ public class Clock extends SettingsPreferenceFragment
         final PageHeroPreference hero = findPreference("clock_hero");
         hero.setValue(DateFormat.getTimeFormat(getContext()).format(new Date()));
         hero.setSummary(DateFormat.getLongDateFormat(getContext()).format(new Date()));
+        updateClockPosition();
         updateClockChipSummary();
+        updateClockChipGradientPrefsVisibility(getClockChipStyle(),
+                getClockChipGradientColorMode());
+
+        final boolean is24Hour = DateFormat.is24HourFormat(getActivity());
+        mStatusBarAmPm.setEnabled(!is24Hour);
+        mStatusBarAmPm.setSummary(is24Hour ? getString(R.string.status_bar_am_pm_info) : "%s");
+
+        parseClockDateFormats();
+        updateDatePrefs(Settings.System.getIntForUser(getActivity().getContentResolver(),
+                Settings.System.STATUS_BAR_CLOCK_DATE_DISPLAY, 0, UserHandle.USER_CURRENT));
     }
 
     @Override
@@ -225,15 +209,7 @@ public class Clock extends SettingsPreferenceFragment
             return true;
         } else if (preference == mClockDateDisplay) {
           int val = Integer.parseInt((String) newValue);
-          if (val == 0) {
-              mClockDatePosition.setEnabled(false);
-              mClockDateStyle.setEnabled(false);
-              mClockDateFormat.setEnabled(false);
-          } else {
-              mClockDatePosition.setEnabled(true);
-              mClockDateStyle.setEnabled(true);
-              mClockDateFormat.setEnabled(true);
-          }
+          updateDatePrefs(val);
           return true;
         } else if (preference == mClockDatePosition) {
             parseClockDateFormats();
@@ -297,6 +273,49 @@ public class Clock extends SettingsPreferenceFragment
             }
         }
         mClockDateFormat.setEntries(parsedDateEntries);
+    }
+
+    private void updateClockPosition() {
+        final Context context = getContext();
+        final boolean rtl = getResources().getConfiguration().getLayoutDirection()
+                == View.LAYOUT_DIRECTION_RTL;
+        // The cutout and the island take the center, and SystemUI moves the clock to the start.
+        if (DeviceUtils.hasCenteredCutout(context)
+                || DynamicIslandChoice.Companion.get(context) == DynamicIslandChoice.ISLAND) {
+            mStatusBarClock.setEntries(rtl ? R.array.status_bar_clock_position_entries_notch_rtl
+                    : R.array.status_bar_clock_position_entries_notch);
+            mStatusBarClock.setEntryValues(rtl ? R.array.status_bar_clock_position_values_notch_rtl
+                    : R.array.status_bar_clock_position_values_notch);
+        } else {
+            mStatusBarClock.setEntries(rtl ? R.array.status_bar_clock_position_entries_rtl
+                    : R.array.status_bar_clock_position_entries);
+            mStatusBarClock.setEntryValues(rtl ? R.array.status_bar_clock_position_values_rtl
+                    : R.array.status_bar_clock_position_values);
+        }
+
+        final String hidden = Settings.Secure.getStringForUser(context.getContentResolver(),
+                ICON_HIDE_LIST, UserHandle.USER_CURRENT);
+        final boolean shown =
+                hidden == null || !Arrays.asList(hidden.split(",")).contains(CLOCK_SLOT);
+        mStatusBarClock.setEnabled(shown);
+        if (!shown) {
+            mStatusBarClock.setSummary(R.string.status_bar_clock_unavailable);
+        } else if (mStatusBarClock.getEntry() == null) {
+            mStatusBarClock.setSummary(mStatusBarClock.getEntries()[
+                    mStatusBarClock.findIndexOfValue(CLOCK_POSITION_LEFT)]);
+        } else {
+            mStatusBarClock.setSummary("%s");
+        }
+        final Preference autoHide = findPreference(STATUS_BAR_CLOCK_AUTO_HIDE);
+        autoHide.setEnabled(shown);
+        autoHide.setSummary(shown ? R.string.status_bar_clock_auto_hide_summary
+                : R.string.status_bar_clock_unavailable);
+    }
+
+    private void updateDatePrefs(int dateDisplay) {
+        mClockDatePosition.setEnabled(dateDisplay > 0);
+        mClockDateStyle.setEnabled(dateDisplay > 0);
+        mClockDateFormat.setEnabled(dateDisplay > 0);
     }
 
     private static Integer parseIntegerValue(Object value) {

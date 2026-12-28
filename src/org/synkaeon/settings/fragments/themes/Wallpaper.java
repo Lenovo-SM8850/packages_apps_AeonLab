@@ -15,6 +15,7 @@
  */
 package org.synkaeon.settings.fragments.themes;
 
+import android.app.WallpaperManager;
 import android.os.Bundle;
 import android.os.SystemProperties;
 
@@ -78,9 +79,15 @@ public class Wallpaper extends SettingsPreferenceFragment
         
         mDimLvlPref = findPreference("persist.sys.wallpaper.dim_level");
         mDimLvlPref.setOnPreferenceChangeListener(this);
-        
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        updateLiveWallpaperState();
         updateEffectDependencies(
-                SystemProperties.getInt("persist.sys.wallpaper.effect_type", 0));
+                SystemProperties.getInt("persist.sys.wallpaper.effect_type", 0),
+                SystemProperties.getInt("persist.sys.wallpaper.effect_target", 0));
         updateBlurDependencies(
                 SystemProperties.getInt("persist.sys.wallpaper.blur_enabled", 0));
         updateDimDependencies(
@@ -100,7 +107,12 @@ public class Wallpaper extends SettingsPreferenceFragment
                 || preference == mDimLvlPref) {
             
             if (preference == mEffectTypePref) {
-                updateEffectDependencies(Integer.parseInt((String) newValue));
+                updateEffectDependencies(Integer.parseInt((String) newValue),
+                        SystemProperties.getInt("persist.sys.wallpaper.effect_target", 0));
+            } else if (preference == mEffectTargetPref) {
+                updateEffectDependencies(
+                        SystemProperties.getInt("persist.sys.wallpaper.effect_type", 0),
+                        Integer.parseInt((String) newValue));
             } else if (preference == mBlurWpPref) {
                 updateBlurDependencies(Integer.parseInt((String) newValue));
             } else if (preference == mDimPref) {
@@ -113,12 +125,25 @@ public class Wallpaper extends SettingsPreferenceFragment
         return false;
     }
     
-    private void updateEffectDependencies(int effectType) {
+    /** The effects are drawn by the static wallpaper only. */
+    private void updateLiveWallpaperState() {
+        final WallpaperManager wm = WallpaperManager.getInstance(getContext());
+        final boolean isLive = wm.getWallpaperInfo(WallpaperManager.FLAG_SYSTEM) != null
+                && (wm.getWallpaperId(WallpaperManager.FLAG_LOCK) < 0
+                        || wm.getWallpaperInfo(WallpaperManager.FLAG_LOCK) != null);
+        for (Preference pref : new Preference[] {mBlurWpPref, mEffectTypePref, mDimPref}) {
+            pref.getParent().setEnabled(!isLive);
+            pref.setSummary(isLive ? getString(R.string.wallpaper_effects_live_info) : "%s");
+        }
+    }
+
+    private void updateEffectDependencies(int effectType, int effectTarget) {
+        final boolean isApplied = effectTarget > 0;
         mEffectTargetPref.setVisible(effectType > 0);
-        mVignettePref.setVisible(effectType == 3);
-        mPixelationPref.setVisible(effectType == 4);
-        mSaturationPref.setVisible(effectType == 5);
-        mPosterizePref.setVisible(effectType == 11);
+        mVignettePref.setVisible(isApplied && effectType == 3);
+        mPixelationPref.setVisible(isApplied && effectType == 4);
+        mSaturationPref.setVisible(isApplied && effectType == 5);
+        mPosterizePref.setVisible(isApplied && effectType == 11);
     }
     
     private void updateBlurDependencies(int blurEnabled) {

@@ -20,6 +20,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.database.ContentObserver
+import android.hardware.display.AmbientDisplayConfiguration
 import android.os.BatteryManager
 import android.os.Bundle
 import android.os.Handler
@@ -58,9 +59,9 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
     private var animationStylePref: ListPreference? = null
     private var rippleOpacityPref: SystemSettingSeekBarPreference? = null
     private var glowIntensityPref: SystemSettingSeekBarPreference? = null
-    private var arcCountPref: SystemSettingSeekBarPreference? = null
 
     private var plugAnimationPref: ListPreference? = null
+    private var stylingEnabled = true
 
     private var preview: ChargingPreviewView? = null
     private var plugStage: FrameLayout? = null
@@ -79,6 +80,7 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
     private val previewHandler = Handler(Looper.getMainLooper())
     private val previewObserver = object : ContentObserver(previewHandler) {
         override fun onChange(selfChange: Boolean) {
+            updateStates()
             syncPreview()
         }
     }
@@ -88,18 +90,16 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
 
         private const val STYLE_BUBBLE_STREAM = 0
         private const val STYLE_NEON = 1
-        private const val STYLE_BEAM = 2
         private const val STYLE_PLASMA = 3
-        private const val STYLE_QUANTUM_SPARKS = 4
         private const val STYLE_NEBULA = 5
-        private const val STYLE_DIGITAL_MATRIX = 6
-        private const val STYLE_GEOFLOW = 7
+        private val GLOW_STYLES = setOf(STYLE_NEON, STYLE_PLASMA, STYLE_NEBULA)
 
         private const val KEY_STYLE = "charging_animation_style"
         private const val KEY_COLOR_MODE = "charging_color_mode"
         private const val KEY_RIPPLE_OPACITY = "charging_ripple_opacity"
         private const val KEY_GLOW_INTENSITY = "charging_glow_intensity"
-        private const val KEY_ARC_COUNT = "charging_arc_count"
+        private const val KEY_ON_LOCKSCREEN = "charging_show_on_lockscreen"
+        private const val KEY_ON_AOD = "charging_show_on_aod"
         private const val KEY_PLUG = "charging_plug_animation"
         private const val KEY_WOBBLE = "lock_screen_custom_clock_wobble_on_charge"
         // Where the theme store puts its plug-in animations
@@ -119,23 +119,17 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
         private const val PLUG_ORIGINOS = 3
         private const val PLUG_SUPERCHARGE = 4
         private val PREVIEW_KEYS = arrayOf(
-            KEY_STYLE, KEY_COLOR_MODE, KEY_RIPPLE_OPACITY, KEY_GLOW_INTENSITY, KEY_ARC_COUNT,
-            KEY_PLUG
+            KEY_STYLE, KEY_COLOR_MODE, KEY_RIPPLE_OPACITY, KEY_GLOW_INTENSITY,
+            KEY_ON_LOCKSCREEN, KEY_ON_AOD, KEY_PLUG
         )
         
-        private fun getHiddenKeysForStyle(style: Int): List<String> {
-            return when (style) {
-                STYLE_BUBBLE_STREAM -> listOf("charging_glow_intensity", "charging_arc_count")
-                STYLE_NEON -> listOf("charging_ripple_opacity", "charging_arc_count")
-                STYLE_BEAM -> listOf("charging_ripple_opacity", "charging_glow_intensity")
-                STYLE_PLASMA -> emptyList()
-                STYLE_QUANTUM_SPARKS -> listOf("charging_ripple_opacity", "charging_arc_count")
-                STYLE_NEBULA -> listOf("charging_arc_count")
-                STYLE_DIGITAL_MATRIX -> listOf("charging_ripple_opacity", "charging_arc_count")
-                STYLE_GEOFLOW -> listOf("charging_glow_intensity", "charging_arc_count")
-                else -> emptyList()
-            }
-        }
+        private fun getHiddenKeysForStyle(style: Int): List<String> = listOfNotNull(
+            KEY_RIPPLE_OPACITY.takeIf { style != STYLE_BUBBLE_STREAM },
+            KEY_GLOW_INTENSITY.takeIf { style !in GLOW_STYLES },
+        )
+
+        private fun hasAmbientDisplay(context: Context): Boolean =
+            AmbientDisplayConfiguration(context).ambientDisplayAvailable()
 
         @JvmField
         val SEARCH_INDEX_DATA_PROVIDER = object : BaseSearchIndexProvider(R.xml.charging_animation_settings) {
@@ -143,12 +137,13 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
                 val keys = super.getNonIndexableKeys(context).toMutableList()
                 val style = Settings.System.getInt(
                     context.contentResolver,
-                    "charging_animation_style",
-                    STYLE_PLASMA
+                    KEY_STYLE,
+                    STYLE_BUBBLE_STREAM
                 )
 
                 keys.addAll(getHiddenKeysForStyle(style))
-                
+                if (!hasAmbientDisplay(context)) keys.add(KEY_ON_AOD)
+
                 return keys
             }
         }
@@ -161,14 +156,11 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
         animationStylePref = findPreference("charging_animation_style")
         rippleOpacityPref = findPreference("charging_ripple_opacity")
         glowIntensityPref = findPreference("charging_glow_intensity")
-        arcCountPref = findPreference("charging_arc_count")
         plugAnimationPref = findPreference(KEY_PLUG)
 
-        animationStylePref?.onPreferenceChangeListener = this
         plugAnimationPref?.onPreferenceChangeListener = this
         updatePlugChoices()
-
-        updatePreferenceVisibility()
+        findPreference<Preference>(KEY_ON_AOD)?.isVisible = hasAmbientDisplay(requireContext())
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -251,7 +243,6 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
         val value = index.toString()
         if (value == pref.value || !pref.callChangeListener(value)) return
         pref.value = value
-        if (!plugMode) updatePreferenceVisibility()
     }
 
     private fun startPlug() {
@@ -323,6 +314,7 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
         // Themes are installed and applied in the theme store
         updatePlugChoices()
         updateWobblePref()
+        updateStates()
         started = true
         syncPreview()
         if (plugMode) startPlug() else preview?.show()
@@ -354,7 +346,6 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
         view.colorMode = colorMode
         view.rippleOpacity = readInt(KEY_RIPPLE_OPACITY, 60) / 100f
         view.glowIntensity = readInt(KEY_GLOW_INTENSITY, 80) / 100f
-        view.arcCount = readInt(KEY_ARC_COUNT, 3)
 
         syncChips()
         val plug = readInt(KEY_PLUG, PLUG_DEFAULT)
@@ -457,61 +448,27 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
             // Already stored, and the list now shows what is in effect
             return false
         }
-        if (preference.key == "charging_animation_style") {
-            updatePreferenceVisibility()
-        }
         return true
     }
 
-    private fun updatePreferenceVisibility() {
-        val style = Settings.System.getInt(
-            contentResolver,
-            "charging_animation_style",
-            STYLE_PLASMA
-        )
+    private fun updateStates() {
+        val hidden = getHiddenKeysForStyle(readInt(KEY_STYLE, STYLE_BUBBLE_STREAM))
+        rippleOpacityPref?.isVisible = KEY_RIPPLE_OPACITY !in hidden
+        glowIntensityPref?.isVisible = KEY_GLOW_INTENSITY !in hidden
 
-        when (style) {
-            STYLE_BUBBLE_STREAM -> {
-                rippleOpacityPref?.isVisible = true
-                glowIntensityPref?.isVisible = false
-                arcCountPref?.isVisible = false
-            }
-            STYLE_NEON -> {
-                rippleOpacityPref?.isVisible = false
-                glowIntensityPref?.isVisible = true
-                arcCountPref?.isVisible = false
-            }
-            STYLE_BEAM -> {
-                rippleOpacityPref?.isVisible = false
-                glowIntensityPref?.isVisible = false
-                arcCountPref?.isVisible = true
-            }
-            STYLE_PLASMA -> {
-                rippleOpacityPref?.isVisible = true
-                glowIntensityPref?.isVisible = true
-                arcCountPref?.isVisible = true
-            }
-            STYLE_QUANTUM_SPARKS -> {
-                rippleOpacityPref?.isVisible = false
-                glowIntensityPref?.isVisible = true
-                arcCountPref?.isVisible = false
-            }
-            STYLE_NEBULA -> {
-                rippleOpacityPref?.isVisible = true
-                glowIntensityPref?.isVisible = true
-                arcCountPref?.isVisible = false
-            }
-            STYLE_DIGITAL_MATRIX -> {
-                rippleOpacityPref?.isVisible = false
-                glowIntensityPref?.isVisible = true
-                arcCountPref?.isVisible = false
-            }
-            STYLE_GEOFLOW -> {
-                rippleOpacityPref?.isVisible = true
-                glowIntensityPref?.isVisible = false
-                arcCountPref?.isVisible = false
-            }
+        val shown = readInt(KEY_ON_LOCKSCREEN, 1) == 1 ||
+            (hasAmbientDisplay(requireContext()) && readInt(KEY_ON_AOD, 1) == 1)
+        if (shown == stylingEnabled) return
+        stylingEnabled = shown
+        fun update(pref: Preference?, summary: String) {
+            pref?.isEnabled = shown
+            pref?.summary =
+                if (shown) summary else getString(R.string.charging_display_required_summary)
         }
+        update(animationStylePref, "%s")
+        update(rippleOpacityPref, getString(R.string.charging_ripple_opacity_summary))
+        update(glowIntensityPref, getString(R.string.charging_glow_intensity_summary))
+        update(findPreference(KEY_COLOR_MODE), "%s")
     }
 
     override fun getMetricsCategory(): Int {

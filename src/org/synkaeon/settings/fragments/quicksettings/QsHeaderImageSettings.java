@@ -89,7 +89,6 @@ public class QsHeaderImageSettings extends SettingsPreferenceFragment implements
     private ListPreference mHeaderProvider;
     private Preference mFileHeader;
     private QsHeaderImagePreviewPreference mPreview;
-    private boolean mBrowseAvailable;
 
     @Override
     public void onCreate(Bundle icicle) {
@@ -110,7 +109,6 @@ public class QsHeaderImageSettings extends SettingsPreferenceFragment implements
     @Override
     public void onResume() {
         super.onResume();
-        mBrowseAvailable = isOmniStyleAvailable();
 
         List<String> entries = new ArrayList<>();
         List<String> values = new ArrayList<>();
@@ -164,12 +162,11 @@ public class QsHeaderImageSettings extends SettingsPreferenceFragment implements
         final boolean file = PROVIDER_FILE.equals(provider);
 
         mHeaderProvider.setSummary(mHeaderProvider.getEntry());
-        mDaylightHeaderPack.setEnabled(daylight);
-        mFileHeader.setEnabled(file);
+        mDaylightHeaderPack.setVisible(daylight);
+        mFileHeader.setVisible(file);
 
         // Daylight: browse packs read-only (picking would switch the provider to static).
         // Static: pick an image, which OmniStyle applies directly.
-        mHeaderBrowse.setEnabled(mBrowseAvailable && !file);
         mHeaderBrowse.setTitle(daylight
                 ? R.string.quick_settings_header_browse_title : R.string.quick_settings_header_pick_title);
         mHeaderBrowse.setSummary(daylight
@@ -182,6 +179,8 @@ public class QsHeaderImageSettings extends SettingsPreferenceFragment implements
             intent.putExtra(EXTRA_HEADER_PACK, pack);
         }
         mHeaderBrowse.setIntent(intent);
+        mHeaderBrowse.setVisible(!file
+                && getContext().getPackageManager().resolveActivity(intent, 0) != null);
     }
 
     @Override
@@ -235,11 +234,6 @@ public class QsHeaderImageSettings extends SettingsPreferenceFragment implements
             return true;
         }
         return super.onPreferenceTreeClick(preference);
-    }
-
-    private boolean isOmniStyleAvailable() {
-        Intent pick = new Intent().setClassName(OMNISTYLE_PACKAGE, OMNISTYLE_PICK);
-        return getContext().getPackageManager().resolveActivity(pick, 0) != null;
     }
 
     private void getAvailableHeaderPacks(List<String> entries, List<String> values) {

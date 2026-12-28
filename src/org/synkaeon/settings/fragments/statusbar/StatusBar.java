@@ -26,7 +26,6 @@ import androidx.preference.PreferenceScreen;
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.settings.R;
 import com.android.settings.search.BaseSearchIndexProvider;
-import com.android.settings.system.ShadePanelsPreferenceController;
 import com.android.settingslib.search.SearchIndexable;
 
 import java.util.List;
@@ -34,6 +33,7 @@ import java.util.List;
 import lineageos.preference.LineageSystemSettingListPreference;
 
 import org.synkaeon.settings.fragments.TilePageFragment;
+import org.synkaeon.settings.fragments.quicksettings.QsPanelState;
 import org.synkaeon.settings.preferences.SystemSettingListPreference;
 import org.synkaeon.settings.preferences.ExpressiveDialogs;
 import org.synkaeon.settings.preferences.SecureSettingListPreference;
@@ -92,7 +92,6 @@ public class StatusBar extends TilePageFragment implements
     private Preference mLogoPosition;
     private SystemSettingListPreference mLogoColor;
     private SystemSettingColorPickerPreference mLogoColorPicker;
-    private int mLogoColorMode;
     private Preference mLogoCustomImage;
     private Preference mLogoStyle;
 
@@ -107,7 +106,6 @@ public class StatusBar extends TilePageFragment implements
         super.onCreate(savedInstanceState);
         addPreferencesFromResource(R.xml.synkaeon_settings_status_bar);
 
-        ContentResolver resolver = getActivity().getContentResolver();
         final Context context = getContext();
         final PreferenceScreen prefScreen = getPreferenceScreen();
 
@@ -152,8 +150,6 @@ public class StatusBar extends TilePageFragment implements
             mCustomCarrierTextPref = findPreference(CUSTOM_CARRIER_LABEL);
             updateCustomCarrierTextSummary();
 
-            int carrierMode = mCarrierMode.getIntValue(1);
-            updateCustomCarrierTextPrefVisibility(carrierMode);
         }
 
         mLogo = (SystemSettingSwitchPreference) findPreference(LOGO_ENABLED);
@@ -162,13 +158,8 @@ public class StatusBar extends TilePageFragment implements
         mLogoPosition = findPreference(LOGO_POSITION);
 
         mLogoColor = (SystemSettingListPreference) findPreference(LOGO_COLOR);
-        int logoColor = Settings.System.getIntForUser(resolver,
-                Settings.System.STATUS_BAR_LOGO_COLOR, 0, UserHandle.USER_CURRENT);
-        mLogoColor.setValue(String.valueOf(logoColor));
-        mLogoColor.setSummary(mLogoColor.getEntry());
         mLogoColor.setOnPreferenceChangeListener(this);
         mLogoColorPicker = (SystemSettingColorPickerPreference) findPreference(LOGO_COLOR_PICKER);
-        updateColorPrefs(logoColor);
 
         mLogoStyle = findPreference(LOGO_CUSTOM_STYLE);
         if (mLogoStyle != null) {
@@ -176,8 +167,6 @@ public class StatusBar extends TilePageFragment implements
         }
 
         mLogoCustomImage = findPreference(LOGO_CUSTOM_IMAGE);
-
-        updateLogoPrefsVisibility(mLogo.isChecked());
     }
 
     @Override
@@ -202,18 +191,18 @@ public class StatusBar extends TilePageFragment implements
             Settings.System.putIntForUser(resolver,
                     Settings.System.STATUS_BAR_LOGO_COLOR, logoColor, UserHandle.USER_CURRENT);
             mLogoColor.setSummary(mLogoColor.getEntries()[index]);
-            updateColorPrefs(logoColor);
+            updateLogoPrefs(mLogo.isChecked(), getLogoStyle(), logoColor);
             return true;
         } else if (preference.getKey() != null
                 && preference.getKey().equals(LOGO_CUSTOM_STYLE)) {
             if (!(newValue instanceof Integer)) {
                 return false;
             }
-            updateCustomImagePrefVisibility((Integer) newValue);
+            updateLogoPrefs(mLogo.isChecked(), (Integer) newValue, getLogoColor());
             return true;
         } else if (preference == mLogo) {
             boolean enabled = (boolean) newValue;
-            updateLogoPrefsVisibility(enabled);
+            updateLogoPrefs(enabled, getLogoStyle(), getLogoColor());
             return true;
         } else if (preference == mCarrierMode) {
             Integer value = parseIntegerValue(newValue);
@@ -294,32 +283,35 @@ public class StatusBar extends TilePageFragment implements
         }
     }
 
-    private void updateLogoPrefsVisibility(boolean enabled) {
-        if (mLogoPosition != null) mLogoPosition.setVisible(enabled);
-        if (mLogoStyle != null) mLogoStyle.setVisible(enabled);
-        if (mLogoColor != null) mLogoColor.setVisible(enabled);
-        if (mLogoColorPicker != null) {
-            mLogoColorPicker.setVisible(enabled && mLogoColorMode == LOGO_COLOR_MODE_CUSTOM);
-        }
-        updateCustomImagePrefVisibility();
+    private int getLogoStyle() {
+        return Settings.System.getIntForUser(requireContext().getContentResolver(),
+                Settings.System.STATUS_BAR_LOGO_STYLE, 0, UserHandle.USER_CURRENT);
     }
 
-    private void updateCustomImagePrefVisibility() {
-        int currentStyle = Settings.System.getIntForUser(
-                requireContext().getContentResolver(),
-                Settings.System.STATUS_BAR_LOGO_STYLE, 0,
-                UserHandle.USER_CURRENT);
-        updateCustomImagePrefVisibility(currentStyle);
+    private int getLogoColor() {
+        return Settings.System.getIntForUser(requireContext().getContentResolver(),
+                Settings.System.STATUS_BAR_LOGO_COLOR, 0, UserHandle.USER_CURRENT);
     }
 
-    private void updateCustomImagePrefVisibility(int currentStyle) {
-        if (mLogoCustomImage == null) return;
-        if (mLogo != null && !mLogo.isChecked()) {
-            mLogoCustomImage.setVisible(false);
-            return;
-        }
-        boolean isCustom = currentStyle == getCustomLogoStyleIndex();
-        mLogoCustomImage.setVisible(isCustom);
+    private void updateLogo() {
+        boolean enabled = Settings.System.getIntForUser(requireContext().getContentResolver(),
+                LOGO_ENABLED, 0, UserHandle.USER_CURRENT) != 0;
+        int logoColor = getLogoColor();
+        mLogo.setChecked(enabled);
+        mLogoColor.setValue(String.valueOf(logoColor));
+        mLogoColor.setSummary(mLogoColor.getEntry());
+        updateLogoPrefs(enabled, getLogoStyle(), logoColor);
+    }
+
+    /** Shows the rows that the logo uses. A custom image keeps its own colors. */
+    private void updateLogoPrefs(boolean enabled, int style, int logoColor) {
+        boolean isCustom = style == getCustomLogoStyleIndex();
+        mLogoPosition.setVisible(enabled);
+        mLogoStyle.setVisible(enabled);
+        mLogoColor.setVisible(enabled && !isCustom);
+        mLogoColorPicker.setVisible(
+                enabled && !isCustom && logoColor == LOGO_COLOR_MODE_CUSTOM);
+        mLogoCustomImage.setVisible(enabled && isCustom);
         if (isCustom) {
             String path = Settings.System.getStringForUser(
                     requireContext().getContentResolver(),
@@ -345,15 +337,6 @@ public class StatusBar extends TilePageFragment implements
                 path != null && !path.isEmpty()
                         ? path
                         : getString(R.string.status_bar_logo_custom_image_pick_summary));
-    }
-
-    private void updateColorPrefs(int logoColor) {
-        mLogoColorMode = logoColor;
-        // Only show the custom color while the custom logo color mode is selected.
-        if (mLogoColorPicker != null) {
-            mLogoColorPicker.setVisible(
-                    mLogo != null && mLogo.isChecked() && logoColor == LOGO_COLOR_MODE_CUSTOM);
-        }
     }
 
     private static Integer parseIntegerValue(Object value) {
@@ -422,9 +405,7 @@ public class StatusBar extends TilePageFragment implements
     }
 
     private void updateQuickPulldown() {
-        boolean dualShade = ShadePanelsPreferenceController.isDualShadeAvailable(getContext())
-                && Settings.Secure.getIntForUser(getContext().getContentResolver(),
-                Settings.Secure.DUAL_SHADE, 1, UserHandle.USER_CURRENT) != 0;
+        boolean dualShade = QsPanelState.isDualShade(getContext());
         mQuickPulldown.setEnabled(!dualShade);
         if (dualShade) {
             mQuickPulldown.setSummary(R.string.shade_layout_quick_pulldown_unavailable);
@@ -465,6 +446,9 @@ public class StatusBar extends TilePageFragment implements
         super.onResume();
         updateQuickPulldown();
         updateHdCallingIndicator();
+        updateLogo();
+        updateCustomCarrierTextPrefVisibility(Settings.System.getIntForUser(
+                getContext().getContentResolver(), CARRIER_NAME, 1, UserHandle.USER_CURRENT));
         PreferenceUtils.reloadCustomPrimarySwitches(getPreferenceScreen());
     }
 

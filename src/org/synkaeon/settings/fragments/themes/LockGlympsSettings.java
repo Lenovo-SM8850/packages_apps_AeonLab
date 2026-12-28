@@ -101,10 +101,6 @@ public class LockGlympsSettings extends SettingsPreferenceFragment
         mSourcePreference = findPreference(KEY_SOURCE);
         if (mSourcePreference != null) {
             mSourcePreference.setOnPreferenceChangeListener(this);
-            String currentSource = mSourcePreference.getValue();
-            if (currentSource != null) {
-                updateSourceDependentPrefs(currentSource);
-            }
         }
 
         mWallpaperTargetPreference = findPreference(KEY_WALLPAPER_TARGET);
@@ -115,10 +111,6 @@ public class LockGlympsSettings extends SettingsPreferenceFragment
         mChangeOnPreference = findPreference(KEY_CHANGE_ON);
         if (mChangeOnPreference != null) {
             mChangeOnPreference.setOnPreferenceChangeListener(this);
-            String currentMode = mChangeOnPreference.getValue();
-            if (currentMode != null) {
-                updateTimerVisibility(currentMode);
-            }
         }
         
         mTimerIntervalPreference = findPreference(KEY_TIMER_INTERVAL);
@@ -127,8 +119,14 @@ public class LockGlympsSettings extends SettingsPreferenceFragment
         }
 
         mWifiOnlyPreference = findPreference(KEY_WIFI_ONLY);
+        if (mWifiOnlyPreference != null) {
+            mWifiOnlyPreference.setOnPreferenceChangeListener(this);
+        }
 
         mCacheSizePreference = findPreference(KEY_CACHE_SIZE);
+        if (mCacheSizePreference != null) {
+            mCacheSizePreference.setOnPreferenceChangeListener(this);
+        }
 
         mCustomUrlsPreference = findPreference(KEY_CUSTOM_URLS);
         if (mCustomUrlsPreference != null) {
@@ -157,11 +155,24 @@ public class LockGlympsSettings extends SettingsPreferenceFragment
     }
 
     @Override
+    public void onResume() {
+        super.onResume();
+        if (mSourcePreference != null) {
+            updateSourceDependentPrefs(mSourcePreference.getValue());
+        }
+        if (mChangeOnPreference != null) {
+            updateTimerVisibility(mChangeOnPreference.getValue());
+        }
+    }
+
+    @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         Context context = getActivity();
         if (context == null) return false;
 
         String key = preference.getKey();
+        // The service reads the settings again, and they are stored only after this returns.
+        Runnable refresh = () -> notifyServiceToRefresh(context);
 
         if (KEY_ENABLE.equals(key)) {
             boolean enabled = (Boolean) newValue;
@@ -181,28 +192,28 @@ public class LockGlympsSettings extends SettingsPreferenceFragment
 
         } else if (KEY_SOURCE.equals(key)) {
             updateSourceDependentPrefs((String) newValue);
-            notifyServiceToRefresh(context);
+            mHandler.post(refresh);
             SystemUtils.showSystemUiRestartDialog(context);
             return true;
 
         } else if (KEY_WALLPAPER_TARGET.equals(key)) {
-            notifyServiceToRefresh(context);
+            mHandler.post(refresh);
             schedulePreviewRefresh();
             SystemUtils.showSystemUiRestartDialog(context);
             return true;
 
         } else if (KEY_CHANGE_ON.equals(key)) {
             updateTimerVisibility((String) newValue);
-            notifyServiceToRefresh(context);
+            mHandler.post(refresh);
             SystemUtils.showSystemUiRestartDialog(context);
             return true;
 
         } else if (KEY_TIMER_INTERVAL.equals(key)) {
-            notifyServiceToRefresh(context);
+            mHandler.post(refresh);
             return true;
         }
 
-        notifyServiceToRefresh(context);
+        mHandler.post(refresh);
         return true;
     }
 
@@ -230,6 +241,7 @@ public class LockGlympsSettings extends SettingsPreferenceFragment
 
         if (mWifiOnlyPreference != null) {
             mWifiOnlyPreference.setVisible(isOnlineSource);
+            mWifiOnlyPreference.getParent().setVisible(isOnlineSource);
         }
 
         if (mCacheSizePreference != null) {
@@ -245,10 +257,6 @@ public class LockGlympsSettings extends SettingsPreferenceFragment
             if (isLocalFolder) {
                 updateFolderInfo();
             }
-        }
-
-        if (mClearCachePreference != null) {
-            mClearCachePreference.setVisible(isOnlineSource);
         }
     }
 

@@ -7,6 +7,7 @@ package org.synkaeon.settings.fragments.themes
 import android.os.Bundle
 import android.os.UserHandle
 import android.provider.Settings
+import android.view.WindowManager
 import androidx.preference.Preference
 import androidx.preference.SwitchPreferenceCompat
 
@@ -14,6 +15,8 @@ import com.android.internal.logging.nano.MetricsProto
 
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
+
+import org.synkaeon.settings.fragments.quicksettings.QsPanelStyleSettings
 
 class ColorOSExperienceSettings : SettingsPreferenceFragment() {
 
@@ -57,6 +60,20 @@ class ColorOSExperienceSettings : SettingsPreferenceFragment() {
             findPreference<SwitchPreferenceCompat>(part.key)?.isChecked = readPart(part)
         }
         master.isChecked = PARTS.any { readPart(it) }
+
+        // Only the media cards of these panels have the lights.
+        val panelStyle = QsPanelStyleSettings.getPanelStyle(requireContext().contentResolver)
+        findPreference<Preference>(KEY_MEDIA)?.isVisible =
+            panelStyle == QsPanelStyleSettings.PANEL_STYLE_COLOROS ||
+                panelStyle == QsPanelStyleSettings.PANEL_STYLE_HARMONY
+        findPreference<Preference>(KEY_LOCKSCREEN_GLASS)?.let {
+            val canBlur = requireContext().getSystemService(WindowManager::class.java)!!
+                .isCrossWindowBlurEnabled
+            it.isEnabled = canBlur
+            it.setSummary(
+                if (canBlur) R.string.coloros_experience_lockscreen_glass_summary
+                else R.string.shade_look_no_window_blur)
+        }
     }
 
     // The part if it was set, else the master switch, else off. This is the order SystemUI
@@ -89,15 +106,17 @@ class ColorOSExperienceSettings : SettingsPreferenceFragment() {
 
     private companion object {
         const val KEY_MASTER = "cos_experience"
+        const val KEY_MEDIA = "cos_media"
         const val KEY_VOLUME = "cos_volume"
+        const val KEY_LOCKSCREEN_GLASS = "cos_lockscreen_glass"
         const val KEY_VOLUME_PANEL_STYLE = "volume_panel_style"
         const val UNSET = -1
 
         val PARTS = listOf(
-            Part("cos_media"),
+            Part(KEY_MEDIA),
             Part(KEY_VOLUME),
             Part("cos_mobile_icons"),
-            Part("cos_lockscreen_glass"),
+            Part(KEY_LOCKSCREEN_GLASS),
             Part("cos_shade"),
         )
     }

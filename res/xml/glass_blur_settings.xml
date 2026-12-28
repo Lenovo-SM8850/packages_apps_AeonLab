@@ -78,7 +78,6 @@
         <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="liquid_glass_fine_tuning"
             android:title="@string/liquid_glass_fine_tuning_title"
-            android:dependency="liquid_glass"
             android:fragment="org.synkaeon.settings.fragments.themes.LiquidGlassSettings" />
 
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>

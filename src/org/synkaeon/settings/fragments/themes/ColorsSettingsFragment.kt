@@ -42,6 +42,7 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         private const val KEY_WALLPAPER_AND_STYLE = "wallpaper_and_style"
         private const val KEY_USE_SECONDARY_SEED = "use_secondary_seed"
         private const val KEY_SECONDARY_SEED_COLOR = "secondary_seed_color"
+        private const val STYLE_CONTENT = "CONTENT"
         private const val DEFAULT_SEED_COLOR = "6750A4"
         private const val DEFAULT_SECONDARY_SEED_COLOR = "FF5500"
 
@@ -121,6 +122,7 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         updateSeedColorVisibility(useWallpaperColors.isChecked)
         updateSecondarySeedColor()
         updateSecondarySeedVisibility(useSecondarySeed.isChecked)
+        updateStyleAndFidelity(themeStyle.value, fidelity.isChecked)
     }
 
     private fun loadCurrentSettings() {
@@ -161,10 +163,12 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
             }
             KEY_THEME_STYLE -> {
                 applyThemeStyle(newValue as String)
+                updateStyleAndFidelity(newValue, fidelity.isChecked)
                 return true
             }
             KEY_FIDELITY -> {
                 applyFidelitySetting(newValue as Boolean)
+                updateStyleAndFidelity(themeStyle.value, newValue)
                 return true
             }
             in JSON_SLIDERS -> {
@@ -241,6 +245,18 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
 
     private fun updateSecondarySeedVisibility(useSecondary: Boolean) {
         secondarySeedColorPref.isVisible = useSecondary
+    }
+
+    // Color fidelity builds the palettes with the Content style, whatever style is picked.
+    private fun updateStyleAndFidelity(style: String?, fidelityOn: Boolean) {
+        themeStyle.isEnabled = !fidelityOn
+        themeStyle.summary =
+            if (fidelityOn) getString(R.string.theme_style_fidelity_info) else "%s"
+        val isContent = !fidelityOn && style == STYLE_CONTENT
+        fidelity.isEnabled = !isContent
+        fidelity.setSummary(
+            if (isContent) R.string.fidelity_content_info else R.string.fidelity_desc
+        )
     }
 
     private fun getCurrentSettings(): JSONObject {

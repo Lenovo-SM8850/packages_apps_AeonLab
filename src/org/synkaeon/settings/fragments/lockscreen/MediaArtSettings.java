@@ -18,6 +18,7 @@ package org.synkaeon.settings.fragments.lockscreen;
 import android.content.Context;
 import android.content.ContentResolver;
 import android.database.ContentObserver;
+import android.hardware.display.AmbientDisplayConfiguration;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -36,21 +37,29 @@ import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
+import java.util.List;
+
 @SearchIndexable
 public class MediaArtSettings extends SettingsPreferenceFragment implements
         Preference.OnPreferenceChangeListener {
 
     private static final String KEY_MEDIA_ART_FILTER = "ls_media_art_filter";
     private static final String KEY_PIXEL_SIZE = "ls_media_art_pixel_size";
+    private static final String KEY_BLUR_LEVEL = "ls_media_art_blur_level";
+    private static final String KEY_AOD = "ls_media_art_aod_enabled";
+    private static final String KEY_AOD_DIM_LEVEL = "ls_media_art_aod_dim_level";
+    private static final int FILTER_BLUR = 1;
+    private static final int FILTER_GRAYSCALE_BLUR = 6;
     private static final int FILTER_PIXELATION = 7;
 
     private ListPreference mMediaArtFilter;
     private Preference mPixelSize;
+    private Preference mBlurLevel;
 
     private ContentObserver mMediaFilterObserver = new ContentObserver(new Handler(Looper.getMainLooper())) {
         @Override
         public void onChange(boolean selfChange) {
-            updatePixelSizeVisibility();
+            updateFilterRows();
         }
     };
 
@@ -65,12 +74,18 @@ public class MediaArtSettings extends SettingsPreferenceFragment implements
 
         mMediaArtFilter = (ListPreference) findPreference(KEY_MEDIA_ART_FILTER);
         mPixelSize = findPreference(KEY_PIXEL_SIZE);
+        mBlurLevel = findPreference(KEY_BLUR_LEVEL);
+
+        if (!hasAmbientDisplay(context)) {
+            findPreference(KEY_AOD).setVisible(false);
+            findPreference(KEY_AOD_DIM_LEVEL).setVisible(false);
+        }
 
         if (mMediaArtFilter != null) {
             mMediaArtFilter.setOnPreferenceChangeListener(this);
         }
 
-        updatePixelSizeVisibility();
+        updateFilterRows();
 
         if (resolver != null) {
             resolver.registerContentObserver(
@@ -85,7 +100,7 @@ public class MediaArtSettings extends SettingsPreferenceFragment implements
     @Override
     public void onResume() {
         super.onResume();
-        updatePixelSizeVisibility();
+        updateFilterRows();
     }
 
     @Override
@@ -97,30 +112,39 @@ public class MediaArtSettings extends SettingsPreferenceFragment implements
         }
     }
 
-    private void updatePixelSizeVisibility() {
-        if (mPixelSize == null) return;
+    private static boolean hasAmbientDisplay(Context context) {
+        return new AmbientDisplayConfiguration(context).ambientDisplayAvailable();
+    }
 
+    private void updateFilterRows() {
         Context context = getContext();
         if (context == null) return;
 
-        final ContentResolver resolver = context.getContentResolver();
-        int currentFilter = Settings.System.getIntForUser(
-            resolver,
-            Settings.System.LS_MEDIA_ART_FILTER,
-            0,
-            UserHandle.USER_CURRENT
-        );
+        updateFilterRows(getFilter(context));
+    }
 
-        mPixelSize.setVisible(currentFilter == FILTER_PIXELATION);
+    private static int getFilter(Context context) {
+        return Settings.System.getIntForUser(context.getContentResolver(),
+                Settings.System.LS_MEDIA_ART_FILTER, 0, UserHandle.USER_CURRENT);
+    }
+
+    private static boolean usesPixelSize(int filter) {
+        return filter == FILTER_PIXELATION;
+    }
+
+    private static boolean usesBlurLevel(int filter) {
+        return filter == FILTER_BLUR || filter == FILTER_GRAYSCALE_BLUR;
+    }
+
+    private void updateFilterRows(int filter) {
+        mPixelSize.setVisible(usesPixelSize(filter));
+        mBlurLevel.setVisible(usesBlurLevel(filter));
     }
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         if (preference == mMediaArtFilter) {
-            int filterValue = Integer.parseInt((String) newValue);
-            if (mPixelSize != null) {
-                mPixelSize.setVisible(filterValue == FILTER_PIXELATION);
-            }
+            updateFilterRows(Integer.parseInt((String) newValue));
             return true;
         }
         return false;
@@ -137,5 +161,23 @@ public class MediaArtSettings extends SettingsPreferenceFragment implements
     }
 
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
-            new BaseSearchIndexProvider(R.xml.media_art_settings);
+            new BaseSearchIndexProvider(R.xml.media_art_settings) {
+
+                @Override
+                public List<String> getNonIndexableKeys(Context context) {
+                    final List<String> keys = super.getNonIndexableKeys(context);
+                    if (!hasAmbientDisplay(context)) {
+                        keys.add(KEY_AOD);
+                        keys.add(KEY_AOD_DIM_LEVEL);
+                    }
+                    final int filter = getFilter(context);
+                    if (!usesPixelSize(filter)) {
+                        keys.add(KEY_PIXEL_SIZE);
+                    }
+                    if (!usesBlurLevel(filter)) {
+                        keys.add(KEY_BLUR_LEVEL);
+                    }
+                    return keys;
+                }
+            };
 }

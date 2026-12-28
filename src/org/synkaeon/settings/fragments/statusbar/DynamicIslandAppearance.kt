@@ -7,7 +7,10 @@ package org.synkaeon.settings.fragments.statusbar
 
 import android.content.Context
 import android.os.Bundle
+import android.os.UserHandle
+import android.provider.Settings
 
+import androidx.preference.Preference
 import com.android.internal.logging.nano.MetricsProto
 
 import com.android.settings.R
@@ -28,9 +31,26 @@ class DynamicIslandAppearance : SettingsPreferenceFragment() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        val mediaControls = Settings.System.getIntForUser(
+            requireContext().contentResolver, KEY_MEDIA_CONTROLS, 1, UserHandle.USER_CURRENT
+        ) != 0
+        findPreference<Preference>(KEY_REDESIGNED_MEDIA)?.apply {
+            isEnabled = mediaControls
+            setSummary(
+                if (mediaControls) R.string.dynamic_island_redesigned_media_summary
+                else R.string.dynamic_island_redesigned_media_required_summary
+            )
+        }
+    }
+
     override fun getMetricsCategory(): Int = MetricsProto.MetricsEvent.AEONLAB
 
     companion object {
+        private const val KEY_MEDIA_CONTROLS = "status_bar_dynamic_island_media_controls"
+        private const val KEY_REDESIGNED_MEDIA = "status_bar_dynamic_island_redesigned_media"
+
         private val CUTOUT_KEYS = listOf(
             "status_bar_dynamic_island_landscape_top",
             "status_bar_dynamic_island_cover_cutout",

@@ -21,9 +21,12 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.database.ContentObserver
 import android.net.Uri
 import android.os.Bundle
 import android.os.Environment
+import android.os.Handler
+import android.os.Looper
 import android.os.UserHandle
 import android.provider.MediaStore
 import android.provider.Settings
@@ -52,8 +55,16 @@ class WallpaperDepth : SettingsPreferenceFragment(), Preference.OnPreferenceChan
     private var mExtractNowPref: Preference? = null
     private var mClearSubjectPref: Preference? = null
     private var mAutoSubjectPref: Preference? = null
+    private var mNeedsSubjectPref: Preference? = null
 
     private var mPendingExtraction = false
+
+    // The extraction stores its subject while this page is open.
+    private val mSubjectObserver = object : ContentObserver(Handler(Looper.getMainLooper())) {
+        override fun onChange(selfChange: Boolean) {
+            updateSubjectState()
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -63,8 +74,22 @@ class WallpaperDepth : SettingsPreferenceFragment(), Preference.OnPreferenceChan
         mExtractNowPref = findPreference("depth_wallpaper_extract_now")
         mClearSubjectPref = findPreference("depth_wallpaper_clear_subject")
         mAutoSubjectPref = findPreference("depth_wallpaper_auto_subject")
+        mNeedsSubjectPref = findPreference("depth_wallpaper_needs_subject")
+    }
 
-        updateClearSubjectState()
+    override fun onResume() {
+        super.onResume()
+        listOf("depth_wallpaper_subject_image_uri", KEY_ENABLED).forEach {
+            requireContext().contentResolver.registerContentObserver(
+                Settings.System.getUriFor(it), false, mSubjectObserver, UserHandle.USER_ALL
+            )
+        }
+        updateSubjectState()
+    }
+
+    override fun onPause() {
+        requireContext().contentResolver.unregisterContentObserver(mSubjectObserver)
+        super.onPause()
     }
 
     override fun onPreferenceChange(preference: Preference, newValue: Any): Boolean {
@@ -108,7 +133,7 @@ class WallpaperDepth : SettingsPreferenceFragment(), Preference.OnPreferenceChan
                             savedImagePath, UserHandle.USER_CURRENT
                         )
                     }
-                    updateClearSubjectState()
+                    updateSubjectState()
                 }
             }
         }
@@ -220,18 +245,24 @@ class WallpaperDepth : SettingsPreferenceFragment(), Preference.OnPreferenceChan
         }
 
         Toast.makeText(ctx, R.string.depthwall_clear_subject_done_toast, Toast.LENGTH_SHORT).show()
-        updateClearSubjectState()
+        updateSubjectState()
     }
 
-    private fun updateClearSubjectState() {
-        val clearPref = mClearSubjectPref ?: return
+    private fun updateSubjectState() {
         val ctx = context ?: return
         val uri = Settings.System.getStringForUser(
             ctx.contentResolver,
             "depth_wallpaper_subject_image_uri",
             UserHandle.USER_CURRENT
         )
-        clearPref.isEnabled = !uri.isNullOrEmpty()
+        val hasSubject = !uri.isNullOrEmpty()
+        mNeedsSubjectPref?.isVisible = !hasSubject && Settings.System.getIntForUser(
+            ctx.contentResolver, KEY_ENABLED, 0, UserHandle.USER_CURRENT
+        ) == 1
+        mClearSubjectPref?.isEnabled = hasSubject
+        SUBJECT_PREFS.forEach { key ->
+            findPreference<Preference>(key)?.isEnabled = hasSubject
+        }
     }
 
     companion object {
@@ -240,8 +271,18 @@ class WallpaperDepth : SettingsPreferenceFragment(), Preference.OnPreferenceChan
         private const val REQUEST_PICK_IMAGE = 10001
         private const val REQUEST_WRITE_STORAGE = 10002
 
+        private const val KEY_ENABLED = "depth_wallpaper_enabled"
         private const val FILE_PREFIX = "DEPTH_WALLPAPER_SUBJECT"
         private const val SAVE_DIR = "Synkaeon/depthwallpaper"
+
+        /** What changes the look of the subject. */
+        private val SUBJECT_PREFS = listOf(
+            "depth_wallpaper_spatial_effect",
+            "depth_wallpaper_opacity",
+            "depth_wallpaper_bottom_fade",
+            "depth_wallpaper_fade_curve",
+            "depth_wallpaper_bottom_inset",
+        )
 
         /**
          * For search

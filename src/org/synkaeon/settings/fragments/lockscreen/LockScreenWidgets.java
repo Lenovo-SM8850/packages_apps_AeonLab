@@ -115,11 +115,19 @@ public class LockScreenWidgets extends SettingsPreferenceFragment implements Pre
         
         mLockScreenWidgetsEnabledPref.setChecked(isLsWidgetsEnabled);
         showWidgetPreferences(isLsWidgetsEnabled);
+        if (mLockScreenWidgetsStylePref.findIndexOfValue(
+                mLockScreenWidgetsStylePref.getValue()) < 0) {
+            // SystemUI draws the dropped blur styles 4 and 5 as style 0, so only show that one.
+            mLockScreenWidgetsStylePref.setPersistent(false);
+            mLockScreenWidgetsStylePref.setValue("0");
+            mLockScreenWidgetsStylePref.setPersistent(true);
+        }
         updateTransparencyPref(mLockScreenWidgetsStylePref.getValue());
         updateCustomColorPref(mLockScreenWidgetsColorModePref.getValue());
 
         loadInitialPreferences();
         saveInitialPreferences();
+        updateStylePrefs();
         mApplyChange.setEnabled(false);
     }
 
@@ -218,6 +226,7 @@ public class LockScreenWidgets extends SettingsPreferenceFragment implements Pre
         if (widgetKeysMap.containsKey(preference)) {
             widgetKeysMap.put(preference, String.valueOf(newValue));
             mApplyChange.setEnabled(hasChanges());
+            updateStylePrefs();
             return true;
         } else if (preference == mLockScreenWidgetsEnabledPref) {
             boolean isEnabled = (boolean) newValue;
@@ -232,6 +241,16 @@ public class LockScreenWidgets extends SettingsPreferenceFragment implements Pre
             return true;
         }
         return false;
+    }
+
+    /** The style and its opacity are those of the widgets picked below. */
+    private void updateStylePrefs() {
+        final boolean hasWidget = widgetKeysMap.values().stream()
+                .anyMatch(widget -> !TextUtils.isEmpty(widget) && !"none".equals(widget));
+        mLockScreenWidgetsStylePref.setEnabled(hasWidget);
+        mLockScreenWidgetsStylePref.setSummary(hasWidget
+                ? "%s" : getString(R.string.lockscreen_widgets_style_needs_widget));
+        mLockScreenWidgetsTransparencyPref.setEnabled(hasWidget);
     }
 
     private void updateTransparencyPref(String prefValue) {

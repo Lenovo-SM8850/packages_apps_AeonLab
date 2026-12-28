@@ -67,6 +67,15 @@ public class VolumePanelStyleSettings extends SettingsPreferenceFragment impleme
         mPreview.setStyle(currentStyle());
     }
 
+    /** The ColorOS experience page changes the style too. */
+    @Override
+    public void onResume() {
+        super.onResume();
+        final int style = currentStyle();
+        mStylePref.setValue(String.valueOf(style));
+        showStyle(style);
+    }
+
     private void bindThumbs(int style) {
         final LayoutPreference thumbsPref = findPreference(KEY_VOLUME_PANEL_STYLE_THUMBS);
         if (thumbsPref == null) {
@@ -125,6 +134,10 @@ public class VolumePanelStyleSettings extends SettingsPreferenceFragment impleme
             Settings.Secure.putIntForUser(resolver, KEY_VOLUME_PANEL_STYLE, style,
                     UserHandle.USER_CURRENT);
         }
+        showStyle(style);
+    }
+
+    private void showStyle(int style) {
         if (mPreview != null) {
             mPreview.setStyle(style);
         }

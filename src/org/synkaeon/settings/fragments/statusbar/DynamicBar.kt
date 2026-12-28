@@ -106,7 +106,7 @@ class DynamicBar : SettingsPreferenceFragment() {
     }
 
     private fun setupEventToggles() {
-        val disabledEvents = getDisabledEvents()
+        val disabledEvents = getDisabledEvents(resolver)
 
         for (typeId in eventTypeIds) {
             val pref = findPreference<SwitchPreferenceCompat>("event_$typeId") ?: continue
@@ -122,23 +122,8 @@ class DynamicBar : SettingsPreferenceFragment() {
         }
     }
 
-    private fun getDisabledEvents(): Set<String> {
-        val json = Settings.Secure.getStringForUser(
-            resolver, SETTINGS_KEY_EVENTS, UserHandle.USER_CURRENT
-        ) ?: return emptySet()
-
-        if (json.isBlank()) return emptySet()
-
-        return try {
-            val arr = JSONArray(json)
-            (0 until arr.length()).mapTo(mutableSetOf()) { arr.getString(it) }
-        } catch (_: Exception) {
-            emptySet()
-        }
-    }
-
     private fun toggleEvent(typeId: String, enabled: Boolean) {
-        val current = getDisabledEvents()
+        val current = getDisabledEvents(resolver)
         val updated = if (enabled) current - typeId else current + typeId
         val json = if (updated.isEmpty()) "" else JSONArray(updated.toList()).toString()
         Settings.Secure.putStringForUser(
@@ -157,7 +142,7 @@ class DynamicBar : SettingsPreferenceFragment() {
             override fun onChange(selfChange: Boolean, uri: Uri?) {
                 when (uri?.lastPathSegment) {
                     SETTINGS_KEY_EVENTS -> {
-                        val disabledEvents = getDisabledEvents()
+                        val disabledEvents = getDisabledEvents(resolver)
                         for (typeId in eventTypeIds) {
                             val pref = findPreference<SwitchPreferenceCompat>("event_$typeId")
                             pref?.isChecked = typeId !in disabledEvents
@@ -202,6 +187,21 @@ class DynamicBar : SettingsPreferenceFragment() {
         private const val SETTINGS_KEY_CENTER_ISLAND =
             Settings.Secure.AX_DYNAMIC_BAR_CENTER_ISLAND
         private const val SETTINGS_KEY_CARD_STYLE = Settings.Secure.AX_DYNAMIC_BAR_CARD_STYLE
+
+        fun getDisabledEvents(resolver: ContentResolver): Set<String> {
+            val json = Settings.Secure.getStringForUser(
+                resolver, SETTINGS_KEY_EVENTS, UserHandle.USER_CURRENT
+            ) ?: return emptySet()
+
+            if (json.isBlank()) return emptySet()
+
+            return try {
+                val arr = JSONArray(json)
+                (0 until arr.length()).mapTo(mutableSetOf()) { arr.getString(it) }
+            } catch (_: Exception) {
+                emptySet()
+            }
+        }
 
         // Whether the camera cutout sits centred on the screen's natural top edge.
         private fun hasCenterCutout(context: Context): Boolean {

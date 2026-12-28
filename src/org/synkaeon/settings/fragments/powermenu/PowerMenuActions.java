@@ -20,6 +20,7 @@ import org.synkaeon.settings.preferences.PageHeroPreference;
 import android.Manifest;
 import android.content.ContentResolver;
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.content.pm.UserInfo;
 import android.os.Bundle;
 import android.os.UserHandle;
@@ -60,6 +61,7 @@ public class PowerMenuActions extends SettingsPreferenceFragment {
     private SwitchPreferenceCompat mLockDownPref;
     private SwitchPreferenceCompat mEmergencyPref;
     private SwitchPreferenceCompat mDeviceControlsPref;
+    private boolean mHasControlsProvider;
 
     private LineageGlobalActions mLineageGlobalActions;
 
@@ -130,6 +132,8 @@ public class PowerMenuActions extends SettingsPreferenceFragment {
                     GLOBAL_ACTION_KEY_DEVICECONTROLS));
 
             // Enable preference if any device control app is installed
+            boolean hasControls = mContext.getPackageManager()
+                    .hasSystemFeature(PackageManager.FEATURE_CONTROLS);
             ServiceListing serviceListing = new ServiceListing.Builder(mContext)
                     .setIntentAction(ControlsProviderService.SERVICE_CONTROLS)
                     .setPermission(Manifest.permission.BIND_CONTROLS)
@@ -137,8 +141,10 @@ public class PowerMenuActions extends SettingsPreferenceFragment {
                     .setSetting("controls_providers")
                     .setTag("controls_providers")
                     .build();
-            serviceListing.addCallback(
-                    services -> mDeviceControlsPref.setEnabled(!services.isEmpty()));
+            serviceListing.addCallback(services -> {
+                mHasControlsProvider = hasControls && !services.isEmpty();
+                updateDeviceControlsPref();
+            });
             serviceListing.reload();
         }
 
@@ -171,6 +177,7 @@ public class PowerMenuActions extends SettingsPreferenceFragment {
         } else if (preference == mUsersPref) {
             value = mUsersPref.isChecked();
             mLineageGlobalActions.updateUserConfig(value, GLOBAL_ACTION_KEY_USERS);
+            updatePreferences();
 
         } else if (preference == mLockDownPref) {
             value = mLockDownPref.isChecked();
@@ -183,6 +190,7 @@ public class PowerMenuActions extends SettingsPreferenceFragment {
         } else if (preference == mDeviceControlsPref) {
             value = mDeviceControlsPref.isChecked();
             mLineageGlobalActions.updateUserConfig(value, GLOBAL_ACTION_KEY_DEVICECONTROLS);
+            updateDeviceControlsPref();
 
         } else {
             return super.onPreferenceTreeClick(preference);
@@ -222,14 +230,28 @@ public class PowerMenuActions extends SettingsPreferenceFragment {
                 getPreferenceScreen().removePreference(mUsersPref);
                 mUsersPref = null;
             } else {
-                List<UserInfo> users = mUserManager.getUsers();
-                boolean enabled = (users.size() > 1);
-                mUsersPref.setChecked(mLineageGlobalActions.userConfigContains(
-                        GLOBAL_ACTION_KEY_USERS) && enabled);
+                // The users that the power menu lists, which leaves out profiles.
+                boolean hasUsers = mUserManager.isUserSwitcherEnabled()
+                        && mUserManager.getUsers().stream()
+                                .filter(UserInfo::isUiSwitchableHumanUser).count() > 1;
+                boolean added = mLineageGlobalActions.userConfigContains(GLOBAL_ACTION_KEY_USERS);
+                // The power menu can show an added entry that lists no one, so it stays removable.
+                boolean enabled = hasUsers || added;
+                mUsersPref.setChecked(added);
                 mUsersPref.setEnabled(enabled);
+                mUsersPref.setSummary(enabled
+                        ? null : getText(R.string.power_menu_actions_users_unavailable));
             }
         }
         showCount();
+    }
+
+    private void updateDeviceControlsPref() {
+        // The power menu shows an added entry also without a provider, so it stays removable.
+        boolean enabled = mHasControlsProvider || mDeviceControlsPref.isChecked();
+        mDeviceControlsPref.setEnabled(enabled);
+        mDeviceControlsPref.setSummary(enabled
+                ? null : getText(R.string.power_menu_actions_devicecontrols_unavailable));
     }
 
     @Override

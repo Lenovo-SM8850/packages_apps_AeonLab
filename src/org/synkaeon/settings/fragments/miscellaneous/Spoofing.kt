@@ -140,6 +140,15 @@ class Spoofing : SettingsPreferenceFragment() {
             false
         }
 
+        /** Whether the app has a profile of its own, which the framework takes over its built-in one. */
+        private fun hasPerAppSpoof(context: Context, pkg: String): Boolean {
+            val resolver = context.contentResolver
+            if (Settings.Secure.getInt(
+                    resolver, Settings.Secure.PER_APPS_DEVICE_SPOOF_ENABLED, 1) == 0) return false
+            return Settings.Secure.getString(resolver, Settings.Secure.PER_APPS_DEVICE_SPOOF)
+                .orEmpty().split(",").any { it.startsWith("$pkg:") }
+        }
+
         private fun profileLabel(context: Context, id: String): String =
             context.resources.getStringArray(R.array.perapp_spoof_profiles)
                 .firstOrNull { it.substringBefore("|") == id }
@@ -168,9 +177,10 @@ class Spoofing : SettingsPreferenceFragment() {
             val resolver = context.contentResolver
 
             val isTensor = remember { PixelPropsUtils.isTensorPixelDevice() }
-            val photosInstalled = remember { isInstalled(context, PHOTOS_PACKAGE) }
-            val netflixInstalled = remember { isInstalled(context, NETFLIX_PACKAGE) }
-            val snapInstalled = remember { isInstalled(context, SNAPCHAT_PACKAGE) }
+            val photosInstalled = remember(refreshKey) { isInstalled(context, PHOTOS_PACKAGE) }
+            val netflixInstalled = remember(refreshKey) { isInstalled(context, NETFLIX_PACKAGE) }
+            val snapInstalled = remember(refreshKey) { isInstalled(context, SNAPCHAT_PACKAGE) }
+            val netflixPerApp = remember(refreshKey) { hasPerAppSpoof(context, NETFLIX_PACKAGE) }
 
             val defaultTs = if (SystemProperties.getBoolean(TRICKYSTORE_DEFAULT_PROP, true)) 1 else 0
             val defaultPif = if (SystemProperties.getBoolean(PIF_DEFAULT_PROP, true)) 1 else 0
@@ -259,8 +269,12 @@ class Spoofing : SettingsPreferenceFragment() {
                     item {
                         ExpressiveSwitchRow(
                             titleText = stringResource(R.string.tricky_store_auto_title),
-                            summaryText = stringResource(R.string.tricky_store_auto_summary),
+                            summaryText = stringResource(
+                                if (pifEnabled) R.string.tricky_store_auto_summary
+                                else R.string.tricky_store_auto_unavailable
+                            ),
                             isChecked = tsAuto,
+                            isEnabled = pifEnabled,
                             onChange = {
                                 tsAuto = it
                                 Settings.System.putInt(
@@ -336,11 +350,16 @@ class Spoofing : SettingsPreferenceFragment() {
                             item {
                                 ExpressiveSwitchRow(
                                     titleText = stringResource(R.string.spoofing_netflix_title),
-                                    summaryText = stringResource(
-                                        R.string.spoofing_netflix_summary,
-                                        profileLabel(context, NETFLIX_PROFILE_ID),
-                                    ),
+                                    summaryText = if (netflixPerApp) {
+                                        stringResource(R.string.spoofing_netflix_per_app)
+                                    } else {
+                                        stringResource(
+                                            R.string.spoofing_netflix_summary,
+                                            profileLabel(context, NETFLIX_PROFILE_ID),
+                                        )
+                                    },
                                     isChecked = netflixSpoof,
+                                    isEnabled = !netflixPerApp,
                                     onChange = {
                                         netflixSpoof = it
                                         Settings.Secure.putInt(

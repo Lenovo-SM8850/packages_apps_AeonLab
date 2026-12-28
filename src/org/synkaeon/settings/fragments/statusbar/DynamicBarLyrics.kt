@@ -38,9 +38,12 @@ class DynamicBarLyrics : SettingsPreferenceFragment() {
         setupDeviceLanguages()
     }
 
-    // The translation service's own screen, where its languages are downloaded.
-    private fun setupDeviceLanguages() {
-        val pref = findPreference<Preference>(KEY_DEVICE_LANGUAGES) ?: return
+    override fun onResume() {
+        super.onResume()
+        updateLanguagesIntent()
+    }
+
+    private fun updateLanguagesIntent() {
         val manager = requireContext().getSystemService(TranslationManager::class.java) ?: return
         val main = Handler(Looper.getMainLooper())
         Thread {
@@ -56,7 +59,11 @@ class DynamicBarLyrics : SettingsPreferenceFragment() {
                 updateTranslationPrefs()
             }
         }.start()
-        pref.setOnPreferenceClickListener {
+    }
+
+    // The translation service's own screen, where its languages are downloaded.
+    private fun setupDeviceLanguages() {
+        findPreference<Preference>(KEY_DEVICE_LANGUAGES)?.setOnPreferenceClickListener {
             val options = ActivityOptions.makeBasic().setPendingIntentBackgroundActivityStartMode(
                 ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED
             )
@@ -124,13 +131,19 @@ class DynamicBarLyrics : SettingsPreferenceFragment() {
         private const val KEY_LANGUAGE = Settings.Secure.AX_DYNAMIC_BAR_LYRICS_LANGUAGE
         private const val KEY_ONLINE = Settings.Secure.AX_DYNAMIC_BAR_LYRICS_ONLINE_TRANSLATION
         private const val KEY_TRANSLATE_TO = Settings.Secure.AX_DYNAMIC_BAR_LYRICS_TRANSLATE_TO
+        private const val EVENT_MEDIA = "media"
         private const val LANGUAGE_ORIGINAL = 0
         private const val LANGUAGE_TRANSLATED = 2
 
         @JvmField
         val SEARCH_INDEX_DATA_PROVIDER = object : BaseSearchIndexProvider(R.xml.dynamic_bar_lyrics) {
             override fun isPageSearchEnabled(context: Context): Boolean =
-                DynamicIslandChoice.get(context) == DynamicIslandChoice.BAR
+                DynamicIslandChoice.get(context) == DynamicIslandChoice.BAR &&
+                    EVENT_MEDIA !in DynamicBar.getDisabledEvents(context.contentResolver) &&
+                    Settings.Secure.getIntForUser(
+                        context.contentResolver, Settings.Secure.AX_DYNAMIC_BAR_LYRICS, 1,
+                        UserHandle.USER_CURRENT
+                    ) != 0
         }
     }
 }

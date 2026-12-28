@@ -48,12 +48,12 @@ class DynamicIslandSettings : SettingsPreferenceFragment() {
             updateTimer(newValue as Boolean)
             true
         }
-        updateTimer(isStopwatchOn(requireContext()))
     }
 
     override fun onResume() {
         super.onResume()
         updateChoice()
+        updateTimer(isStopwatchOn(requireContext()))
     }
 
     private fun updateChoice() {

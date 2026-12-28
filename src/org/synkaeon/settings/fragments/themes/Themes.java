@@ -82,10 +82,6 @@ public class Themes extends TilePageFragment {
             }
         }
 
-        if (mNavbarIcons != null && isGestureNavigationEnabled(context)) {
-            mIconsCategory.removePreference(mNavbarIcons);
-        }
-
         updateBootAnimationSummary();
         updateFontSummary();
         updateEmojiSummary();
@@ -112,6 +108,7 @@ public class Themes extends TilePageFragment {
     @Override
     public void onResume() {
         super.onResume();
+        mNavbarIcons.setVisible(!isGestureNavigationEnabled(getContext()));
         updateBootAnimationSummary();
         updateFontSummary();
         updateEmojiSummary();

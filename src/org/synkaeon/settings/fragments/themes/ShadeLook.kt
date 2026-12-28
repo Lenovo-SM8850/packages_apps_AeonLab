@@ -18,11 +18,11 @@ class ShadeLook private constructor(
     /** Whether the ColorOS shade is switched on, by itself or with the ColorOS experience. */
     val isColorOSShadeOn: Boolean,
     private val hasColorOSPanel: Boolean,
-    private val isLiquidGlassOn: Boolean,
+    val isLiquidGlassOn: Boolean,
     private val hasNothingPanel: Boolean,
     /** The shade style, as an index of its entries. */
     val style: Int,
-    private val isShadeBlurOn: Boolean,
+    val isShadeBlurOn: Boolean,
     /** Whether windows can blur at all, which Battery Saver stops. */
     val hasWindowBlur: Boolean,
 ) {
@@ -49,6 +49,8 @@ class ShadeLook private constructor(
 
         private const val PANEL_STYLE_COLOROS = 2
         private const val PANEL_STYLE_NOTHINGOS = 3
+        /** The values of ModularQsStyle in SystemUI. */
+        private val MODULAR_PANEL_STYLES = setOf(2, 3, 5, 6, 7)
         private const val NOTHING_COLORS_CLASSIC = 0
         private const val NOTHING_COLORS_FLAT = 1
         private const val NOTHING_COLORS_TRANSLUCENT = 2
@@ -65,6 +67,11 @@ class ShadeLook private constructor(
             Settings.Secure.getUriFor(KEY_SHADE_BLUR),
             Settings.Secure.getUriFor(Settings.Secure.SHADE_COLOR_STYLE),
         )
+
+        /** Whether the QS panel style draws its own tiles and sliders, not the standard ones. */
+        fun hasModularPanel(context: Context): Boolean =
+            Settings.System.getIntForUser(context.contentResolver,
+                Settings.System.QS_PANEL_STYLE, 0, UserHandle.USER_CURRENT) in MODULAR_PANEL_STYLES
 
         fun read(context: Context): ShadeLook {
             val resolver = context.contentResolver

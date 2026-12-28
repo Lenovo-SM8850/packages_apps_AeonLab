@@ -55,13 +55,21 @@ object ClockUtils {
      * style retires its id instead of shifting the ones after it.
      *
      * Retired ids: 18 (Text clock, replaced by the Words clock plugin).
+     *
+     * With [noColor] SystemUI leaves the clock out of the color settings or every text of it has a
+     * color of its own. With [noHorizontalMargin] it ignores the horizontal offset.
      */
-    class ClockDef(val id: Int, val layout: Int)
+    class ClockDef(
+        val id: Int,
+        val layout: Int,
+        val noColor: Boolean = false,
+        val noHorizontalMargin: Boolean = false,
+    )
 
     val CLOCKS: List<ClockDef> = listOf(
         ClockDef(0, R.layout.keyguard_clock_default),
-        ClockDef(1, R.layout.keyguard_clock_oos),
-        ClockDef(2, R.layout.keyguard_clock_oos2),
+        ClockDef(1, R.layout.keyguard_clock_oos, noColor = true),
+        ClockDef(2, R.layout.keyguard_clock_oos2, noColor = true),
         ClockDef(3, R.layout.keyguard_clock_center),
         ClockDef(4, R.layout.keyguard_clock_simple),
         ClockDef(5, R.layout.keyguard_clock_miui),
@@ -83,8 +91,8 @@ object ClockUtils {
         ClockDef(22, R.layout.keyguard_clock_nos2),
         ClockDef(23, R.layout.keyguard_clock_num),
         ClockDef(24, R.layout.keyguard_clock_accent),
-        ClockDef(25, R.layout.keyguard_clock_analog),
-        ClockDef(26, R.layout.keyguard_clock_block),
+        ClockDef(25, R.layout.keyguard_clock_analog, noColor = true),
+        ClockDef(26, R.layout.keyguard_clock_block, noColor = true),
         ClockDef(27, R.layout.keyguard_clock_bubble),
         ClockDef(28, R.layout.keyguard_clock_label),
         ClockDef(29, R.layout.keyguard_clock_ios),
@@ -92,18 +100,18 @@ object ClockUtils {
         ClockDef(31, R.layout.keyguard_clock_mont),
         ClockDef(32, R.layout.keyguard_clock_encode),
         ClockDef(33, R.layout.keyguard_clock_nos3),
-        ClockDef(34, R.layout.keyguard_anci_clock_outline),
-        ClockDef(35, R.layout.keyguard_anci_clock_ovalium),
-        ClockDef(36, R.layout.keyguard_anci_clock_rectangle),
-        ClockDef(37, R.layout.keyguard_anci_clock_wallet),
-        ClockDef(38, R.layout.keyguard_anci_clockdate_clavicula),
-        ClockDef(39, R.layout.keyguard_anci_clockdate_kln),
-        ClockDef(40, R.layout.keyguard_anci_clockdate_miring),
-        ClockDef(41, R.layout.keyguard_anci_clockdate_scapula),
-        ClockDef(42, R.layout.keyguard_anci_clockdate_sternum),
+        ClockDef(34, R.layout.keyguard_anci_clock_outline, noColor = true),
+        ClockDef(35, R.layout.keyguard_anci_clock_ovalium, noColor = true),
+        ClockDef(36, R.layout.keyguard_anci_clock_rectangle, noColor = true),
+        ClockDef(37, R.layout.keyguard_anci_clock_wallet, noColor = true),
+        ClockDef(38, R.layout.keyguard_anci_clockdate_clavicula, noColor = true),
+        ClockDef(39, R.layout.keyguard_anci_clockdate_kln, noColor = true),
+        ClockDef(40, R.layout.keyguard_anci_clockdate_miring, noColor = true),
+        ClockDef(41, R.layout.keyguard_anci_clockdate_scapula, noColor = true),
+        ClockDef(42, R.layout.keyguard_anci_clockdate_sternum, noColor = true),
         ClockDef(43, R.layout.keyguard_sparkCircle),
         ClockDef(44, R.layout.keyguard_sparkList),
-        ClockDef(45, R.layout.keyguard_clock_miui2),
+        ClockDef(45, R.layout.keyguard_clock_miui2, noHorizontalMargin = true),
         ClockDef(46, R.layout.keyguard_clock_ios2),
         ClockDef(47, R.layout.keyguard_clock_ios3),
         ClockDef(48, R.layout.keyguard_clock_ios4),
@@ -131,8 +139,8 @@ object ClockUtils {
         ClockDef(70, R.layout.keyguard_clock_samurai),
         ClockDef(71, R.layout.keyguard_clock_gateway),
         ClockDef(72, R.layout.keyguard_clock_tall),
-        ClockDef(73, R.layout.keyguard_clock_gobold),
-        ClockDef(74, R.layout.keyguard_clock_gobold2),
+        ClockDef(73, R.layout.keyguard_clock_gobold, noColor = true, noHorizontalMargin = true),
+        ClockDef(74, R.layout.keyguard_clock_gobold2, noHorizontalMargin = true),
         ClockDef(75, R.layout.keyguard_clock_delirium),
         ClockDef(76, R.layout.keyguard_clock_deliriumdual),
         ClockDef(77, R.layout.keyguard_clock_skewrom),

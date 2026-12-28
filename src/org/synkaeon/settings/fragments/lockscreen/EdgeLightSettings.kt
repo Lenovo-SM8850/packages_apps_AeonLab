@@ -18,6 +18,7 @@ import com.android.internal.graphics.EdgeLightRenderer
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
+import androidx.preference.ListPreference
 import androidx.preference.Preference
 
 class EdgeLightSettings : SettingsPreferenceFragment() {
@@ -63,7 +64,12 @@ class EdgeLightSettings : SettingsPreferenceFragment() {
         fun show(key: String, visible: Boolean) {
             findPreference<Preference>(key)?.isVisible = visible
         }
-        show("edge_light_stroke_width", EdgeLightRenderer.usesStrokeWidth(style))
+        fun int(key: String) =
+            Settings.System.getIntForUser(resolver, key, 0, UserHandle.USER_CURRENT)
+        // The glow of the filled styles is drawn with the stroke width too.
+        val glow = int(Settings.System.EDGE_LIGHT_SPREAD) > 0 &&
+            int(Settings.System.EDGE_LIGHT_INTENSITY) > 0
+        show("edge_light_stroke_width", EdgeLightRenderer.usesStrokeWidth(style) || glow)
         show("edge_light_animation_effect", !design)
         show("edge_light_animation_speed", design || effect != "none" || mode == COLOR_MODE_RAINBOW)
         show("edge_light_animation_direction", design)
@@ -71,10 +77,27 @@ class EdgeLightSettings : SettingsPreferenceFragment() {
         show("edge_light_design_size", design && style in SIZE_STYLES)
         show("edge_light_design_density", design && style != "side_lights")
         show(KEY_CUSTOM_COLOR, mode == COLOR_MODE_CUSTOM)
-        val display = Settings.System.getIntForUser(
-            resolver, Settings.System.EDGE_LIGHT_DISPLAY_MODE, 0, UserHandle.USER_CURRENT,
+        val display = int(Settings.System.EDGE_LIGHT_DISPLAY_MODE)
+        val unlockable = display == 1 || display == 2
+        show("edge_light_trigger_unlock_only", unlockable)
+        updateColorModes(
+            mode, unlockable && int(Settings.System.EDGE_LIGHT_TRIGGER_UNLOCK_ONLY) == 1
         )
-        show("edge_light_trigger_unlock_only", display == 1 || display == 2)
+    }
+
+    // Unlock-only mode ignores notifications, so a saved notification color shows as the accent.
+    private fun updateColorModes(mode: String?, unlockOnly: Boolean) {
+        val pref = findPreference<ListPreference>("edge_light_color_mode") ?: return
+        val entries = resources.getStringArray(R.array.edge_light_color_mode_entries)
+        val values = resources.getStringArray(R.array.edge_light_color_mode_values)
+        val shown = values.indices.filter { !unlockOnly || values[it] != COLOR_MODE_NOTIFICATION }
+        pref.entries = shown.map { entries[it] }.toTypedArray()
+        pref.entryValues = shown.map { values[it] }.toTypedArray()
+        pref.summary = if (unlockOnly && mode == COLOR_MODE_NOTIFICATION) {
+            getString(R.string.accent_color)
+        } else {
+            "%s"
+        }
     }
 
     override fun getMetricsCategory(): Int = MetricsProto.MetricsEvent.AEONLAB
@@ -82,11 +105,13 @@ class EdgeLightSettings : SettingsPreferenceFragment() {
     companion object {
         private const val KEY_CUSTOM_COLOR = "edge_light_custom_color"
         private const val COLOR_MODE_CUSTOM = "custom"
+        private const val COLOR_MODE_NOTIFICATION = "notification"
         private const val COLOR_MODE_RAINBOW = "rainbow"
 
         private val WATCHED_KEYS = arrayOf(
             "edge_light_style", "edge_light_color_mode", "edge_light_display_mode",
-            "edge_light_animation_effect",
+            "edge_light_animation_effect", "edge_light_trigger_unlock_only", "edge_light_spread",
+            "edge_light_intensity",
         )
         private val LENGTH_STYLES = setOf(
             "chase_around", "mirror_rain", "corner_out", "fire_dance", "side_ripples",

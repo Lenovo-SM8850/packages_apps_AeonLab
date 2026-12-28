@@ -8,6 +8,7 @@ package org.synkaeon.settings.fragments.lockscreen;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
+import android.hardware.face.FaceManager;
 import android.os.Bundle;
 import android.os.UserHandle;
 import android.provider.Settings;
@@ -19,6 +20,7 @@ import androidx.preference.SwitchPreferenceCompat;
 
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.settings.R;
+import com.android.settings.Utils;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
@@ -140,6 +142,18 @@ public class LockScreen extends TilePageFragment implements
         }
     }
 
+    private void updateFaceAnimation() {
+        final Preference faceAnim = findPreference(KEY_FACE_ANIMATION);
+        if (faceAnim == null) return;
+        final FaceManager faceManager = Utils.getFaceManagerOrNull(getContext());
+        final boolean enrolled = faceManager != null
+                && faceManager.hasEnrolledTemplates(UserHandle.myUserId());
+        faceAnim.setEnabled(enrolled);
+        faceAnim.setSummary(enrolled
+                ? R.string.face_unlock_animation_summary
+                : R.string.face_unlock_animation_needs_face);
+    }
+
     private boolean isSmartspaceEnabled() {
         return Settings.Secure.getIntForUser(getContentResolver(),
                 Settings.Secure.LOCKSCREEN_SMARTSPACE_ENABLED, 1, UserHandle.USER_CURRENT) != 0
@@ -158,11 +172,15 @@ public class LockScreen extends TilePageFragment implements
                 : R.string.lockscreen_smartspace_summary);
 
         final boolean weatherEnabled = OmniJawsClient.get().isOmniJawsEnabled(getContext());
-        final boolean weatherAvailable = weatherEnabled && (customClock || !mSmartspace.isChecked());
-        mWeather.setEnabled(weatherAvailable);
-        mWeather.setSummary(weatherAvailable
-                ? R.string.lockscreen_weather_summary
-                : R.string.lockscreen_weather_enabled_info);
+        final boolean smartspaceShown = !customClock && mSmartspace.isChecked();
+        mWeather.setEnabled(weatherEnabled && !smartspaceShown);
+        if (!weatherEnabled) {
+            mWeather.setSummary(R.string.lockscreen_weather_enabled_info);
+        } else {
+            mWeather.setSummary(smartspaceShown
+                    ? R.string.lockscreen_weather_smartspace_info
+                    : R.string.lockscreen_weather_summary);
+        }
     }
 
     @Override
@@ -170,6 +188,7 @@ public class LockScreen extends TilePageFragment implements
         super.onResume();
         mSmartspace.setChecked(isSmartspaceEnabled());
         updateWeatherSettings();
+        updateFaceAnimation();
         updateCreateMyWidget();
         PreferenceUtils.reloadCustomPrimarySwitches(getPreferenceScreen());
     }

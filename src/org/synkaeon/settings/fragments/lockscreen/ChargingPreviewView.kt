@@ -142,14 +142,6 @@ class ChargingPreviewView @JvmOverloads constructor(
             invalidate()
         }
 
-    var arcCount: Int = 3
-        set(value) {
-            field = value.coerceIn(1, 6)
-            resetBeams()
-            resetPlasmaBlobs()
-            invalidate()
-        }
-
     var defaultChargingColor: Int = 0xFF4CAF50.toInt()
         set(value) {
             field = value

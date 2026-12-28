@@ -56,16 +56,6 @@
         android:defaultValue="80"
         android:dependency="charging_animation_enabled" />
 
-    <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
-        android:key="charging_arc_count"
-        android:title="@string/charging_arc_count_title"
-        android:summary="@string/charging_arc_count_summary"
-        android:max="6"
-        android:min="1"
-        settings:units=""
-        android:defaultValue="3"
-        android:dependency="charging_animation_enabled" />
-
     <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="charging_appearance_category"
         android:title="@string/charging_appearance_category_title">

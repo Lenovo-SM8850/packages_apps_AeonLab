@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.drawable.Drawable
 import android.os.Bundle
+import android.os.Process
 import android.provider.Settings
 import androidx.preference.ListPreference
 import androidx.preference.PreferenceCategory
@@ -50,6 +51,8 @@ class LiquidGlassTabBarApps : SettingsPreferenceFragment() {
         val launcher = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
         return pm.queryIntentActivities(launcher, 0)
             .map { it.activityInfo.applicationInfo }
+            // LiquidTabBars leaves out the processes of the system.
+            .filter { it.uid >= Process.FIRST_APPLICATION_UID }
             .distinctBy { it.packageName }
             .map { App(it.packageName, it.loadLabel(pm).toString(), it.loadIcon(pm)) }
             .sortedBy { it.label.lowercase() }

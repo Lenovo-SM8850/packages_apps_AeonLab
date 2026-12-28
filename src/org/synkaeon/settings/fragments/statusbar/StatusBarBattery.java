@@ -24,9 +24,12 @@ import org.synkaeon.settings.utils.PreferenceUtils;
 public class StatusBarBattery extends SettingsPreferenceFragment {
 
     private static final String KEY_STYLE = "status_bar_battery_style";
+    private static final String KEY_PERCENT = "status_bar_show_battery_percent";
+    private static final int STYLE_TEXT = 2;
     private static final String SYSTEMUI_PACKAGE = "com.android.systemui";
 
     private LineageSystemSettingListPreference mStyle;
+    private LineageSystemSettingListPreference mPercent;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -34,6 +37,11 @@ public class StatusBarBattery extends SettingsPreferenceFragment {
         addPreferencesFromResource(R.xml.status_bar_battery);
 
         mStyle = findPreference(KEY_STYLE);
+        mPercent = findPreference(KEY_PERCENT);
+        mStyle.setOnPreferenceChangeListener((preference, newValue) -> {
+            updatePercent(Integer.parseInt((String) newValue));
+            return true;
+        });
     }
 
     @Override
@@ -52,6 +60,19 @@ public class StatusBarBattery extends SettingsPreferenceFragment {
             // An empty summary makes the preference follow its value again
             mStyle.setSummary("");
             mStyle.setValue(mStyle.getValue());
+        }
+        updatePercent(mStyle.getIntValue(0));
+    }
+
+    /** The text style is the percentage itself, unless an icon theme replaces it. */
+    private void updatePercent(int style) {
+        if (style == STYLE_TEXT && mStyle.isEnabled()) {
+            mPercent.setEnabled(false);
+            mPercent.setSummary(R.string.status_bar_battery_percent_unavailable);
+        } else if (!mPercent.isEnabled()) {
+            mPercent.setEnabled(true);
+            mPercent.setSummary("");
+            mPercent.setValue(mPercent.getValue());
         }
     }
 

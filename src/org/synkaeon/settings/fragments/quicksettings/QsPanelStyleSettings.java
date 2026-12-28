@@ -42,16 +42,16 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
     private static final String KEY_QS_NOTHING_COLOR_STYLE = "qs_nothing_color_style";
     private static final String KEY_QS_PANEL_STYLE = "qs_panel_style";
     private static final String KEY_QS_PANEL_STYLE_THUMBS = "qs_panel_style_thumbs";
-    private static final String KEY_QS_REMIX_STYLE = "qs_remix_style";
+    static final String KEY_QS_REMIX_STYLE = "qs_remix_style";
     private static final String KEY_QS_TILE_SHAPE = "qs_tile_shape";
 
     static final int PANEL_STYLE_AOSP = 0;
     private static final int PANEL_STYLE_CLASSIC = 1; // Dropped
-    static final int PANEL_STYLE_COLOROS = 2;
+    public static final int PANEL_STYLE_COLOROS = 2;
     static final int PANEL_STYLE_NOTHINGOS = 3;
-    private static final int PANEL_STYLE_REMIX = 4;
+    static final int PANEL_STYLE_REMIX = 4;
     static final int PANEL_STYLE_MYUI = 5;
-    static final int PANEL_STYLE_HARMONY = 6;
+    public static final int PANEL_STYLE_HARMONY = 6;
     static final int PANEL_STYLE_ONEUI = 7;
 
     private ListPreference mQsPanelStyle;
@@ -102,8 +102,20 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
         mQsStylePreview.setStyle(getPanelStyle(resolver));
     }
 
+    /** Another page or the Quick Settings editor may have changed the style and its look. */
+    @Override
+    public void onResume() {
+        super.onResume();
+        final ContentResolver resolver = getContext().getContentResolver();
+        final int panelStyle = getPanelStyle(resolver);
+        mQsPanelStyle.setValue(String.valueOf(panelStyle));
+        updatePanelStylePrefs(panelStyle);
+        updatePanelStylePreview(panelStyle);
+        showRemixLook(QsPanelState.getRemixLook(resolver));
+    }
+
     /** The style in use, which is the AOSP one for those who had Classic. */
-    private static int getPanelStyle(ContentResolver resolver) {
+    public static int getPanelStyle(ContentResolver resolver) {
         final int style = Settings.System.getIntForUser(resolver, Settings.System.QS_PANEL_STYLE,
                 PANEL_STYLE_AOSP, UserHandle.USER_CURRENT);
         return style == PANEL_STYLE_CLASSIC ? PANEL_STYLE_AOSP : style;
@@ -140,6 +152,10 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
     private void selectRemixLook(int look) {
         Settings.System.putIntForUser(getContext().getContentResolver(), KEY_QS_REMIX_STYLE,
                 look, UserHandle.USER_CURRENT);
+        showRemixLook(look);
+    }
+
+    private void showRemixLook(int look) {
         for (QsRemixLookPreference row : mRemixLooks) {
             row.setChecked(row.getLook() == look);
         }

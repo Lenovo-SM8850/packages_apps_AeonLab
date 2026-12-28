@@ -4,6 +4,7 @@
  */
 package org.synkaeon.settings.fragments.themes
 
+import android.content.Context
 import android.database.ContentObserver
 import android.os.Bundle
 import android.os.Handler
@@ -56,6 +57,14 @@ class GlassBlurSettings : SettingsPreferenceFragment() {
             Settings.Secure.putIntForUser(requireContext().contentResolver,
                 ShadeLook.KEY_COS_SHADE, if (newValue == true) 1 else 0, UserHandle.USER_CURRENT)
         }
+
+        findPreference<ListPreference>(KEY_EDGE_STYLE)?.apply {
+            setOnPreferenceChangeListener { _, newValue ->
+                updateEdgeAngle(newValue.toString())
+                true
+            }
+            updateEdgeAngle(value)
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -100,14 +109,25 @@ class GlassBlurSettings : SettingsPreferenceFragment() {
         findPreference<Preference>(KEY_SHADE_LOOK)?.summary = describe(look)
         findPreference<SwitchPreferenceCompat>(ShadeLook.KEY_COS_SHADE)?.apply {
             isChecked = look.isColorOSShadeOn
+            isEnabled = look.canDrawColorOSShade
             setSummary(colorOSShadeSummary(look))
         }
         findPreference<Preference>(ShadeLook.KEY_LIQUID_GLASS)
             ?.setSummary(liquidGlassSummary(look))
-        findPreference<Preference>(Settings.Secure.SHADE_COLOR_STYLE)
-            ?.setSummary(shadeStyleSummary(look))
+        findPreference<Preference>(Settings.Secure.SHADE_COLOR_STYLE)?.apply {
+            isEnabled = look.kind != ShadeLook.Kind.NOTHING_PANEL
+            setSummary(shadeStyleSummary(look))
+        }
         findPreference<Preference>(ShadeLook.KEY_SHADE_BLUR)
             ?.setSummary(shadeBlurSummary(look))
+        // The ColorOS shade takes a part of them without Liquid Glass.
+        findPreference<Preference>(KEY_FINE_TUNING)?.isEnabled =
+            look.isLiquidGlassOn || look.kind == ShadeLook.Kind.COLOROS
+        findPreference<Preference>(Settings.System.DIALOG_BLUR_ENABLED)?.apply {
+            isEnabled = look.hasWindowBlur
+            setSummary(if (look.hasWindowBlur) R.string.dialog_blur_summary
+                else R.string.shade_look_no_window_blur)
+        }
 
         preview?.applySettings()
         val glassStyle = LiquidGlassPreviewView.readStyle(context)
@@ -132,8 +152,8 @@ class GlassBlurSettings : SettingsPreferenceFragment() {
 
     private fun colorOSShadeSummary(look: ShadeLook): Int = when {
         look.kind == ShadeLook.Kind.NOTHING_PANEL -> R.string.shade_look_not_nothing
-        !look.isBlurred -> R.string.shade_look_not_blurred
         !look.canDrawColorOSShade -> R.string.shade_look_coloros_needs
+        !look.isBlurred -> R.string.shade_look_not_blurred
         else -> R.string.coloros_experience_shade_summary
     }
 
@@ -146,7 +166,7 @@ class GlassBlurSettings : SettingsPreferenceFragment() {
         else -> R.string.liquid_glass_use_summary
     }
 
-    // It is never locked either: it is what is left when Battery Saver stops the blur.
+    // Only the flat Nothing panel locks it: it is what is left when Battery Saver stops the blur.
     private fun shadeStyleSummary(look: ShadeLook): Int = when (look.kind) {
         ShadeLook.Kind.NOTHING_PANEL -> R.string.shade_look_not_nothing
         ShadeLook.Kind.COLOROS,
@@ -159,6 +179,11 @@ class GlassBlurSettings : SettingsPreferenceFragment() {
         look.kind == ShadeLook.Kind.NOTHING_PANEL -> R.string.shade_look_not_nothing
         !look.hasWindowBlur -> R.string.shade_look_no_window_blur
         else -> R.string.qs_shade_blur_summary
+    }
+
+    /** Only the directional edge has a light. */
+    private fun updateEdgeAngle(edgeStyle: String?) {
+        findPreference<Preference>(KEY_EDGE_ANGLE)?.isVisible = edgeStyle == EDGE_STYLE_DIRECTIONAL
     }
 
     private fun bindThumbs() {
@@ -189,8 +214,20 @@ class GlassBlurSettings : SettingsPreferenceFragment() {
     companion object {
         private const val KEY_SHADE_LOOK = "shade_look"
         private const val KEY_THUMBS = "liquid_glass_style_thumbs"
+        private const val KEY_FINE_TUNING = "liquid_glass_fine_tuning"
+        private const val KEY_EDGE_STYLE = "ax_blur_rim_style"
+        private const val KEY_EDGE_ANGLE = "ax_blur_rim_light_angle"
+        private const val EDGE_STYLE_DIRECTIONAL = "1"
 
         @JvmField
-        val SEARCH_INDEX_DATA_PROVIDER = BaseSearchIndexProvider(R.xml.glass_blur_settings)
+        val SEARCH_INDEX_DATA_PROVIDER =
+            object : BaseSearchIndexProvider(R.xml.glass_blur_settings) {
+                override fun getNonIndexableKeys(context: Context): MutableList<String> {
+                    val keys = super.getNonIndexableKeys(context)
+                    val style = Settings.Global.getString(context.contentResolver, KEY_EDGE_STYLE)
+                    if (style != EDGE_STYLE_DIRECTIONAL) keys.add(KEY_EDGE_ANGLE)
+                    return keys
+                }
+            }
     }
 }
