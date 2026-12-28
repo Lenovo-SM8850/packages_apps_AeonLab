@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import kotlin.Unit;
 
 import org.synkaeon.settings.preferences.ComposePickerDialogKt;
+import org.synkaeon.settings.utils.PreviewStage;
 
 @SearchIndexable
 public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
@@ -88,6 +89,9 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
     @Override
     public void onViewCreated(View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        if (!PreviewStage.hasRoomAboveThumbs(getContext())) {
+            return;
+        }
         // The pinned header sits above the list, so the preview stays in view while the options
         // below it scroll.
         final View header = setPinnedHeaderView(R.layout.qs_panel_style_preview_pinned);

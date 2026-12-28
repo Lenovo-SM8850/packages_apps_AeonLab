@@ -27,6 +27,7 @@ import com.android.settingslib.widget.LayoutPreference
 
 import java.util.function.Consumer
 
+import org.synkaeon.settings.utils.PreviewStage
 import org.synkaeon.settings.widget.StyleThumbs
 
 /**
@@ -63,8 +64,10 @@ class GlassBlurSettings : SettingsPreferenceFragment() {
         super.onViewCreated(view, savedInstanceState)
         // The pinned header sits above the list, so the preview stays in view while the options
         // below it scroll.
-        preview = setPinnedHeaderView(R.layout.liquid_glass_preview_pinned)
-            .findViewById(R.id.liquid_glass_preview)
+        if (PreviewStage.hasRoomAboveThumbs(requireContext())) {
+            preview = setPinnedHeaderView(R.layout.liquid_glass_preview_pinned)
+                .findViewById(R.id.liquid_glass_preview)
+        }
         bindThumbs()
     }
 
