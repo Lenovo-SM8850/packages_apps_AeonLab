@@ -98,6 +98,7 @@ class DynamicIslandSettings : SettingsPreferenceFragment() {
             "dynamic_island_connectivity_category",
             "dynamic_island_notifications_category",
             "dynamic_island_system_category",
+            "dynamic_island_related_settings",
         )
 
         private fun isStopwatchOn(context: Context): Boolean =

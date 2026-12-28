@@ -65,16 +65,6 @@
             android:summary="@string/dynamic_island_media_controls_summary"
             android:defaultValue="true" />
 
-        <!-- Same key as the media seek bar style in Quick settings -->
-        <org.synkaeon.settings.preferences.MediaSeekBarStylePreference
-            android:key="media_waveform_seekbar"
-            settings:searchable="false"
-            android:title="@string/media_seekbar_style_title"
-            android:summary="%s"
-            android:entries="@array/media_seekbar_style_entries"
-            android:entryValues="@array/media_seekbar_style_values"
-            android:defaultValue="0" />
-
         <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
             android:key="status_bar_dynamic_island_calls"
             android:title="@string/dynamic_island_calls_title"
@@ -220,6 +210,21 @@
             android:defaultValue="false" />
 
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="dynamic_island_related_settings"
+        settings:searchable="false">
+
+        <Preference
+            android:key="dynamic_island_media_seekbar_style"
+            settings:searchable="false"
+            android:title="@string/media_seekbar_style_title"
+            android:fragment="org.synkaeon.settings.fragments.quicksettings.QuickSettings">
+            <extra
+                android:name=":settings:fragment_args_key"
+                android:value="media_waveform_seekbar" />
+        </Preference>
+    </com.android.settingslib.widget.RelatedSettingsPreference>
 
     <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="dynamic_island_footer_category"

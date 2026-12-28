@@ -87,7 +87,6 @@ public class QuickSettings extends TilePageFragment implements
     private ListPreference mBrightnessSliderPosition;
     private ListPreference mBrightnessSliderShape;
     private Preference mQsPanelStylePage;
-    private Preference mShadeLayout;
     private ListPreference mShowBrightnessSlider;
     private SystemSettingListPreference mVolumeSliderMode;
 //    private SecureSettingListPreference mQsShowMediaPlayer;
@@ -172,7 +171,8 @@ public class QuickSettings extends TilePageFragment implements
 //        mQsTileAlternateColor.setOnPreferenceChangeListener(this);
 
         mQsPanelStylePage = findPreference(KEY_QS_PANEL_STYLE_PAGE);
-        mShadeLayout = findPreference(KEY_SHADE_LAYOUT);
+        findPreference(KEY_SHADE_LAYOUT).setVisible(
+                ShadePanelsPreferenceController.isDualShadeAvailable(context));
     }
 
     @Override
@@ -183,10 +183,6 @@ public class QuickSettings extends TilePageFragment implements
         updateSliderPreferences();
         updateSquiggle(mMediaWaveformSeekBar.getIntValue(MediaSeekBarStylePreference.STYLE_DEFAULT));
         updateRequireUnlocking();
-        final ShadePanelsPreferenceController shadePanels =
-                new ShadePanelsPreferenceController(getContext(), KEY_SHADE_LAYOUT);
-        mShadeLayout.setVisible(shadePanels.isAvailable());
-        mShadeLayout.setSummary(shadePanels.getSummary());
         // SystemUI writes the defaults of a new panel style a moment after the choice.
         final ContentResolver resolver = getContext().getContentResolver();
         for (Uri uri : new Uri[] {

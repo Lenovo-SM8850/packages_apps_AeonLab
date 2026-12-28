@@ -22,7 +22,6 @@ import androidx.compose.material.icons.rounded.BatteryChargingFull
 import androidx.compose.material.icons.rounded.BatteryFull
 import androidx.compose.material.icons.rounded.BlurOn
 import androidx.compose.material.icons.rounded.CallToAction
-import androidx.compose.material.icons.rounded.Contrast
 import androidx.compose.material.icons.rounded.DataUsage
 import androidx.compose.material.icons.rounded.EmojiEmotions
 import androidx.compose.material.icons.rounded.Favorite
@@ -48,7 +47,6 @@ import androidx.compose.material.icons.rounded.Style
 import androidx.compose.material.icons.rounded.SwapVert
 import androidx.compose.material.icons.rounded.TextFields
 import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material.icons.rounded.ViewAgenda
 import androidx.compose.material.icons.rounded.Wallpaper
 import androidx.compose.material.icons.rounded.Watch
 import androidx.compose.material.icons.rounded.WbSunny
@@ -74,7 +72,6 @@ internal fun featureIcon(key: String?): ImageVector = when (key) {
     "charging_effects" -> Icons.Rounded.BatteryChargingFull
     "charging_plug_theme" -> Icons.Rounded.Power
     "lockscreen_custom_clock_style" -> Icons.Rounded.Watch
-    "lockscreen_double_line_clock_link" -> Icons.Rounded.Schedule
     "depth_wallpaper_enabled" -> Icons.Rounded.Layers
     // The settings of the weather service have no key
     null -> Icons.Rounded.WbSunny
@@ -98,14 +95,11 @@ internal fun featureIcon(key: String?): ImageVector = when (key) {
     // Quick settings
     "status_bar_custom_header" -> Icons.Rounded.Image
     "qs_panel_style_page" -> Icons.Rounded.Style
-    "shade_layout" -> Icons.Rounded.ViewAgenda
     "qs_layout_columns_rows" -> Icons.Rounded.GridView
     // Themes
     "system_font" -> Icons.Rounded.TextFields
     "persist.sys.ax_emoji_style" -> Icons.Rounded.EmojiEmotions
     "monet_settings" -> Icons.Rounded.Palette
-    "wallpaper_and_style" -> Icons.Rounded.Wallpaper
-    "color_contrast" -> Icons.Rounded.Contrast
     "gradient_settings" -> Icons.Rounded.Gradient
     "glass_blur_settings" -> Icons.Rounded.BlurOn
     "liquid_glass_fine_tuning" -> Icons.Rounded.WaterDrop

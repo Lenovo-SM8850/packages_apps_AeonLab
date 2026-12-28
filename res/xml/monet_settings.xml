@@ -29,11 +29,6 @@
         android:title="@string/color_settings_category"
         android:key="color_settings_category">
 
-        <org.synkaeon.settings.preferences.FeatureTilePreference
-            android:key="wallpaper_and_style"
-            android:title="@string/style_and_wallpaper_settings_title"
-            android:persistent="false" />
-
         <SwitchPreferenceCompat
             android:key="use_wallpaper_colors"
             android:title="@string/use_wallpaper_colors_title"
@@ -89,12 +84,6 @@
             android:title="@string/fidelity_title"
             android:summary="@string/fidelity_desc"
             android:defaultValue="false" />
-
-        <org.synkaeon.settings.preferences.FeatureTilePreference
-            android:key="color_contrast"
-            android:title="@string/accessibility_color_contrast_title"
-            android:fragment="com.android.settings.display.ColorContrastFragment"
-            android:persistent="false" />
 
         <org.synkaeon.settings.preferences.CustomSeekBarPreference
             android:key="chroma_boost"
@@ -197,6 +186,24 @@
             android:persistent="false" />
 
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        settings:searchable="false">
+
+        <Preference
+            android:key="wallpaper_and_style"
+            android:title="@string/style_and_wallpaper_settings_title"
+            android:persistent="false"
+            settings:searchable="false" />
+
+        <Preference
+            android:key="color_contrast_from_colors"
+            android:title="@string/accessibility_color_contrast_title"
+            android:fragment="com.android.settings.display.ColorContrastFragment"
+            android:persistent="false"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.RelatedSettingsPreference>
 
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:key="monet_two_category">

@@ -33,6 +33,7 @@ import androidx.preference.Preference.OnPreferenceChangeListener;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.preference.Preference;
+import androidx.preference.PreferenceGroup;
 import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
@@ -69,8 +70,8 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
     private static final String KEY_COLOR_CATEGORY = "lock_screen_custom_clock_color_category";
     private static final String KEY_GRADIENT_CATEGORY = "lock_screen_custom_clock_gradient_category";
     private static final String KEY_MARGIN_START = "lock_screen_custom_clock_margin_start";
-    private static final String KEY_DOUBLE_LINE_CLOCK = "lockscreen_double_line_clock_link";
 
+    private static final String KEY_RELATED_SETTINGS = "related_settings";
     private static final String KEY_CLOCK_COLOR_MODE = "lock_screen_custom_clock_color_mode";
 
     private ViewPager viewPager;
@@ -121,6 +122,9 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
 
         persistentPrefs.add(clockPreviewPref);
         persistentPrefs.add(mClockFontPref);
+        final PreferenceGroup relatedSettings = findPreference(KEY_RELATED_SETTINGS);
+        persistentPrefs.add(relatedSettings);
+        persistentPrefs.addAll(PreferenceUtils.getAllPreferences(relatedSettings));
 
         customOnlyPrefs.addAll(PreferenceUtils.getAllPreferences(getPreferenceScreen()));
         customOnlyPrefs.removeIf(persistentPrefs::contains);
@@ -156,18 +160,6 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
         mClockColorModePref.setSummary(gradientEnabled
                 ? getString(R.string.lockscreen_custom_clock_gradient_overrides) : "%s");
         mClockColorPref.setEnabled(!gradientEnabled);
-    }
-
-    /** The lock screen widgets keep the clock at its small size. */
-    private void updateDoubleLineClockPref() {
-        final boolean widgetsEnabled = Settings.System.getIntForUser(
-                getContext().getContentResolver(), "lockscreen_widgets_enabled", 0,
-                UserHandle.USER_CURRENT) != 0;
-        final Preference doubleLineClock = findPreference(KEY_DOUBLE_LINE_CLOCK);
-        doubleLineClock.setEnabled(!widgetsEnabled);
-        doubleLineClock.setSummary(widgetsEnabled
-                ? R.string.lockscreen_double_line_clock_widgets_info
-                : R.string.lockscreen_settings_title);
     }
 
     @Override
@@ -395,7 +387,6 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
         syncWithAppliedClock();
         updateClockName(mClockPosition);
         updateClockPrefs(clockPreviewPref);
-        updateDoubleLineClockPref();
         updateClockColorSummary();
         updateGradientColorSummary(mGradientColorStartPref, KEY_GRADIENT_COLOR_START, 0xFF00E5FF);
         updateGradientColorSummary(mGradientColorEndPref, KEY_GRADIENT_COLOR_END, 0xFFFF2DAA);

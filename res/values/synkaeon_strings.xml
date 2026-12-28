@@ -256,7 +256,6 @@
     <string name="lockscreen_widgets_title">Widgets</string>
     <string name="lockscreen_widgets_enabled_title">Use lock screen widgets</string>
     <string name="lockscreen_widgets_enabled_summary">Add widgets to lock screen</string>
-    <string name="lockscreen_double_line_clock_widgets_info">Turn off Use lock screen widgets to use this</string>
     <string name="lockscreen_display_widgets_title">Device info widget</string>
     <string name="lockscreen_widgets_color_mode_title">Info widget color mode</string>
     <string name="lockscreen_display_widgets_summary">Show device info widget on lock screen</string>
