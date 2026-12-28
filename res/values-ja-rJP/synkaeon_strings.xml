@@ -1744,8 +1744,6 @@
     <string name="dynamic_island_card_side_margin_summary">カードと画面の端の間に確保される余白です。幅の狭いカードは端に到達した場合のみ移動します。</string>
     <string name="dynamic_island_card_padding_title">内側の余白</string>
     <string name="dynamic_island_card_padding_summary">カード内側の追加スペース</string>
-    <string name="dynamic_island_redesigned_media_title">新しいデザインのメディアカード</string>
-    <string name="dynamic_island_redesigned_media_summary">再生中のアプリと、お気に入りやシャッフルなどの追加ボタンを表示します</string>
     <!-- Shade style -->
     <string name="shade_color_style_title">通知シェードのスタイル</string>
     <string name="shade_color_style_summary">通知シェードとロック画面の通知表示の見た目を選択します</string>

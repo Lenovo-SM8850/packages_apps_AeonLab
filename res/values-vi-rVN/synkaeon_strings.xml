@@ -1638,8 +1638,6 @@
     <string name="dynamic_island_card_side_margin_title">Lề trái và phải</string>
     <string name="dynamic_island_card_padding_title">Phần đệm bên trong</string>
     <string name="dynamic_island_card_padding_summary">Khoảng trống thêm bên trong các thẻ</string>
-    <string name="dynamic_island_redesigned_media_title">Thẻ phương tiện thiết kế mới</string>
-    <string name="dynamic_island_redesigned_media_summary">Hiển thị ứng dụng đang phát và các nút mở rộng như yêu thích và phát ngẫu nhiên</string>
     <!-- Shade style -->
     <string name="shade_color_style_title">Kiểu bảng thông báo</string>
     <string name="shade_color_style_summary">Chọn giao diện bảng thông báo và màn hình nhập mã mở khóa</string>

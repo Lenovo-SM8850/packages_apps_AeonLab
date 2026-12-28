@@ -1622,8 +1622,6 @@
     <string name="dynamic_island_card_side_margin_title">الهامش الأيسر والأيمن</string>
     <string name="dynamic_island_card_padding_title">الحشو الداخلي</string>
     <string name="dynamic_island_card_padding_summary">مساحة إضافية داخل البطاقات</string>
-    <string name="dynamic_island_redesigned_media_title">بطاقة وسائط مُعاد تصميمها</string>
-    <string name="dynamic_island_redesigned_media_summary">إظهار التطبيق قيد التشغيل وأزراره الإضافية، مثل المفضلة والخلط العشوائي</string>
     <!-- Shade style -->
     <string name="shade_color_style_title">نمط الستارة</string>
     <string name="shade_color_style_summary">اختيار مظهر ستارة الإشعارات وواجهة فتح شاشة القفل</string>

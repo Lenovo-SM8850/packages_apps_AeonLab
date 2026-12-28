@@ -1657,8 +1657,6 @@
     <string name="dynamic_island_card_side_margin_summary">Відступ між карткою та краями екрана. Вузькі картки починають рухатися лише тоді, коли досягають краю</string>
     <string name="dynamic_island_card_padding_title">Внутрішні відступи</string>
     <string name="dynamic_island_card_padding_summary">Додатковий простір усередині карток</string>
-    <string name="dynamic_island_redesigned_media_title">Оновлена медіакартка</string>
-    <string name="dynamic_island_redesigned_media_summary">Показувати додаток, що відтворює медіа, та його додаткові кнопки, як-от «Улюблене» й «Перемішати»</string>
     <!-- Shade style -->
     <string name="shade_color_style_title">Стиль штор</string>
     <string name="shade_color_style_summary">Виберіть, як виглядатимуть панель сповіщень та елементи на екрані блокування</string>

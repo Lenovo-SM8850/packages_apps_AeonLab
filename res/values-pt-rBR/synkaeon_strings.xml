@@ -1642,8 +1642,6 @@
     <string name="dynamic_island_card_side_margin_summary">Espaço mantido entre um cartão e as bordas da tela. Cartões estreitos só se movem ao chegar na borda</string>
     <string name="dynamic_island_card_padding_title">Espaçamento interno</string>
     <string name="dynamic_island_card_padding_summary">Espaço extra dentro dos cartões</string>
-    <string name="dynamic_island_redesigned_media_title">Cartão de mídia redesenhado</string>
-    <string name="dynamic_island_redesigned_media_summary">Mostrar o app em reprodução e seus botões extras, como favoritar e aleatório</string>
     <!-- Shade style -->
     <string name="shade_color_style_title">Estilo do painel</string>
     <string name="shade_color_style_summary">Escolha a aparência do painel de notificações e da tela de desbloqueio</string>

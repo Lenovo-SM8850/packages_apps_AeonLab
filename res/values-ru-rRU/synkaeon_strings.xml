@@ -1747,8 +1747,6 @@
     <string name="dynamic_island_card_side_margin_summary">Расстояние между карточкой и краями экрана. Узкие карточки смещаются только при достижении края</string>
     <string name="dynamic_island_card_padding_title">Внутренние отступы</string>
     <string name="dynamic_island_card_padding_summary">Дополнительное пространство внутри карточек</string>
-    <string name="dynamic_island_redesigned_media_title">Обновлённая карточка мультимедиа</string>
-    <string name="dynamic_island_redesigned_media_summary">Показывать приложение, воспроизводящее музыку, и его дополнительные кнопки, например избранное и случайный порядок</string>
     <!-- Shade style -->
     <string name="shade_color_style_title">Стиль шторки</string>
     <string name="shade_color_style_summary">Выбрать внешний вид шторки уведомлений и экрана ввода данных разблокировки</string>

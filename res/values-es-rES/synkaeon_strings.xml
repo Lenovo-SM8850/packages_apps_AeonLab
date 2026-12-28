@@ -1670,8 +1670,6 @@ Suplantación avanzada (spoofing):
     <string name="dynamic_island_card_side_margin_summary">Separación entre la tarjeta y los bordes de la pantalla. Las tarjetas angostas solo se desplazan al alcanzar el borde</string>
     <string name="dynamic_island_card_padding_title">Relleno interno</string>
     <string name="dynamic_island_card_padding_summary">Espacio extra dentro de las tarjetas</string>
-    <string name="dynamic_island_redesigned_media_title">Tarjeta multimedia rediseñada</string>
-    <string name="dynamic_island_redesigned_media_summary">Muestra la app que está reproduciendo y sus botones extra, como favorito y aleatorio</string>
     <!-- Shade style -->
     <string name="shade_color_style_title">Estilo del panel</string>
     <string name="shade_color_style_summary">Elige cómo se ven el panel de notificaciones y el desbloqueo de la pantalla de bloqueo</string>

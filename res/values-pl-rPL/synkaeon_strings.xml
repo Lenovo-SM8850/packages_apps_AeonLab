@@ -1654,8 +1654,6 @@
     <string name="dynamic_island_card_side_margin_summary">Odstęp między kartą a krawędziami ekranu. Wąskie karty przesuwają się dopiero po dotarciu do krawędzi</string>
     <string name="dynamic_island_card_padding_title">Wewnętrzny odstęp</string>
     <string name="dynamic_island_card_padding_summary">Dodatkowe miejsce wewnątrz kart</string>
-    <string name="dynamic_island_redesigned_media_title">Przeprojektowana karta multimedialna</string>
-    <string name="dynamic_island_redesigned_media_summary">Pokazuj aplikację odtwarzającą multimedia i jej dodatkowe przyciski, takie jak ulubione i losowe odtwarzanie</string>
     <!-- Shade style -->
     <string name="shade_color_style_title">Styl cieniowania</string>
     <string name="shade_color_style_summary">Wybierz wygląd paska powiadomień i ekranu blokady</string>

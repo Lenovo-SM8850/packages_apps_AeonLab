@@ -1646,8 +1646,6 @@
     <string name="dynamic_island_card_side_margin_summary">Bir kart ile ekran kenarları arasında bırakılan boşluk. Dar kartlar yalnızca kenara ulaştıklarında hareket eder</string>
     <string name="dynamic_island_card_padding_title">İç boşluk</string>
     <string name="dynamic_island_card_padding_summary">Kartların içinde ekstra boşluk</string>
-    <string name="dynamic_island_redesigned_media_title">Yeniden tasarlanan medya kartı</string>
-    <string name="dynamic_island_redesigned_media_summary">Çalan uygulamayı ve favori ile karıştır gibi ek düğmelerini göster</string>
     <!-- Shade style -->
     <string name="shade_color_style_title">Gölge stili</string>
     <string name="shade_color_style_summary">Bildirim gölgesinin ve kilit ekranı bouncer\'ının görünümünü seçin</string>
