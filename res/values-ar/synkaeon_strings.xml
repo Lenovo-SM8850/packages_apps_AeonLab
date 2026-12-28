@@ -8,11 +8,7 @@
     <string name="status_bar_summary">الإيماءات والأيقونات والشعار والحواف</string>
     <string name="quick_settings_title">الإعدادات السريعة</string>
     <string name="quick_settings_summary">الواجهة وشريط السطوع والتخطيط</string>
-    <string name="notifications_summary">الإشعارات المنبثقة وإضاءة الحواف والأصوات</string>
     <string name="power_menu_title">قائمة الطاقة</string>
-    <string name="power_menu_summary">الإجراءات وشاشة القفل</string>
-    <string name="miscellaneous_title">متفرقات</string>
-    <string name="miscellaneous_summary">انتحال الخصائص وخيارات المطوّر</string>
     <string name="about_title">Synkaeon</string>
     <string name="about_summary">حول الروم</string>
     <string name="gestures_category_title">الإيماءات</string>
@@ -24,7 +20,6 @@
     <string name="status_bar_features_category">الميزات</string>
     <string name="themes_monet_title">إعدادات Monet</string>
     <string name="themes_monet_summary">خصّص محرك السمات المدمج في Android</string>
-    <string name="themes_audio_category">الصوت</string>
     <string name="themes_lock_sound_title">صوت القفل</string>
     <string name="themes_unlock_sound_title">صوت إلغاء القفل</string>
     <string name="themes_fonts_category">الخطوط</string>
@@ -131,12 +126,9 @@
     <string name="pulse_show_on_ambient_title">الإظهار على الشاشة المحيطة</string>
     <string name="pulse_show_on_ambient_summary">عرض المؤثر المرئي على الشاشة الدائمة التشغيل وفي الوضع المحيط. عطّله للعرض على شاشة القفل فقط.</string>
     <string name="pulse_show_on_ambient_disabled_player">المؤثر المرئي غير متاح على الشاشة المحيطة عند تفعيل خلفية مشغل الوسائط</string>
-    <string name="pulse_show_on_media_player_title">الإظهار على خلفية مشغل الوسائط</string>
-    <string name="pulse_show_on_media_player_summary">عرض المؤثر المرئي على خلفية مشغل الوسائط في شاشة القفل والإعدادات السريعة</string>
     <string name="pulse_height_multiplier_title">ارتفاع Pulse</string>
     <string name="pulse_height_multiplier_summary">ضبط ارتفاع المؤثر المرئي</string>
     <string name="ls_clock_title">ساعات شاشة القفل</string>
-    <string name="ls_clock_summary">اضبط نمط الساعة والأدوات</string>
     <string name="clock_styles_disclaimer_title">قبل المتابعة</string>
     <string name="clock_styles_disclaimer_message">للحصول على أفضل تجربة مع واجهات الساعة والأدوات، تأكد من:\n\n• تعطيل Smartspace في شاشة القفل\n• تعطيل الطقس في شاشة القفل\n• تعطيل نمط الساعة الكبيرة\n\nيمكنك العثور على هذه الخيارات ضمن إعدادات شاشة القفل.</string>
     <string name="lockscreen_custom_clock_style_title">نمط ساعة مخصص</string>
@@ -270,8 +262,6 @@
     <string name="ambient_user_name_title">اسم المستخدم</string>
     <string name="display_icon_title">الأيقونات</string>
     <string name="display_icon_summary">عرض الأيقونات بجانب المستوى ودرجة الحرارة</string>
-    <string name="ambient_wallpaper_title">خلفية الشاشة المحيطة</string>
-    <string name="doze_always_on_wallpaper_summary">إظهار خلفية شاشة القفل على الشاشة المحيطة</string>
     <string name="keyguard_scrim_transparent_title">طبقة تعتيم شفافة لشاشة القفل</string>
     <string name="keyguard_scrim_transparent_summary">إخفاء طبقة تعتيم خلفية شاشة القفل</string>
     <string name="lockscreen_smartspace_title">Smartspace</string>
@@ -715,8 +705,6 @@
     <string name="quick_settings_footer_edit_icon_title">أيقونة تعديل البلاطات</string>
     <string name="quick_settings_footer_show_power_menu_title">اختصار قائمة الطاقة</string>
     <string name="quick_settings_footer_settings_icon_title">اختصار الإعدادات</string>
-    <string name="qs_compact_media_player_mode_title">مشغل وسائط مضغوط</string>
-    <string name="qs_compact_media_player_mode_summary">استخدام الوضع المضغوط لمشغل الوسائط في الإعدادات السريعة</string>
     <string name="qs_show_media_player_title">موضع مشغل الوسائط</string>
     <string name="qs_show_media_player_hide">إخفاء</string>
     <string name="qs_show_media_player_top">الإظهار في الأعلى</string>
@@ -729,11 +717,8 @@
     <string name="qs_widget_ios_music_summary">إظهار لوحة وسائط مشابهة لـ iOS</string>
     <string name="qs_widget_slider_corner_title">إظهار أشرطة تمرير مستديرة للأداة</string>
     <string name="qs_widget_slider_corner_summary">إظهار أشرطة تمرير عمودية مستديرة في لوحة الإعدادات السريعة</string>
-    <string name="notifications_heads_up_title">الإشعارات المنبثقة</string>
-    <string name="notifications_interface_category">الواجهة</string>
     <string name="notifications_kill_app_button_title">إنهاء التطبيق</string>
     <string name="notifications_kill_app_button_summary">إظهار زر لإنهاء التطبيق في قائمة الضغط المطول على الإشعار</string>
-    <string name="notifications_sounds_vibration_category">الأصوات والاهتزاز</string>
     <string name="notifications_alert_display_on_title">التنبيه أثناء تشغيل الشاشة</string>
     <string name="notifications_alert_display_on_summary">تشغيل الصوت والاهتزاز للإشعارات أثناء تشغيل الشاشة</string>
     <string name="compact_heads_up_notifications_enabled_title">إشعارات منبثقة مضغوطة</string>
@@ -777,7 +762,6 @@
     <string name="edge_light_spread_summary">مدى امتداد التوهج نحو الداخل من الحافة</string>
     <string name="edge_light_intensity_title">شدة التوهج</string>
     <string name="edge_light_intensity_summary">أقصى سطوع لتأثير التوهج</string>
-    <string name="power_menu_interface_category">الواجهة</string>
     <string name="power_menu_actions_title">إجراءات قائمة الطاقة</string>
     <string name="power_menu_actions_summary">اختر الإجراءات التي يتم عرضها</string>
     <string name="power_menu_lock_screen_secure_title">الإظهار على شاشة القفل الآمنة</string>
@@ -790,19 +774,13 @@
     <string name="power_menu_actions_users_title">المستخدمون</string>
     <string name="power_menu_actions_emergency_title">الطوارئ</string>
     <string name="power_menu_actions_devicecontrols_title">عناصر التحكم بالأجهزة</string>
-    <string name="power_menu_advanced_title">خيارات إعادة التشغيل المتقدمة</string>
     <string name="advanced_reboot_title">إعادة تشغيل متقدمة</string>
     <string name="advanced_reboot_summary">عند إلغاء القفل، تضمين خيارات لإعادة التشغيل إلى الاسترداد أو محمّل الإقلاع في قائمة الطاقة</string>
-    <string name="advanced_reboot_secured_title">الإظهار على شاشة القفل الآمنة</string>
     <string name="advanced_reboot_secured_summary">عرض خيارات إعادة التشغيل المتقدمة على شاشة القفل الآمنة</string>
-    <string name="miscellaneous_spoofing_category">انتحال الخصائص</string>
-    <string name="miscellaneous_developer_options_category">خيارات المطوّر</string>
     <string name="miscellaneous_app_downgrade_title">السماح بخفض إصدار التطبيق</string>
     <string name="miscellaneous_app_downgrade_summary">السماح بخفض إصدار تطبيقات النظام. قد يسبب ذلك أعطالًا وفقدان بيانات.</string>
     <string name="miscellaneous_pairip_activity_block_title">حظر فحص ترخيص PairIP</string>
     <string name="miscellaneous_pairip_activity_block_summary">منع التطبيقات من إظهار شاشة «احصل على هذا التطبيق من Play» عندما لا تكون مثبتة عبر متجر Play</string>
-    <string name="miscellaneous_block_wallpaper_dimming_title">تجاهل طلبات تعتيم الخلفية</string>
-    <string name="miscellaneous_block_wallpaper_dimming_summary">منع جميع التطبيقات من تعتيم الخلفية وإجبار مستوى التعتيم على 0</string>
     <string name="miscellaneous_ignore_window_secure_title">تجاهل علامات النوافذ الآمنة</string>
     <string name="miscellaneous_ignore_window_secure_summary">السماح بلقطات الشاشة وتسجيل المحتوى المحمي دون إخفاء الكشف. قد يكشف محتوى خاصًا.</string>
     <string name="miscellaneous_screenshot_flash_title">إظهار وميض لقطة الشاشة</string>
@@ -811,8 +789,6 @@
     <string name="miscellaneous_block_screenshot_detection_summary">منع التطبيقات من معرفة وقت التقاط لقطة لمحتواها</string>
     <string name="miscellaneous_block_screenrecord_detection_title">حظر اكتشاف تسجيل الشاشة</string>
     <string name="miscellaneous_block_screenrecord_detection_summary">منع التطبيقات من معرفة وقت تسجيل محتواها على الشاشة</string>
-    <string name="miscellaneous_unlimit_screenrecord_title">تسجيل شاشة بلا حد للحجم</string>
-    <string name="miscellaneous_unlimit_screenrecord_summary">إزالة حد حجم الملف البالغ 15 GiB. قد ينتج ملف أكبر من اللازم</string>
     <string name="disable_flash_sms_title">تعطيل رسائل Flash SMS</string>
     <string name="disable_flash_sms_summary">تحويل رسائل الفلاش بملء الشاشة إلى إشعارات عادية.</string>
     <string name="common_clear_search">مسح البحث</string>
@@ -882,8 +858,6 @@
     <string name="pp_spoof_as">الانتحال كـ</string>
     <string name="pp_empty_description">ستبلغ التطبيقات المحددة عن هوية جهاز Pixel المختارة لفتح ميزات Pixel الحصرية</string>
     <string name="pp_mainline_unsupported">هذا الجهاز Pixel بالفعل. الانتحال غير متاح على أجهزة Pixel الرئيسية.</string>
-    <string name="sensor_block_title">حظر المستشعرات لكل تطبيق</string>
-    <string name="sensor_block_summary">حظر الوصول إلى مستشعرات معينة لتطبيقات محددة لتوفير البطارية</string>
     <string name="play_integrity_fix_title">إصلاح Play Integrity</string>
     <string name="play_integrity_fix_summary">إدارة إعداد PIF وبصمات الأجهزة لتحقيق Basic Integrity</string>
     <string name="pif_status">الحالة</string>
@@ -1011,7 +985,7 @@
     <string name="wallpaper_vignette_intensity_summary">درجة قتامة الحواف</string>
     <string name="wallpaper_posterize_levels_title">مستويات تقليل الألوان</string>
     <string name="wallpaper_posterize_levels_summary">تقليل عمق الألوان</string>
-    <string name="lock_glymps_title">Wallpaper Glymps</string>
+    <string name="lock_glymps_title">تغيير الخلفية تلقائيًا</string>
     <string name="lock_glymps_enable_summary">تغيير الخلفية في كل مرة يتم فيها تشغيل الشاشة</string>
     <string name="lock_glymps_wallpaper_target_title">تطبيق الخلفية على</string>
     <string name="lock_glymps_source_category">مصدر الخلفية</string>
@@ -1177,8 +1151,6 @@
     <string name="qs_show_ringer_mode_summary">إظهار أيقونة وضع الرنين مع شريط الصوت</string>
     <string name="global_actions_use_compose_dialog_title">قائمة طاقة مُعاد تصميمها</string>
     <string name="global_actions_use_compose_dialog_summary">استخدام قائمة الطاقة الجديدة بتخطيط بلاطات قابل للتخصيص والسحب. عطّلها لاستخدام قائمة الطاقة الكلاسيكية.</string>
-    <string name="global_actions_advanced_reboot_title">تفعيل إعادة التشغيل المتقدمة</string>
-    <string name="global_actions_advanced_reboot_summary">يفتح مربع حوار جديد يتيح خيارات إعادة تشغيل متقدمة</string>
     <string name="screenshot_clipboard_only_title">النسخ إلى الحافظة فقط</string>
     <string name="screenshot_clipboard_only_summary">نسخ لقطة الشاشة إلى الحافظة بدل حفظها في مساحة التخزين</string>
     <string name="hide_status_bar_in_screenshot_title">إخفاء شريط الحالة في لقطات الشاشة</string>
@@ -1199,8 +1171,6 @@
     <string name="face_unlock_animation_title">حركة فتح القفل بالوجه</string>
     <string name="face_unlock_animation_summary">عرض حركة المسح والنجاح والفشل على شاشة القفل أثناء فتح القفل بوجهك</string>
     <string name="lockscreen_custom_clock_browse_all_clocks">استعراض كل الساعات</string>
-    <string name="ls_media_art_status_bar_above_title">شريط الحالة فوق صورة الغلاف</string>
-    <string name="ls_media_art_status_bar_above_summary">إبقاء البطارية والإشارة والساعة ظاهرة فوق صورة الغلاف</string>
     <string name="nowplaying_on_demand_title">اختصار عند الطلب</string>
     <string name="nowplaying_on_demand_summary">عرض أيقونة بحث على شاشة القفل. يبدأ الضغط المطوّل البحث.</string>
     <string name="nowplaying_saved_title">الأغاني المحفوظة</string>
@@ -1373,7 +1343,6 @@
     <string name="status_bar_dynamic_island_summary">ضبط الجزيرة واختيار الميزات التي يمكن أن تظهر فيها</string>
     <string name="dynamic_island_footer_title">حول الجزيرة الديناميكية</string>
     <string name="dynamic_island_intro">فعّل الجزيرة الديناميكية واختر الميزات التي تريدها في الشريحة الوسطى.</string>
-    <string name="dynamic_island_features_title">الميزات</string>
     <string name="dynamic_island_media_controls_title">عناصر تحكم الوسائط</string>
     <string name="dynamic_island_media_controls_summary">عرض عناصر التحكم في التشغيل وصورة الغلاف في الجزيرة</string>
     <string name="dynamic_island_screen_recording_title">تسجيل الشاشة</string>
@@ -1400,7 +1369,6 @@
     <string name="dynamic_island_live_scores_summary">عرض نتائج الرياضة المباشرة في الجزيرة للتطبيقات التي ترسل إشعارات النتائج المباشرة.</string>
     <string name="dynamic_island_lyrics_title">عرض كلمات الأغاني</string>
     <string name="dynamic_island_lyrics_summary">عرض كلمات الأغاني للتطبيقات المدعومة في بطاقة أسفل بطاقة الموسيقى في الجزيرة</string>
-    <string name="dynamic_island_customization_title">تخصيص الجزيرة الديناميكية</string>
     <string name="dynamic_island_width_scale_title">مقياس العرض</string>
     <string name="dynamic_island_height_scale_title">مقياس الارتفاع</string>
     <string name="dynamic_island_offset_x_title">الإزاحة الأفقية</string>

@@ -114,13 +114,6 @@ public class StatusBar extends TilePageFragment implements
         mQuickPulldown =
                 (LineageSystemSettingListPreference) findPreference(QUICK_PULLDOWN);
         mQuickPulldown.setOnPreferenceChangeListener(this);
-        updateQuickPulldownSummary(mQuickPulldown.getIntValue(0));
-        if (ShadePanelsPreferenceController.isDualShadeAvailable(getContext())
-                && Settings.Secure.getIntForUser(getContext().getContentResolver(),
-                Settings.Secure.DUAL_SHADE, 1, UserHandle.USER_CURRENT) != 0) {
-            mQuickPulldown.setEnabled(false);
-            mQuickPulldown.setSummary(R.string.shade_layout_quick_pulldown_unavailable);
-        }
 
         // Adjust status bar preferences for RTL
         if (getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) {
@@ -429,6 +422,18 @@ public class StatusBar extends TilePageFragment implements
         }
     }
 
+    private void updateQuickPulldown() {
+        boolean dualShade = ShadePanelsPreferenceController.isDualShadeAvailable(getContext())
+                && Settings.Secure.getIntForUser(getContext().getContentResolver(),
+                Settings.Secure.DUAL_SHADE, 1, UserHandle.USER_CURRENT) != 0;
+        mQuickPulldown.setEnabled(!dualShade);
+        if (dualShade) {
+            mQuickPulldown.setSummary(R.string.shade_layout_quick_pulldown_unavailable);
+        } else {
+            updateQuickPulldownSummary(mQuickPulldown.getIntValue(0));
+        }
+    }
+
     private void updateQuickPulldownSummary(int value) {
         String summary="";
         switch (value) {
@@ -455,6 +460,7 @@ public class StatusBar extends TilePageFragment implements
     @Override
     public void onResume() {
         super.onResume();
+        updateQuickPulldown();
         updateHdCallingIndicator();
         PreferenceUtils.reloadCustomPrimarySwitches(getPreferenceScreen());
     }
