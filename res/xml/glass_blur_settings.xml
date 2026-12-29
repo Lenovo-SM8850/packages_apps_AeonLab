@@ -9,6 +9,29 @@
     android:title="@string/glass_blur_title">
 
     <org.synkaeon.settings.preferences.SectionPreferenceCategory
+        android:key="glass_blur_blur_category"
+        android:title="@string/ls_media_art_filter_blur">
+
+        <!-- Written by the fragment: stored as disable_window_blurs and as a float, neither of
+             which a preference store handles. -->
+        <SwitchPreferenceCompat
+            android:key="window_blurs"
+            android:title="@string/window_blurs"
+            android:persistent="false" />
+
+        <org.synkaeon.settings.preferences.CustomSeekBarPreference
+            android:key="system_blur_radius_pct"
+            android:title="@string/window_blur_strength"
+            android:persistent="false"
+            android:max="100"
+            settings:min="0"
+            settings:interval="1"
+            settings:units="%"
+            android:defaultValue="100" />
+
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="glass_blur_liquid_glass_category"
         android:title="@string/liquid_glass_title">
 
@@ -25,7 +48,7 @@
             android:selectable="false"
             settings:searchable="false" />
 
-        <!-- Style -->
+        <!-- Hidden: the thumbnails write through it, and search finds the styles by its entries. -->
         <org.synkaeon.settings.preferences.SecureSettingListPreference
             android:key="liquid_glass_style"
             android:title="@string/liquid_glass_style_title"
@@ -34,7 +57,8 @@
             android:entries="@array/liquid_glass_style_entries"
             android:entryValues="@array/liquid_glass_style_values"
             android:dependency="liquid_glass"
-            android:defaultValue="0" />
+            android:defaultValue="0"
+            settings:isPreferenceVisible="false" />
 
         <!-- Fine tuning -->
         <org.synkaeon.settings.preferences.FeatureTilePreference
@@ -75,9 +99,9 @@
 
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <org.synkaeon.settings.preferences.SectionPreferenceCategory
-        android:key="glass_blur_blur_category"
-        android:title="@string/ls_media_art_filter_blur">
+    <!-- What the blur of windows looks like in detail. The rows name themselves. -->
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="glass_blur_details_category">
 
         <!-- Dialog and toast blur -->
         <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
@@ -107,7 +131,7 @@
             android:title="@string/blur_edge_strength_title"
             android:max="100"
             settings:min="0"
-            settings:interval="5"
+            settings:interval="1"
             settings:units="%"
             android:dependency="ax_blur_rim_enabled"
             android:defaultValue="100" />
@@ -116,7 +140,7 @@
             android:key="ax_blur_rim_light_angle"
             android:title="@string/blur_edge_angle_title"
             android:summary="@string/blur_edge_angle_summary"
-            android:max="355"
+            android:max="359"
             settings:min="0"
             settings:interval="1"
             settings:units="°"
@@ -144,12 +168,12 @@
             android:title="@string/blur_tint_strength_title"
             android:max="100"
             settings:min="0"
-            settings:interval="5"
+            settings:interval="1"
             settings:units="%"
             android:dependency="ax_blur_tint_override_enabled"
             android:defaultValue="50" />
 
-    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="liquid_glass_tab_bars_category"

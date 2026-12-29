@@ -17,11 +17,12 @@ import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settingslib.search.SearchIndexable
 
+import org.synkaeon.settings.preferences.CustomSeekBarPreference
 import org.synkaeon.settings.utils.PreferenceUtils
 
 /**
  * The fine tuning of Liquid Glass, whose switch and style are on [GlassBlurSettings]. A preview of
- * the shade at the top follows the refraction and the dual tone as they change.
+ * the place that a setting is for is at the top and follows it as it changes.
  */
 @SearchIndexable
 class LiquidGlassSettings : SettingsPreferenceFragment() {
@@ -32,22 +33,17 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
         super.onCreate(icicle)
         addPreferencesFromResource(R.xml.liquid_glass_settings)
 
-        findPreference<Preference>(LiquidGlassPreviewView.KEY_REFRACTION)
-            ?.setOnPreferenceChangeListener { _, newValue ->
-                applyToPreview { it.setRefraction((newValue as Number).toInt()) }
+        PreferenceUtils.getAllPreferences(preferenceScreen).forEach { pref ->
+            val scene = SCENES[pref.key] ?: LiquidGlassPreviewView.Scene.SHADE
+            pref.setOnPreferenceChangeListener { _, _ ->
+                preview?.showScene(scene)
                 true
             }
-        findPreference<Preference>(LiquidGlassPreviewView.KEY_SLIDER_STYLE)
-            ?.setOnPreferenceChangeListener { _, newValue ->
-                val ios = newValue.toString().toIntOrNull() == LiquidGlassPreviewView.SLIDER_IOS
-                applyToPreview { it.setIosSliders(ios) }
-                true
-            }
-        findPreference<Preference>(LiquidGlassPreviewView.KEY_DUAL_TONE)
-            ?.setOnPreferenceChangeListener { _, newValue ->
-                applyToPreview { it.setDualTone(newValue as Boolean) }
-                true
-            }
+            (pref as? CustomSeekBarPreference)?.setOnDragListener({ value ->
+                preview?.showScene(scene)
+                preview?.preview(pref.key, value)
+            }) { preview?.applySettings() }
+        }
     }
 
     override fun onResume() {
@@ -57,7 +53,6 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
         (IOS_KEYS + LiquidGlassPreviewView.KEY_SLIDER_STYLE).forEach {
             findPreference<Preference>(it)?.isVisible = it !in hidden
         }
-        applyToPreview { }
     }
 
     // Search opens this page with Liquid Glass off too.
@@ -100,15 +95,9 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
             .findViewById(R.id.liquid_glass_preview)
     }
 
-    /**
-     * Pushes the stored settings to the preview, then [change], which carries the value that is
-     * being set and is not stored yet.
-     */
-    private fun applyToPreview(change: (LiquidGlassPreviewView) -> Unit) {
-        preview?.let {
-            it.applySettings()
-            change(it)
-        }
+    override fun onDestroyView() {
+        preview = null
+        super.onDestroyView()
     }
 
     override fun getMetricsCategory(): Int = MetricsProto.MetricsEvent.VIEW_UNKNOWN
@@ -116,6 +105,12 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
     companion object {
         private val IOS_KEYS =
             listOf(LiquidGlassPreviewView.KEY_REFRACTION, "liquid_glass_dispersion")
+
+        /** The settings that are not for the shade. */
+        private val SCENES = mapOf(
+            GlassPreviewState.KEY_NOTIF_BLUR to LiquidGlassPreviewView.Scene.HEADS_UP,
+            GlassPreviewState.KEY_LOCK_BLUR to LiquidGlassPreviewView.Scene.LOCK,
+        )
 
         private const val KEY_INFO = "liquid_glass_fine_tuning_info"
 
