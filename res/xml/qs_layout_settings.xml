@@ -85,4 +85,22 @@
         android:selectable="false"
         settings:searchable="false" />-->
 
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="qs_panel_style_from_columns_rows"
+            android:title="@string/qs_panel_style_title"
+            android:fragment="org.synkaeon.settings.fragments.quicksettings.QsPanelStyleSettings"
+            settings:searchable="false" />
+
+        <Preference
+            android:key="shade_layout_from_columns_rows"
+            android:title="@string/shade_panels_title"
+            android:fragment="com.android.settings.system.ShadePanelsFragment"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.RelatedSettingsPreference>
+
 </PreferenceScreen>

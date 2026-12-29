@@ -32,6 +32,7 @@ import kotlin.Unit;
 
 import org.synkaeon.settings.preferences.ComposePickerDialogKt;
 import org.synkaeon.settings.utils.PreviewStage;
+import org.synkaeon.settings.utils.RelatedLinks;
 
 @SearchIndexable
 public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
@@ -68,6 +69,7 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         addPreferencesFromResource(R.xml.synkaeon_settings_qs_panel_style);
+        RelatedLinks.update(this);
 
         final ContentResolver resolver = getContext().getContentResolver();
 

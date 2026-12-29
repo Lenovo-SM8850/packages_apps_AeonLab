@@ -28,7 +28,7 @@ import com.android.internal.logging.nano.MetricsProto.MetricsEvent
 import org.json.JSONObject
 import org.synkaeon.settings.preferences.CustomSeekBarPreference
 import org.synkaeon.settings.preferences.colorpicker.ColorPickerPreference
-import org.synkaeon.settings.utils.WallpaperAppUtils
+import org.synkaeon.settings.utils.RelatedLinks
 
 class ColorsSettingsFragment : SettingsPreferenceFragment(), 
     Preference.OnPreferenceChangeListener {
@@ -39,7 +39,6 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         private const val KEY_WALLPAPER_SEED_COLOR = "wallpaper_seed_color"
         private const val KEY_THEME_STYLE = "theme_style"
         private const val KEY_FIDELITY = "fidelity_enabled"
-        private const val KEY_WALLPAPER_AND_STYLE = "wallpaper_and_style"
         private const val KEY_USE_SECONDARY_SEED = "use_secondary_seed"
         private const val KEY_SECONDARY_SEED_COLOR = "secondary_seed_color"
         private const val STYLE_CONTENT = "CONTENT"
@@ -71,17 +70,13 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         addPreferencesFromResource(R.xml.monet_settings)
+        RelatedLinks.update(this)
 
         useWallpaperColors = findPreference(KEY_USE_WALLPAPER)!!
         seedColorPref = findPreference(KEY_SEED_COLOR)!!
         wallpaperSeedColorPref = findPreference(KEY_WALLPAPER_SEED_COLOR)!!
         themeStyle = findPreference(KEY_THEME_STYLE)!!
         fidelity = findPreference(KEY_FIDELITY)!!
-
-        findPreference<Preference>(KEY_WALLPAPER_AND_STYLE)!!.setOnPreferenceClickListener {
-            WallpaperAppUtils.open(requireContext())
-            true
-        }
 
         useWallpaperColors.onPreferenceChangeListener = this
         

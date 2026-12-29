@@ -24,6 +24,7 @@
         <!-- Custom clock style -->
         <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="clock_styles_settings"
+            settings:keywords="@string/keywords_lockscreen_clock"
             android:title="@string/ls_clock_title"
             android:summary="@string/lockscreen_custom_clock_style_summary"
             android:fragment="org.synkaeon.settings.fragments.lockscreen.ClockStyles" />
@@ -234,5 +235,29 @@
             android:defaultValue="true" />
 
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="lockscreen_from_lock_screen"
+            android:title="@string/settings_link_title"
+            android:fragment="com.android.settings.security.LockscreenDashboardFragment"
+            settings:searchable="false" />
+
+        <Preference
+            android:key="always_on_display_from_lock_screen"
+            android:title="@string/doze_always_on_title2"
+            android:fragment="com.android.settings.display.AmbientPreferenceFragment"
+            settings:searchable="false" />
+
+        <Preference
+            android:key="vibration_from_lock_screen"
+            android:title="@string/accessibility_vibration_settings_title"
+            android:fragment="com.android.settings.accessibility.VibrationSettings"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.RelatedSettingsPreference>
 
 </PreferenceScreen>

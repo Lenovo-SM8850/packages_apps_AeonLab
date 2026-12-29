@@ -16,6 +16,7 @@ import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settingslib.search.SearchIndexable
+import org.synkaeon.settings.utils.RelatedLinks
 
 @SearchIndexable
 class StatusBarLyrics : SettingsPreferenceFragment() {
@@ -23,6 +24,7 @@ class StatusBarLyrics : SettingsPreferenceFragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         addPreferencesFromResource(R.xml.status_bar_lyrics)
+        RelatedLinks.update(this)
         setupSources()
     }
 

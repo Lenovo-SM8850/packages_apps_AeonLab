@@ -24,6 +24,7 @@ import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.widget.LayoutPreference;
 
 import org.synkaeon.settings.utils.PreviewStage;
+import org.synkaeon.settings.utils.RelatedLinks;
 import org.synkaeon.settings.widget.StyleThumbs;
 
 /**
@@ -50,6 +51,7 @@ public class VolumePanelStyleSettings extends SettingsPreferenceFragment impleme
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         addPreferencesFromResource(R.xml.synkaeon_settings_volume_panel_style);
+        RelatedLinks.update(this);
 
         mStylePref = findPreference(KEY_VOLUME_PANEL_STYLE);
         mStylePref.setOnPreferenceChangeListener(this);

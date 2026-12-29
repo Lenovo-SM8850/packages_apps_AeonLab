@@ -31,6 +31,7 @@ import org.synkaeon.settings.preferences.SecureSettingSwitchPreference;
 import org.synkaeon.settings.utils.DeviceUtils;
 import org.synkaeon.settings.utils.PixelAmbientIndicationDetector;
 import org.synkaeon.settings.utils.PreferenceUtils;
+import org.synkaeon.settings.utils.RelatedLinks;
 
 import org.omnirom.omnijaws.client.OmniJawsClient;
 
@@ -62,6 +63,7 @@ public class LockScreen extends TilePageFragment implements
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         addPreferencesFromResource(R.xml.synkaeon_settings_lock_screen);
+        RelatedLinks.update(this);
 
         final Context context = getContext();
 

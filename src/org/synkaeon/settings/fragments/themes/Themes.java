@@ -32,6 +32,7 @@ import org.synkaeon.settings.fragments.themes.fonts.FontController;
 import org.synkaeon.settings.preferences.SystemPropertySwitchPreference;
 import org.synkaeon.settings.utils.DeviceUtils;
 import org.synkaeon.settings.utils.PreferenceUtils;
+import org.synkaeon.settings.utils.RelatedLinks;
 
 @SearchIndexable
 public class Themes extends TilePageFragment {
@@ -59,6 +60,7 @@ public class Themes extends TilePageFragment {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         addPreferencesFromResource(R.xml.synkaeon_settings_themes);
+        RelatedLinks.update(this);
         mThemeUtils = ThemeUtils.getInstance(getContext());
 
         final Context context = getContext();

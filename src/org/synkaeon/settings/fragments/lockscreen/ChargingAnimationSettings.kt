@@ -51,6 +51,7 @@ import org.synkaeon.settings.fragments.lockscreen.chargingstyles.OneUiCapsuleVie
 import org.synkaeon.settings.fragments.lockscreen.chargingstyles.OriginOrbView
 import org.synkaeon.settings.fragments.lockscreen.chargingstyles.SuperChargeView
 import org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
+import org.synkaeon.settings.utils.RelatedLinks
 
 @SearchIndexable
 class ChargingAnimationSettings : SettingsPreferenceFragment(),
@@ -152,6 +153,7 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         addPreferencesFromResource(R.xml.charging_animation_settings)
+        RelatedLinks.update(this)
 
         animationStylePref = findPreference("charging_animation_style")
         rippleOpacityPref = findPreference("charging_ripple_opacity")
@@ -223,19 +225,25 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
 
     private fun syncChips() {
         val group = styleChips ?: return
-        val current = if (plugMode) effectivePlugValue()
-        else readInt(KEY_STYLE, STYLE_BUBBLE_STREAM).toString()
+        val current = currentValue()
         for (i in 0 until group.childCount) {
             val chip = group.getChildAt(i)
             chip.isSelected = chip.tag == current
         }
     }
 
+    private fun currentValue(): String =
+        if (plugMode) effectivePlugValue() else readInt(KEY_STYLE, STYLE_BUBBLE_STREAM).toString()
+
     // Goes through the hidden list preference, which stores the value and updates the options
     // that depend on the style.
     private fun pickStyle(value: String) {
         val pref = (if (plugMode) plugAnimationPref else animationStylePref) ?: return
-        if (value == pref.value || !pref.callChangeListener(value)) return
+        val current = currentValue()
+        if (value == current) return
+        // The list misses a change made elsewhere, and would not store the value it still has.
+        if (pref.value != current) pref.value = current
+        if (!pref.callChangeListener(value)) return
         pref.value = value
     }
 

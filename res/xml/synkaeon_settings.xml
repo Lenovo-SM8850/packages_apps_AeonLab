@@ -49,6 +49,7 @@
         <!-- Status bar -->
         <org.synkaeon.settings.preferences.CategoryCardPreference
             android:key="status_bar"
+            settings:keywords="@string/keywords_aeonlab_status_bar"
             android:title="@string/status_bar_title"
             android:summary="@string/status_bar_summary"
             android:icon="@drawable/ic_status_bar"
@@ -60,6 +61,7 @@
         <!-- Dynamic island -->
         <org.synkaeon.settings.preferences.CategoryCardPreference
             android:key="dynamic_island"
+            settings:keywords="@string/keywords_dynamic_island"
             android:title="@string/status_bar_dynamic_island_title"
             android:summary="@string/dynamic_bar_enable_summary"
             android:icon="@drawable/ic_dynamic_island"
@@ -71,6 +73,7 @@
         <!-- Quick settings -->
         <org.synkaeon.settings.preferences.CategoryCardPreference
             android:key="quick_settings"
+            settings:keywords="@string/keywords_aeonlab_quick_settings"
             android:title="@string/quick_settings_title"
             android:summary="@string/quick_settings_summary"
             android:icon="@drawable/ic_quick_settings"

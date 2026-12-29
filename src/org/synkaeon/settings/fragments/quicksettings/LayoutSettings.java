@@ -33,6 +33,7 @@ import java.util.Collections;
 import java.util.List;
 
 import org.synkaeon.settings.preferences.SystemSettingSeekBarPreference;
+import org.synkaeon.settings.utils.RelatedLinks;
 
 import org.json.JSONObject;
 
@@ -53,6 +54,7 @@ public class LayoutSettings extends SettingsPreferenceFragment {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         addPreferencesFromResource(R.xml.qs_layout_settings);
+        RelatedLinks.update(this);
         final CustomSeekBarPreference columns = findPreference(KEY_COLUMNS);
         final CustomSeekBarPreference rows = findPreference(KEY_ROWS);
         columns.setOnPreferenceChangeListener((preference, value) -> {

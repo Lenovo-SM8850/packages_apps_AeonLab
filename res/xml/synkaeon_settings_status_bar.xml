@@ -231,4 +231,29 @@
             settings:min="-30" />
 
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="status_bar_settings_from_status_bar"
+            android:title="@string/settings_link_title"
+            android:fragment="com.android.settings.notification.StatusBarSettings"
+            settings:searchable="false" />
+
+        <Preference
+            android:key="gestures_from_status_bar"
+            android:title="@string/gesture_preference_title"
+            android:fragment="com.android.settings.gestures.GestureSettings"
+            settings:searchable="false" />
+
+        <Preference
+            android:key="shade_layout_from_status_bar"
+            android:title="@string/shade_panels_title"
+            android:fragment="com.android.settings.system.ShadePanelsFragment"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.RelatedSettingsPreference>
+
 </PreferenceScreen>

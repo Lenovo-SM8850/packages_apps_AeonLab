@@ -5,7 +5,6 @@
 
 package org.synkaeon.settings.fragments.quicksettings;
 
-import android.app.KeyguardManager;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.res.Resources;
@@ -27,7 +26,6 @@ import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 
 import com.android.settings.R;
 import com.android.settings.search.BaseSearchIndexProvider;
-import com.android.settings.system.ShadePanelsPreferenceController;
 import com.android.settingslib.search.SearchIndexable;
 
 import java.util.List;
@@ -40,6 +38,7 @@ import org.synkaeon.settings.preferences.SecureSettingListPreference;
 import org.synkaeon.settings.preferences.SystemSettingListPreference;
 import org.synkaeon.settings.utils.DeviceUtils;
 import org.synkaeon.settings.utils.PreferenceUtils;
+import org.synkaeon.settings.utils.RelatedLinks;
 import org.synkaeon.settings.utils.SystemUtils;
 
 import org.json.JSONObject;
@@ -58,8 +57,6 @@ public class QuickSettings extends TilePageFragment implements
     private static final String KEY_MEDIA_SQUIGGLE_ANIMATION = "media_squiggle_animation";
     private static final String KEY_MEDIA_WAVEFORM_SEEKBAR = "media_waveform_seekbar";
     private static final String KEY_QS_PANEL_STYLE_PAGE = "qs_panel_style_page";
-    private static final String KEY_REQUIRE_UNLOCKING = "qstile_requires_unlocking";
-    private static final String KEY_SHADE_LAYOUT = "shade_layout";
     private static final String KEY_SHOW_DATA_USAGE = "qs_show_data_usage";
     private static final String KEY_SHOW_DATA_USAGE_WINDOW = "qs_show_data_usage_window";
     private static final String KEY_TILE_ANIMATION = "qs_tile_animation_style";
@@ -114,6 +111,7 @@ public class QuickSettings extends TilePageFragment implements
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         addPreferencesFromResource(R.xml.synkaeon_settings_quick_settings);
+        RelatedLinks.update(this);
 
         final Context context = getContext();
 
@@ -171,8 +169,6 @@ public class QuickSettings extends TilePageFragment implements
 //        mQsTileAlternateColor.setOnPreferenceChangeListener(this);
 
         mQsPanelStylePage = findPreference(KEY_QS_PANEL_STYLE_PAGE);
-        findPreference(KEY_SHADE_LAYOUT).setVisible(
-                ShadePanelsPreferenceController.isDualShadeAvailable(context));
     }
 
     @Override
@@ -182,7 +178,6 @@ public class QuickSettings extends TilePageFragment implements
         updatePanelStylePreferences();
         updateSliderPreferences();
         updateSquiggle(mMediaWaveformSeekBar.getIntValue(MediaSeekBarStylePreference.STYLE_DEFAULT));
-        updateRequireUnlocking();
         // SystemUI writes the defaults of a new panel style a moment after the choice.
         final ContentResolver resolver = getContext().getContentResolver();
         for (Uri uri : new Uri[] {
@@ -322,15 +317,6 @@ public class QuickSettings extends TilePageFragment implements
                 : R.string.media_squiggle_animation_unavailable);
     }
 
-    private void updateRequireUnlocking() {
-        final boolean secure =
-                getContext().getSystemService(KeyguardManager.class).isDeviceSecure();
-        final Preference pref = findPreference(KEY_REQUIRE_UNLOCKING);
-        pref.setEnabled(secure);
-        pref.setSummary(secure ? R.string.quick_settings_require_unlock_summary
-                : R.string.quick_settings_require_unlock_unavailable);
-    }
-
     /** Shows the panel style that is picked on its own page. */
     private void updatePanelStyleSummary() {
         if (mQsPanelStylePage == null) {
@@ -402,10 +388,6 @@ public class QuickSettings extends TilePageFragment implements
                     if (!hapticAvailable) {
                         keys.add(KEY_BRIGHTNESS_SLIDER_HAPTIC);
                         keys.add(KEY_QS_TILE_HAPTIC);
-                    }
-
-                    if (!ShadePanelsPreferenceController.isDualShadeAvailable(context)) {
-                        keys.add(KEY_SHADE_LAYOUT);
                     }
 
                     if (!hasTileAnimation(context)) {

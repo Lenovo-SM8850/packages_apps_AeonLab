@@ -48,4 +48,28 @@
         android:entryValues="@array/qs_nothing_color_style_values"
         android:defaultValue="1" />
 
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="columns_rows_from_qs_panel_style"
+            android:title="@string/quick_settings_layout_columns_rows_title"
+            android:fragment="org.synkaeon.settings.fragments.quicksettings.LayoutSettings"
+            settings:searchable="false" />
+
+        <Preference
+            android:key="glass_blur_from_qs_panel_style"
+            android:title="@string/glass_blur_title"
+            android:fragment="org.synkaeon.settings.fragments.themes.GlassBlurSettings"
+            settings:searchable="false" />
+
+        <Preference
+            android:key="coloros_experience_from_qs_panel_style"
+            android:title="@string/coloros_experience_title"
+            android:fragment="org.synkaeon.settings.fragments.themes.ColorOSExperienceSettings"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.RelatedSettingsPreference>
+
 </PreferenceScreen>

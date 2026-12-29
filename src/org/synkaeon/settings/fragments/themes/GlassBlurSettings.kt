@@ -45,6 +45,7 @@ import org.synkaeon.settings.preferences.SecureSettingsStore
 import org.synkaeon.settings.preferences.SystemSettingSwitchPreference
 import org.synkaeon.settings.preferences.SystemSettingsStore
 import org.synkaeon.settings.utils.PreferenceUtils
+import org.synkaeon.settings.utils.RelatedLinks
 import org.synkaeon.settings.widget.StyleThumbs
 
 /**
@@ -71,6 +72,7 @@ class GlassBlurSettings : SettingsPreferenceFragment() {
 
     private fun loadPreferences() {
         addPreferencesFromResource(R.xml.glass_blur_settings)
+        RelatedLinks.update(this)
 
         findPreference<Preference>(KEY_WINDOW_BLURS)?.setOnPreferenceChangeListener { _, newValue ->
             preview?.showScene(LiquidGlassPreviewView.Scene.SHADE)

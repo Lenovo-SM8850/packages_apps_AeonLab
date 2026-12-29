@@ -28,9 +28,9 @@
     <string name="themes_title">Themes</string>
     <string name="themes_summary">System colors, fonts, icons, animations</string>
     <string name="lock_screen_title">Lock screen</string>
-    <string name="lock_screen_summary">Interface, Now Playing, fingerprint</string>
+    <string name="lock_screen_summary">Clock, widgets, Now Playing, weather, fingerprint</string>
     <string name="status_bar_title">Status bar</string>
-    <string name="status_bar_summary">Gestures, icons, logo, padding</string>
+    <string name="status_bar_summary">Icons, clock, battery, network traffic, logo</string>
     <string name="quick_settings_title">Quick settings</string>
     <string name="quick_settings_summary">Interface, brightness slider, layout</string>
     <string name="power_menu_title">Power menu</string>
@@ -875,7 +875,6 @@
     <string name="qs_shade_blur_summary">Blur behind quick settings and notifications. Off, the panels are solid and Liquid Glass is not used</string>
 
     <!-- Shade layout -->
-    <string name="shade_layout_title">Shade layout</string>
     <string name="shade_layout_quick_pulldown_unavailable">Set Notifications &amp; Quick Settings to Combined (classic) to use this</string>
     <string name="qs_coloros_media_art_fill_title">Fill media card with art</string>
     <string name="qs_coloros_media_art_fill_summary">Show the album art over the whole media card instead of a thumbnail</string>
@@ -963,12 +962,10 @@
     <string name="quick_settings_data_usage_title">Data usage</string>
     <string name="quick_settings_data_usage_summary">Display data usage in the quick settings footer</string>
     <string name="quick_settings_data_usage_window_title">Data usage period</string>
-    <string name="quick_settings_lock_screen_category">Lock screen</string>
     <string name="quick_settings_secure_lock_screen_title">QS pull on secure lock screen</string>
     <string name="quick_settings_secure_lock_screen_summary">Allow swiping down on the lock screen to open quick settings</string>
     <string name="quick_settings_require_unlock_title">Secure tiles require unlock</string>
-    <string name="quick_settings_require_unlock_summary">Ask to unlock before these tiles work on the lock screen: Airplane mode, Battery saver, Bluetooth, Data saver, Hotspot, Internet, Mobile data, NFC, Rotation lock, Wi-Fi and Work apps</string>
-    <string name="quick_settings_require_unlock_unavailable">Set a screen lock to use this</string>
+    <string name="quick_settings_require_unlock_summary">Ask to unlock before sensitive Quick Settings tiles work on the lock screen</string>
     <string name="quick_settings_footer_category">Buttons and data usage</string>
     <string name="quick_settings_footer_edit_icon_title">Edit tiles icon</string>
     <string name="quick_settings_footer_show_power_menu_title">Power menu shortcut</string>
@@ -1723,7 +1720,6 @@
 
     <!-- Changelog -->
     <string name="changelog_title">Changelog</string>
-    <string name="changelog_summary">View changes in the ROM</string>
     <string name="changelog_error_no_official">No official changelog is available for this device or build. Visit %1$s for more information.</string>
 
     <!-- Color picker -->
@@ -2091,4 +2087,22 @@
     <string name="clone_manager_error_delete">Couldn’t delete <xliff:g id="app_name" example="Messenger">%1$s</xliff:g> clone</string>
     <string name="clone_manager_error_open">Couldn’t open <xliff:g id="app_name" example="Messenger">%1$s</xliff:g> clone</string>
     <string name="clone_manager_clone_package" translatable="false"><xliff:g id="package" example="com.example.app">%1$s</xliff:g> (<xliff:g id="number" example="1">%2$d</xliff:g>)</string>
+
+    <!-- Search keywords -->
+    <string name="keywords_aeonlab_quick_settings">control center, toggles, tiles, shade, brightness slider</string>
+    <string name="keywords_aeonlab_status_bar">top bar, clock, battery percentage, signal icons, carrier name</string>
+    <string name="keywords_dynamic_island">pill, capsule, cutout, notch, live updates</string>
+    <string name="keywords_glass_blur">liquid glass, transparency, translucent, frosted</string>
+    <string name="keywords_volume_panel_style">volume slider, volume bar, volume menu, sound panel</string>
+    <string name="keywords_lockscreen_clock">AOD, always-on display, clock face, time</string>
+    <string name="multi_window_settings_title">Multi-window</string>
+    <string name="keywords_multi_window">split screen, floating window, freeform, sidebar, taskbar, app handle</string>
+    <string name="launcher_gestures_link_title">Home screen gestures</string>
+    <string name="dock_and_taskbar_link_title">Dock and taskbar</string>
+    <string name="recents_link_title">Recents</string>
+    <!-- Link from a page of the AeonLab to the page of the same name in the rest of Settings -->
+    <string name="settings_link_title">Settings</string>
+    <string name="display_screen_behavior_category_title">Screen behavior</string>
+    <string name="gestures_swipes_category_title">Swipes and shortcuts</string>
+    <string name="notification_display_category_title">Notification display</string>
 </resources>

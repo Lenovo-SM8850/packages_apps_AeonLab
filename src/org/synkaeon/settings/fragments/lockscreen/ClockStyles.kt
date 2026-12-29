@@ -28,6 +28,7 @@ import com.android.settingslib.widget.SelectorWithWidgetPreference
 
 import org.synkaeon.settings.preferences.showConfirmDialog
 import org.synkaeon.settings.utils.PreferenceUtils
+import org.synkaeon.settings.utils.RelatedLinks
 import org.synkaeon.settings.utils.WallpaperAppUtils
 
 class ClockStyles : BasePreferenceFragment(R.xml.clock_styles),
@@ -47,6 +48,7 @@ class ClockStyles : BasePreferenceFragment(R.xml.clock_styles),
     // BasePreferenceFragment adds the XML in onCreate, after onCreatePreferences has run.
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        RelatedLinks.update(this)
 
         mDefaultClock = findPreference(KEY_DEFAULT_CLOCK)
         mCustomClock = findPreference(KEY_CUSTOM_CLOCK)

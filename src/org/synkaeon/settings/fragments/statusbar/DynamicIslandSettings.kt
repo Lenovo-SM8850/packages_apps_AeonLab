@@ -29,6 +29,7 @@ import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settingslib.search.SearchIndexable
 import com.android.settingslib.widget.SelectorWithWidgetPreference
+import org.synkaeon.settings.utils.RelatedLinks
 
 @SearchIndexable
 class DynamicIslandSettings : SettingsPreferenceFragment() {
@@ -36,6 +37,7 @@ class DynamicIslandSettings : SettingsPreferenceFragment() {
     override fun onCreate(icicle: Bundle?) {
         super.onCreate(icicle)
         addPreferencesFromResource(R.xml.dynamic_island_settings)
+        RelatedLinks.update(this)
 
         for ((key, choice) in CHOICES) {
             findPreference<SelectorWithWidgetPreference>(key)?.setOnClickListener {
@@ -98,7 +100,7 @@ class DynamicIslandSettings : SettingsPreferenceFragment() {
             "dynamic_island_connectivity_category",
             "dynamic_island_notifications_category",
             "dynamic_island_system_category",
-            "dynamic_island_related_settings",
+            "related_settings",
         )
 
         private fun isStopwatchOn(context: Context): Boolean =

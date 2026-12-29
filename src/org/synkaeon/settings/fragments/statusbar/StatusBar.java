@@ -41,6 +41,7 @@ import org.synkaeon.settings.preferences.SystemSettingSwitchPreference;
 import org.synkaeon.settings.preferences.colorpicker.SystemSettingColorPickerPreference;
 import org.synkaeon.settings.utils.DeviceUtils;
 import org.synkaeon.settings.utils.PreferenceUtils;
+import org.synkaeon.settings.utils.RelatedLinks;
 import org.synkaeon.settings.utils.StatusBarLogoImageUtils;
 import org.synkaeon.settings.utils.SystemUtils;
 import org.synkaeon.settings.utils.TelephonyUtils;
@@ -105,6 +106,7 @@ public class StatusBar extends TilePageFragment implements
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         addPreferencesFromResource(R.xml.synkaeon_settings_status_bar);
+        RelatedLinks.update(this);
 
         final Context context = getContext();
         final PreferenceScreen prefScreen = getPreferenceScreen();

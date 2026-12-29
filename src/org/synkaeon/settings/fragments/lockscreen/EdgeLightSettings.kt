@@ -20,6 +20,7 @@ import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
 import androidx.preference.ListPreference
 import androidx.preference.Preference
+import org.synkaeon.settings.utils.RelatedLinks
 
 class EdgeLightSettings : SettingsPreferenceFragment() {
 
@@ -32,6 +33,7 @@ class EdgeLightSettings : SettingsPreferenceFragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         addPreferencesFromResource(R.xml.edge_light_settings)
+        RelatedLinks.update(this)
     }
 
     override fun onResume() {

@@ -32,4 +32,15 @@
         android:fragment="org.synkaeon.settings.fragments.lockscreen.WallpaperDepth"
         android:defaultValue="false" />
 
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="wallpaper_and_style_from_clock_styles"
+            android:title="@string/style_and_wallpaper_settings_title"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.RelatedSettingsPreference>
+
 </PreferenceScreen>

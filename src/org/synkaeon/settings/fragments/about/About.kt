@@ -26,6 +26,7 @@ import org.synkaeon.settings.preferences.showPickerDialog
 import org.synkaeon.settings.utils.HttpCachePrefs
 import org.synkaeon.settings.utils.NetworkUtils
 import org.synkaeon.settings.utils.AeonLabStyle
+import org.synkaeon.settings.utils.RelatedLinks
 import org.synkaeon.settings.utils.UrlUtils
 
 import org.json.JSONArray
@@ -91,6 +92,7 @@ class About : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListene
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         addPreferencesFromResource(R.xml.synkaeon_settings_about)
+        RelatedLinks.update(this)
 
         val expressive = AeonLabStyle.isExpressive(requireContext())
         findPreference<Preference>("synkaeon_logo")?.isVisible = expressive

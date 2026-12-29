@@ -58,17 +58,6 @@
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:key="about_links_category">
 
-        <!-- Changelog -->
-        <Preference
-            android:key="about_changelog"
-            android:icon="@drawable/ic_about_changelog"
-            android:title="@string/changelog_title"
-            android:summary="@string/changelog_summary">
-            <intent android:action="org.synkaeon.updater.action.SHOW_CHANGELOG"
-                 android:targetPackage="org.synkaeon.updater"
-                 android:targetClass="org.synkaeon.updater.UpdatesActivity"/>
-        </Preference>
-
         <!-- Github -->
         <Preference
             android:key="about_github"
@@ -153,5 +142,29 @@
             android:summary="@string/about_current_maintainers_tap_to_view"
             android:persistent="false" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.RelatedSettingsPreference
+        android:key="related_settings"
+        android:order="10000"
+        settings:searchable="false">
+
+        <Preference
+            android:key="changelog_from_about"
+            android:title="@string/changelog_title"
+            settings:searchable="false">
+            <intent
+                android:action="org.synkaeon.updater.action.SHOW_CHANGELOG"
+                android:targetPackage="org.synkaeon.updater"
+                android:targetClass="org.synkaeon.updater.UpdatesActivity" />
+        </Preference>
+
+        <Preference
+            android:key="system_update_from_about"
+            android:title="@string/system_update_settings_list_item_title"
+            settings:searchable="false">
+            <intent
+                android:action="android.settings.SYSTEM_UPDATE_SETTINGS" />
+        </Preference>
+    </com.android.settingslib.widget.RelatedSettingsPreference>
 
 </PreferenceScreen>

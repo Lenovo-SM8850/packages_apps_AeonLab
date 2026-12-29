@@ -25,6 +25,7 @@ import com.android.settingslib.search.SearchIndexable
 import java.util.function.Consumer
 
 import org.synkaeon.settings.fragments.quicksettings.QsPanelStyleSettings
+import org.synkaeon.settings.utils.RelatedLinks
 
 @SearchIndexable
 class ColorOSExperienceSettings : SettingsPreferenceFragment() {
@@ -41,6 +42,7 @@ class ColorOSExperienceSettings : SettingsPreferenceFragment() {
     override fun onCreate(icicle: Bundle?) {
         super.onCreate(icicle)
         addPreferencesFromResource(R.xml.coloros_experience_settings)
+        RelatedLinks.update(this)
 
         master = findPreference(KEY_MASTER)!!
         master.isChecked = PARTS.any { readPart(it) }
