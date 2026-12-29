@@ -12,6 +12,7 @@ import android.content.pm.PackageManager.NameNotFoundException;
 import android.content.res.Resources;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.view.View;
 
 import androidx.preference.Preference;
 
@@ -41,6 +42,9 @@ public class StatusBarBattery extends TilePageFragment {
     private LineageSystemSettingListPreference mPercent;
     private Preference mBatteryTheme;
 
+    private final StatusBarPreview mPreview =
+            new StatusBarPreview(this, StatusBarPreviewView.BATTERY_SCENES);
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -54,6 +58,24 @@ public class StatusBarBattery extends TilePageFragment {
             return true;
         });
         updateBatteryThemeSummary();
+    }
+
+    @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        mPreview.onViewCreated(savedInstanceState);
+    }
+
+    @Override
+    public void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        mPreview.onSaveInstanceState(outState);
+    }
+
+    @Override
+    public void onDestroyView() {
+        mPreview.onDestroyView();
+        super.onDestroyView();
     }
 
     @Override
@@ -113,7 +135,7 @@ public class StatusBarBattery extends TilePageFragment {
     }
 
     /** The check SystemUI makes before it draws the themed icon instead of the picked style. */
-    private static boolean isIconThemeApplied(Context context) {
+    static boolean isIconThemeApplied(Context context) {
         try {
             Resources res = context.getPackageManager()
                     .getResourcesForApplication(SYSTEMUI_PACKAGE);

@@ -42,7 +42,6 @@ import java.util.Date;
 import lineageos.preference.LineageSystemSettingListPreference;
 import lineageos.providers.LineageSettings;
 
-import org.synkaeon.settings.preferences.PageHeroPreference;
 import org.synkaeon.settings.preferences.ExpressiveDialogs;
 import org.synkaeon.settings.preferences.SystemSettingListPreference;
 import org.synkaeon.settings.preferences.SystemSettingSeekBarPreference;
@@ -100,6 +99,8 @@ public class Clock extends SettingsPreferenceFragment
     private SystemSettingSeekBarPreference mClockChipGradientAngle;
     private Preference mClockChipGradientMaskText;
 
+    private final StatusBarPreview mPreview = new StatusBarPreview(this);
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -151,11 +152,20 @@ public class Clock extends SettingsPreferenceFragment
     }
 
     @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        mPreview.onViewCreated(savedInstanceState);
+    }
+
+    @Override
+    public void onDestroyView() {
+        mPreview.onDestroyView();
+        super.onDestroyView();
+    }
+
+    @Override
     public void onResume() {
         super.onResume();
-        final PageHeroPreference hero = findPreference("clock_hero");
-        hero.setValue(DateFormat.getTimeFormat(getContext()).format(new Date()));
-        hero.setSummary(DateFormat.getLongDateFormat(getContext()).format(new Date()));
         updateClockPosition();
         updateClockChipSummary();
         updateClockChipGradientPrefsVisibility(getClockChipStyle(),

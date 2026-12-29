@@ -18,6 +18,7 @@ package org.synkaeon.settings.fragments.statusbar;
 
 import android.content.Context;
 import android.os.Bundle;
+import android.view.View;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
@@ -28,10 +29,31 @@ import com.android.settingslib.search.SearchIndexable;
 @SearchIndexable
 public class BatteryBar extends SettingsPreferenceFragment {
 
+    private final StatusBarPreview mPreview =
+            new StatusBarPreview(this, StatusBarPreviewView.BATTERY_SCENES);
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         addPreferencesFromResource(R.xml.battery_bar);
+    }
+
+    @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        mPreview.onViewCreated(savedInstanceState);
+    }
+
+    @Override
+    public void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        mPreview.onSaveInstanceState(outState);
+    }
+
+    @Override
+    public void onDestroyView() {
+        mPreview.onDestroyView();
+        super.onDestroyView();
     }
 
     @Override

@@ -19,6 +19,7 @@ package org.synkaeon.settings.fragments.statusbar;
 import android.content.ContentResolver;
 import android.os.Bundle;
 import android.os.UserHandle;
+import android.view.View;
 
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.settings.R;
@@ -33,11 +34,33 @@ public class NetworkTrafficSettings extends SettingsPreferenceFragment {
 
     private static final String TAG = "NetworkTrafficSettings";
 
+    private final StatusBarPreview mPreview = new StatusBarPreview(this,
+            StatusBarPreviewView.TRAFFIC_SCENES, StatusBarPreviewView.TRAFFIC_SCENES.indexOf(
+                    StatusBarPreviewView.Scene.TRAFFIC_DOWNLOAD));
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
         addPreferencesFromResource(R.xml.network_traffic_settings);
+    }
+
+    @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        mPreview.onViewCreated(savedInstanceState);
+    }
+
+    @Override
+    public void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        mPreview.onSaveInstanceState(outState);
+    }
+
+    @Override
+    public void onDestroyView() {
+        mPreview.onDestroyView();
+        super.onDestroyView();
     }
 
     @Override

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    style="@style/PreviewStageHost">
+
+    <org.synkaeon.settings.utils.PreviewStage
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <org.synkaeon.settings.fragments.statusbar.StatusBarPreviewView
+            android:id="@+id/status_bar_preview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/status_bar_preview_description" />
+
+        <org.synkaeon.settings.widget.ExpressiveButtonGroup
+            android:id="@+id/status_bar_preview_scenes"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginStart="@dimen/preview_stage_gap"
+            android:layout_marginEnd="@dimen/preview_stage_gap"
+            android:layout_marginBottom="@dimen/preview_stage_gap"
+            android:visibility="gone" />
+
+    </org.synkaeon.settings.utils.PreviewStage>
+</FrameLayout>

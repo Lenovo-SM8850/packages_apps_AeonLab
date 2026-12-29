@@ -591,6 +591,14 @@
     <string name="status_bar_logo_color_accent">Accent</string>
     <string name="status_bar_logo_color_custom">Custom</string>
 
+    <!-- Status bar preview -->
+    <string name="status_bar_preview_description">Status bar preview</string>
+    <string name="status_bar_preview_normal">Normal</string>
+    <string name="status_bar_preview_low">Low</string>
+    <string name="status_bar_preview_no_traffic">No traffic</string>
+    <string name="status_bar_preview_upload">Upload</string>
+    <string name="status_bar_preview_download">Download</string>
+
     <!-- Status bar/Network traffic -->
     <string name="status_bar_network_traffic_settings_title">Network traffic monitor</string>
     <string name="status_bar_network_traffic_settings_summary">Display and customize current network traffic levels</string>
@@ -2038,7 +2046,6 @@
     <string name="lockscreen_hide_lock_icon_summary">Hide the lock and unlock icons on the lockscreen while keeping the fingerprint icon visible</string>
 
     <!-- Live values at the top of a page -->
-    <string name="clock_hero_title">Clock in the status bar</string>
     <string name="qs_layout_hero_portrait">Portrait</string>
     <string name="qs_layout_hero_landscape">Landscape</string>
     <string name="qs_layout_hero_summary">Columns and rows of the opened panel</string>
