@@ -53,6 +53,10 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
         (IOS_KEYS + LiquidGlassPreviewView.KEY_SLIDER_STYLE).forEach {
             findPreference<Preference>(it)?.isVisible = it !in hidden
         }
+        findPreference<PreferenceGroup>(KEY_CATEGORY)?.let { category ->
+            category.isVisible =
+                (0 until category.preferenceCount).any { category.getPreference(it).isVisible }
+        }
     }
 
     // Search opens this page with Liquid Glass off too.
@@ -113,6 +117,7 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
         )
 
         private const val KEY_INFO = "liquid_glass_fine_tuning_info"
+        private const val KEY_CATEGORY = "liquid_glass_category"
 
         /** What the ColorOS shade takes with Liquid Glass off. */
         private val COLOROS_SHADE_KEYS = setOf("liquid_glass_qs_blur", "liquid_glass_notif_tint")

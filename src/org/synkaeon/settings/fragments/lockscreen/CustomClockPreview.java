@@ -60,7 +60,8 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
     private static final String PREF_FIRST_TIME = "first_time_clock_face_access";
 
     private static final String KEY_CLOCK_PREVIEW = "clock_preview";
-    private static final String KEY_AOD_ANIMATION = "lock_screen_custom_clock_aod_anim";
+    private static final String KEY_ANIMATION_CATEGORY =
+            "lock_screen_custom_clock_animation_category";
     private static final String KEY_CLOCK_COLOR = ClockColorPickerDialogFragment.KEY_CLOCK_COLOR;
     private static final String KEY_GRADIENT_ENABLED = "lock_screen_custom_clock_gradient_enabled";
     private static final String KEY_GRADIENT_COLOR_START = "lock_screen_custom_clock_gradient_color_start";
@@ -116,8 +117,8 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
         mClockColorModePref = findPreference(KEY_CLOCK_COLOR_MODE);
 
         if (!DeviceUtils.isAlwaysOnAvailable(getContext())) {
-            final Preference aodAnimation = findPreference(KEY_AOD_ANIMATION);
-            aodAnimation.getParent().removePreference(aodAnimation);
+            // The AOD animation is all that this category has.
+            getPreferenceScreen().removePreference(findPreference(KEY_ANIMATION_CATEGORY));
         }
 
         persistentPrefs.add(clockPreviewPref);

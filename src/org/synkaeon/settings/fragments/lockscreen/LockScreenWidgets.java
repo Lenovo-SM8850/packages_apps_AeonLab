@@ -69,6 +69,7 @@ public class LockScreenWidgets extends SettingsPreferenceFragment implements Pre
     private static final String EXTRA_WIDGET_3_KEY = "custom_widgets3";
     private static final String EXTRA_WIDGET_4_KEY = "custom_widgets4";
     private static final String KEY_APPLY_CHANGE_BUTTON = "apply_change_button";
+    private static final String KEY_WIDGET_SLOTS = "lockscreen_widgets_slots";
 
     private static final String LOCKSCREEN_WIDGETS_KEY = "lockscreen_widgets";
     private static final String LOCKSCREEN_WIDGETS_EXTRAS_KEY = "lockscreen_widgets_extras";
@@ -84,6 +85,7 @@ public class LockScreenWidgets extends SettingsPreferenceFragment implements Pre
     private Preference mExtraWidget3;
     private Preference mExtraWidget4;
     private ButtonPreference mApplyChange;
+    private Preference mWidgetSlots;
     
     private ListPreference mLockScreenWidgetsColorModePref;
     private SystemSettingColorPickerPreference mLockScreenWidgetsColorPref;
@@ -155,6 +157,7 @@ public class LockScreenWidgets extends SettingsPreferenceFragment implements Pre
         mLockScreenWidgetsTransparencyPref = findPreference(LOCKSCREEN_WIDGETS_TRANSPARENCY_KEY);
 
         mApplyChange = findPreference(KEY_APPLY_CHANGE_BUTTON);
+        mWidgetSlots = findPreference(KEY_WIDGET_SLOTS);
     }
 
     private void removeDataWidgetChoice() {
@@ -192,9 +195,7 @@ public class LockScreenWidgets extends SettingsPreferenceFragment implements Pre
     }
 
     private void showWidgetPreferences(boolean isEnabled) {
-        for (Preference widgetPref : mWidgetPreferences) {
-            widgetPref.setVisible(isEnabled);
-        }
+        mWidgetSlots.setVisible(isEnabled);
         mApplyChange.setVisible(isEnabled);
     }
 
