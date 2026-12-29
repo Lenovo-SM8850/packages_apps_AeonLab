@@ -71,6 +71,16 @@
                 <intent android:action="com.android.settings.action.STATUS_BAR_TUNER" />
         </org.synkaeon.settings.preferences.FeatureTilePreference>
 
+        <!-- System icon pack -->
+        <org.synkaeon.settings.preferences.FeatureTilePreference
+            android:key="icon_pack"
+            android:title="@string/theme_customization_icon_pack_title"
+            android:summary="@string/theme_customization_icon_pack_summary">
+            <intent
+                android:targetPackage="com.crdroid.themestore"
+                android:targetClass="com.crdroid.themestore.iconpacks.IconPacksActivity" />
+        </org.synkaeon.settings.preferences.FeatureTilePreference>
+
         <!-- Signal icons -->
         <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="signal_icons"

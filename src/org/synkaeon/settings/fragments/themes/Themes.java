@@ -84,9 +84,17 @@ public class Themes extends TilePageFragment {
             }
         }
 
+        updateIconRows();
         updateBootAnimationSummary();
         updateFontSummary();
         updateEmojiSummary();
+    }
+
+    private void updateIconRows() {
+        mNavbarIcons.setVisible(!isGestureNavigationEnabled(getContext()));
+        // Do not leave a title without rows.
+        mIconsCategory.setVisible(mNavbarIcons.isVisible()
+                || mIconsCategory.findPreference(KEY_UDFPS_ICON) != null);
     }
 
     private void updateBootAnimationSummary() {
@@ -110,7 +118,7 @@ public class Themes extends TilePageFragment {
     @Override
     public void onResume() {
         super.onResume();
-        mNavbarIcons.setVisible(!isGestureNavigationEnabled(getContext()));
+        updateIconRows();
         updateBootAnimationSummary();
         updateFontSummary();
         updateEmojiSummary();

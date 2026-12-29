@@ -86,16 +86,6 @@
         android:key="themes_icons_category"
         android:title="@string/themes_icons_category">
 
-        <!-- System icon pack -->
-        <org.synkaeon.settings.preferences.FeatureTilePreference
-            android:key="icon_pack"
-            android:title="@string/theme_customization_icon_pack_title"
-            android:summary="@string/theme_customization_icon_pack_summary">
-            <intent
-                android:targetPackage="com.crdroid.themestore"
-                android:targetClass="com.crdroid.themestore.iconpacks.IconPacksActivity" />
-        </org.synkaeon.settings.preferences.FeatureTilePreference>
-
         <!--<org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="settings_icon"
             android:title="@string/settings_icon_title"
