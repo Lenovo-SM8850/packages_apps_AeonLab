@@ -28,10 +28,11 @@ import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settingslib.search.SearchIndexable
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent
+import org.synkaeon.settings.fragments.TilePageFragment
 import org.synkaeon.settings.preferences.colorpicker.ColorPickerPreference
 
 @SearchIndexable
-class CutoutProgressSettingsFragment : SettingsPreferenceFragment() {
+class CutoutProgressSettingsFragment : TilePageFragment() {
 
     companion object {
         @JvmField

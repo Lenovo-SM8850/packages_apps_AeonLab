@@ -33,6 +33,15 @@ public abstract class TilePageFragment extends SettingsPreferenceFragment {
         return super.onCreateAdapter(preferenceScreen);
     }
 
+    /** Pairs the tiles again after one of them was shown or hidden. */
+    protected void rearrangeTiles() {
+        // Without a list yet, onCreateAdapter still arranges them.
+        if (getListView() == null) return;
+        FeatureTiles.arrange(getPreferenceScreen());
+        // The widths change the view types and spans of items that stay in the list.
+        getListView().getAdapter().notifyDataSetChanged();
+    }
+
     @Override
     public RecyclerView.LayoutManager onCreateLayoutManager() {
         return TileGrid.createLayoutManager(requireContext(), this::getListView);

@@ -139,9 +139,11 @@ public class LockScreen extends TilePageFragment implements
 
     private void updateCreateMyWidget() {
         final Preference createMyWidget = findPreference(KEY_CREATE_MY_WIDGET);
-        if (createMyWidget != null) {
-            createMyWidget.setVisible(isCreateMyWidgetAvailable(getContext()));
-        }
+        if (createMyWidget == null) return;
+        final boolean available = isCreateMyWidgetAvailable(getContext());
+        if (createMyWidget.isVisible() == available) return;
+        createMyWidget.setVisible(available);
+        rearrangeTiles();
     }
 
     private void updateFaceAnimation() {
