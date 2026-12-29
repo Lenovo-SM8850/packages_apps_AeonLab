@@ -21,7 +21,7 @@
 
     <org.synkaeon.settings.preferences.PageHeroPreference
         android:key="qs_layout_hero"
-        android:title="@string/qs_layout_hero_title"
+        android:title="@string/qs_layout_hero_portrait"
         android:summary="@string/qs_layout_hero_summary"
         settings:searchable="false" />
 
