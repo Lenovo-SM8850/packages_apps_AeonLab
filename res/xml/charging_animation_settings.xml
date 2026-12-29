@@ -27,6 +27,7 @@
         android:summary="@string/charging_animation_summary"
         android:defaultValue="false" />
 
+    <!-- Hidden: the chips above the page write through it, and search finds it. -->
     <org.synkaeon.settings.preferences.SystemSettingListPreference
         android:key="charging_animation_style"
         android:title="@string/charging_animation_style_title"
@@ -34,6 +35,7 @@
         android:entries="@array/charging_animation_style_entries"
         android:entryValues="@array/charging_animation_style_values"
         android:defaultValue="0"
+        settings:isPreferenceVisible="false"
         android:dependency="charging_animation_enabled" />
 
     <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
@@ -92,7 +94,8 @@
         android:key="charging_plug_animation_category"
         android:title="@string/charging_plug_animation_category_title">
 
-        <!-- Drawn styles and theme store overlays; the fragment stores the choice -->
+        <!-- Drawn styles and theme store overlays; the fragment stores the choice. Hidden like
+             the list above. -->
         <ListPreference
             android:key="charging_plug_animation"
             android:persistent="false"
@@ -100,7 +103,8 @@
             android:summary="%s"
             android:entries="@array/charging_plug_animation_entries"
             android:entryValues="@array/charging_plug_animation_values"
-            android:defaultValue="0" />
+            android:defaultValue="0"
+            settings:isPreferenceVisible="false" />
 
         <!-- Plug-in animation theme -->
         <org.synkaeon.settings.preferences.FeatureTilePreference

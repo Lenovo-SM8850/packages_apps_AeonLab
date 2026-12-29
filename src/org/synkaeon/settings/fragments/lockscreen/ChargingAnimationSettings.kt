@@ -202,21 +202,17 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
         }
     }
 
-    // One chip per style of whichever page is being edited, so a style can be picked and
-    // watched without scrolling down to the list.
+    // One chip per style of whichever page is being edited, the installed themes included.
     private fun rebuildChips() {
         val group = styleChips ?: return
-        val entries = resources.getStringArray(
-            if (plugMode) R.array.charging_plug_animation_entries
-            else R.array.charging_animation_style_entries
-        )
+        val pref = (if (plugMode) plugAnimationPref else animationStylePref) ?: return
         group.removeAllViews()
         val inflater = LayoutInflater.from(group.context)
-        entries.forEachIndexed { index, title ->
+        pref.entries.zip(pref.entryValues).forEach { (title, value) ->
             val chip = inflater.inflate(R.layout.charging_style_chip, group, false) as TextView
             chip.text = title
-            chip.tag = index
-            chip.setOnClickListener { pickStyle(index) }
+            chip.tag = value.toString()
+            chip.setOnClickListener { pickStyle(value.toString()) }
             group.addView(chip, LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 resources.getDimensionPixelSize(R.dimen.charging_chip_height)
@@ -227,20 +223,18 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
 
     private fun syncChips() {
         val group = styleChips ?: return
-        // A theme has no chip
-        val current = if (plugMode) effectivePlugValue().toIntOrNull()?.coerceIn(0, 4)
-        else readInt(KEY_STYLE, 0).coerceIn(0, 7)
+        val current = if (plugMode) effectivePlugValue()
+        else readInt(KEY_STYLE, STYLE_BUBBLE_STREAM).toString()
         for (i in 0 until group.childCount) {
             val chip = group.getChildAt(i)
             chip.isSelected = chip.tag == current
         }
     }
 
-    // Goes through the list preference, so what it shows and the options that depend on the
-    // style follow the chip as they would follow the list.
-    private fun pickStyle(index: Int) {
+    // Goes through the hidden list preference, which stores the value and updates the options
+    // that depend on the style.
+    private fun pickStyle(value: String) {
         val pref = (if (plugMode) plugAnimationPref else animationStylePref) ?: return
-        val value = index.toString()
         if (value == pref.value || !pref.callChangeListener(value)) return
         pref.value = value
     }
@@ -313,6 +307,7 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
         previewPlug = readInt(KEY_PLUG, PLUG_DEFAULT)
         // Themes are installed and applied in the theme store
         updatePlugChoices()
+        rebuildChips()
         updateWobblePref()
         updateStates()
         started = true
