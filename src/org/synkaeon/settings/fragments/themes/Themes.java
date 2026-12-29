@@ -47,6 +47,7 @@ public class Themes extends TilePageFragment {
     private static final String KEY_NAVBAR_ICONS = "android.theme.customization.navbar";
     private static final String KEY_UDFPS_ANIMATION = "udfps_animation";
     private static final String KEY_UDFPS_ICON = "udfps_icon";
+    private static final String KEY_VOLUME_PANEL_STYLE = "volume_panel_style_settings";
 
     private Preference mNavbarIcons;
     private Preference mUdfpsAnimation;
@@ -88,6 +89,8 @@ public class Themes extends TilePageFragment {
         updateBootAnimationSummary();
         updateFontSummary();
         updateEmojiSummary();
+        updateVolumePanelStyleSummary();
+        updateNavbarIconsSummary();
     }
 
     private void updateIconRows() {
@@ -115,6 +118,17 @@ public class Themes extends TilePageFragment {
         new EmojiController(getContext()).bindSummary(pref);
     }
 
+    private void updateVolumePanelStyleSummary() {
+        Preference pref = findPreference(KEY_VOLUME_PANEL_STYLE);
+        if (pref == null) return;
+        pref.setSummary(VolumePanelStyleSettings.currentStyleLabel(getContext()));
+    }
+
+    private void updateNavbarIconsSummary() {
+        if (mNavbarIcons == null) return;
+        mNavbarIcons.setSummary(NavigationBarIcons.currentSummary(getContext()));
+    }
+
     @Override
     public void onResume() {
         super.onResume();
@@ -122,6 +136,8 @@ public class Themes extends TilePageFragment {
         updateBootAnimationSummary();
         updateFontSummary();
         updateEmojiSummary();
+        updateVolumePanelStyleSummary();
+        updateNavbarIconsSummary();
         PreferenceUtils.reloadCustomPrimarySwitches(getPreferenceScreen());
     }
 

@@ -6,6 +6,7 @@
 package org.synkaeon.settings.fragments.themes;
 
 import android.content.ContentResolver;
+import android.content.Context;
 import android.os.Bundle;
 import android.os.UserHandle;
 import android.provider.Settings;
@@ -115,7 +116,11 @@ public class VolumePanelStyleSettings extends SettingsPreferenceFragment impleme
 
     /** The style SystemUI draws: ColorOS when its part is on, else volume_panel_style. */
     private int currentStyle() {
-        final ContentResolver resolver = getContext().getContentResolver();
+        return currentStyle(getContext());
+    }
+
+    static int currentStyle(Context context) {
+        final ContentResolver resolver = context.getContentResolver();
         int cos = Settings.Secure.getIntForUser(resolver, KEY_COS_VOLUME, UNSET,
                 UserHandle.USER_CURRENT);
         if (cos == UNSET) {
@@ -129,6 +134,21 @@ public class VolumePanelStyleSettings extends SettingsPreferenceFragment impleme
                 UserHandle.USER_CURRENT);
         return style >= 0 && style <= VolumePanelPreviewView.PLASMA
                 ? style : VolumePanelPreviewView.STOCK;
+    }
+
+    /** Name of the active volume panel style, or null when the value has no entry. */
+    static CharSequence currentStyleLabel(Context context) {
+        final String value = String.valueOf(currentStyle(context));
+        final String[] values = context.getResources()
+                .getStringArray(R.array.volume_panel_style_values);
+        final String[] entries = context.getResources()
+                .getStringArray(R.array.volume_panel_style_entries);
+        for (int i = 0; i < values.length && i < entries.length; i++) {
+            if (value.equals(values[i])) {
+                return entries[i];
+            }
+        }
+        return null;
     }
 
     private void applyStyle(int style) {

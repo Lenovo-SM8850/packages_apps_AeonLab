@@ -69,10 +69,12 @@ import org.json.JSONException;
 
 public class NavigationBarIcons extends SettingsPreferenceFragment {
 
+    private static final String CATEGORY = "android.theme.customization.navbar";
+
     private RecyclerView mRecyclerView;
     private Adapter mAdapter;
     private ThemeUtils mThemeUtils;
-    private String mCategory = "android.theme.customization.navbar";
+    private String mCategory = CATEGORY;
 
     private List<String> mPkgs;
     private String mLauncherPackage;
@@ -84,11 +86,38 @@ public class NavigationBarIcons extends SettingsPreferenceFragment {
 
         mThemeUtils = ThemeUtils.getInstance(getActivity());
 
-        mLauncherPackage = Utils.isPackageInstalled(getContext(), "com.google.android.apps.nexuslauncher", false)
-                ? "com.google.android.apps.nexuslauncher"
-                : "com.android.launcher3";
+        mLauncherPackage = launcherPackage(getContext());
 
         mPkgs = mThemeUtils.getOverlayPackagesForCategory(mCategory, mLauncherPackage);
+    }
+
+    private static String launcherPackage(Context context) {
+        return Utils.isPackageInstalled(context, "com.google.android.apps.nexuslauncher", false)
+                ? "com.google.android.apps.nexuslauncher"
+                : "com.android.launcher3";
+    }
+
+    private static String currentPackage(ThemeUtils themeUtils, String launcherPackage) {
+        return themeUtils.getOverlayInfos(CATEGORY, launcherPackage).stream()
+                .filter(info -> info.isEnabled())
+                .map(info -> info.packageName)
+                .findFirst()
+                .orElse(launcherPackage);
+    }
+
+    static CharSequence currentSummary(Context context) {
+        final String launcher = launcherPackage(context);
+        final String pkg = currentPackage(ThemeUtils.getInstance(context), launcher);
+        if (launcher.equals(pkg)) {
+            return context.getString(R.string.default_value);
+        }
+        final PackageManager pm = context.getPackageManager();
+        try {
+            final CharSequence label = pm.getApplicationInfo(pkg, 0).loadLabel(pm);
+            return TextUtils.isEmpty(label) ? null : label;
+        } catch (PackageManager.NameNotFoundException e) {
+            return null;
+        }
     }
 
     @Override
@@ -165,11 +194,7 @@ public class NavigationBarIcons extends SettingsPreferenceFragment {
 
         public Adapter(Context context) {
             this.context = context;
-            mSelectedPkg = mThemeUtils.getOverlayInfos(mCategory, mLauncherPackage).stream()
-                .filter(info -> info.isEnabled())
-                .map(info -> info.packageName)
-                .findFirst()
-                .orElse(mLauncherPackage);
+            mSelectedPkg = currentPackage(mThemeUtils, mLauncherPackage);
         }
 
         void shutdown() {

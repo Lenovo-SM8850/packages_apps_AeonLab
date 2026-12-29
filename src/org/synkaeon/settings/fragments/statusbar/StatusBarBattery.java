@@ -6,30 +6,40 @@
 package org.synkaeon.settings.fragments.statusbar;
 
 import android.content.Context;
+import android.content.om.OverlayInfo;
+import android.content.pm.PackageManager;
 import android.content.pm.PackageManager.NameNotFoundException;
 import android.content.res.Resources;
 import android.os.Bundle;
+import android.text.TextUtils;
+
+import androidx.preference.Preference;
 
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
+import com.android.internal.util.synkaeon.ThemeUtils;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
 import lineageos.preference.LineageSystemSettingListPreference;
 
+import org.synkaeon.settings.fragments.TilePageFragment;
 import org.synkaeon.settings.utils.PreferenceUtils;
 
 @SearchIndexable
-public class StatusBarBattery extends SettingsPreferenceFragment {
+public class StatusBarBattery extends TilePageFragment {
 
     private static final String KEY_STYLE = "status_bar_battery_style";
     private static final String KEY_PERCENT = "status_bar_show_battery_percent";
+    private static final String KEY_BATTERY_THEME = "status_bar_battery_theme";
+    private static final String CATEGORY_BATTERY_STYLE =
+            "android.theme.customization.battery_style";
     private static final int STYLE_TEXT = 2;
     private static final String SYSTEMUI_PACKAGE = "com.android.systemui";
 
     private LineageSystemSettingListPreference mStyle;
     private LineageSystemSettingListPreference mPercent;
+    private Preference mBatteryTheme;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -38,17 +48,43 @@ public class StatusBarBattery extends SettingsPreferenceFragment {
 
         mStyle = findPreference(KEY_STYLE);
         mPercent = findPreference(KEY_PERCENT);
+        mBatteryTheme = findPreference(KEY_BATTERY_THEME);
         mStyle.setOnPreferenceChangeListener((preference, newValue) -> {
             updatePercent(Integer.parseInt((String) newValue));
             return true;
         });
+        updateBatteryThemeSummary();
     }
 
     @Override
     public void onResume() {
         super.onResume();
         updateStyle();
+        updateBatteryThemeSummary();
         PreferenceUtils.reloadCustomPrimarySwitches(getPreferenceScreen());
+    }
+
+    private void updateBatteryThemeSummary() {
+        if (mBatteryTheme == null) return;
+        final Context context = requireContext();
+        final String pkg = ThemeUtils.getInstance(context)
+                .getOverlayInfos(CATEGORY_BATTERY_STYLE, SYSTEMUI_PACKAGE).stream()
+                .filter(OverlayInfo::isEnabled)
+                .map(info -> info.packageName)
+                .findFirst()
+                .orElse(null);
+        if (pkg == null) {
+            mBatteryTheme.setSummary(
+                    isIconThemeApplied(context) ? null : getString(R.string.default_value));
+            return;
+        }
+        final PackageManager pm = context.getPackageManager();
+        try {
+            final CharSequence label = pm.getApplicationInfo(pkg, 0).loadLabel(pm);
+            mBatteryTheme.setSummary(TextUtils.isEmpty(label) ? null : label);
+        } catch (NameNotFoundException e) {
+            mBatteryTheme.setSummary(null);
+        }
     }
 
     private void updateStyle() {
