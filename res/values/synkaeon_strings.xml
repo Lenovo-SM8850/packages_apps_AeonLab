@@ -1465,6 +1465,8 @@
     <!-- Glass and blur -->
     <string name="glass_blur_title">Glass &amp; blur</string>
     <string name="glass_blur_summary">Shade look, Liquid Glass and blur</string>
+    <string name="glass_blur_reset_title">Reset glass and blur settings?</string>
+    <string name="glass_blur_reset_message">Fine tuning and tab bar apps are reset too. Whether Liquid Glass is on and its style are kept.</string>
     <string name="shade_look_title">Shade look in use</string>
     <string name="shade_look_nothing">Nothing panel, flat and solid</string>
     <string name="shade_look_coloros">ColorOS shade</string>

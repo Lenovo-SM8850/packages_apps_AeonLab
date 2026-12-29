@@ -4,6 +4,8 @@
  */
 package org.synkaeon.settings.fragments.themes
 
+import android.app.AlertDialog
+import android.app.Dialog
 import android.content.Context
 import android.content.res.Configuration
 import android.database.ContentObserver
@@ -12,11 +14,15 @@ import android.os.Handler
 import android.os.Looper
 import android.os.UserHandle
 import android.provider.Settings
+import android.view.Menu
+import android.view.MenuInflater
+import android.view.MenuItem
 import android.view.View
 import android.view.WindowManager
 import android.widget.TextView
 import androidx.preference.ListPreference
 import androidx.preference.Preference
+import androidx.preference.PreferenceManager
 import androidx.preference.TwoStatePreference
 
 import com.android.internal.logging.nano.MetricsProto
@@ -32,6 +38,12 @@ import java.util.function.Consumer
 import kotlin.math.roundToInt
 
 import org.synkaeon.settings.preferences.CustomSeekBarPreference
+import org.synkaeon.settings.preferences.GlobalSettingSwitchPreference
+import org.synkaeon.settings.preferences.GlobalSettingsStore
+import org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+import org.synkaeon.settings.preferences.SecureSettingsStore
+import org.synkaeon.settings.preferences.SystemSettingSwitchPreference
+import org.synkaeon.settings.preferences.SystemSettingsStore
 import org.synkaeon.settings.utils.PreferenceUtils
 import org.synkaeon.settings.widget.StyleThumbs
 
@@ -54,6 +66,10 @@ class GlassBlurSettings : SettingsPreferenceFragment() {
 
     override fun onCreate(icicle: Bundle?) {
         super.onCreate(icicle)
+        loadPreferences()
+    }
+
+    private fun loadPreferences() {
         addPreferencesFromResource(R.xml.glass_blur_settings)
 
         findPreference<Preference>(KEY_WINDOW_BLURS)?.setOnPreferenceChangeListener { _, newValue ->
@@ -138,6 +154,62 @@ class GlassBlurSettings : SettingsPreferenceFragment() {
             .removeCrossWindowBlurEnabledListener(windowBlurListener)
         context.contentResolver.unregisterContentObserver(observer)
         super.onPause()
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
+        super.onCreateOptionsMenu(menu, inflater)
+        menu.add(Menu.NONE, MENU_RESET, Menu.NONE, R.string.color_picker_reset)
+            .setIcon(R.drawable.ic_settings_backup_restore)
+            .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId != MENU_RESET) return super.onOptionsItemSelected(item)
+        showDialog(DIALOG_RESET)
+        return true
+    }
+
+    override fun onCreateDialog(dialogId: Int): Dialog =
+        AlertDialog.Builder(requireContext())
+            .setTitle(R.string.glass_blur_reset_title)
+            .setMessage(R.string.glass_blur_reset_message)
+            .setPositiveButton(R.string.action_reset) { _, _ -> resetSettings() }
+            .setNegativeButton(android.R.string.cancel, null)
+            .create()
+
+    override fun getDialogMetricsCategory(dialogId: Int): Int =
+        MetricsProto.MetricsEvent.AEONLAB
+
+    /** Removes what this page and the pages of its own below it store, except [KEPT_KEYS]. */
+    private fun resetSettings() {
+        val context = requireContext()
+        val resolver = context.contentResolver
+        val user = UserHandle.USER_CURRENT
+        PAGES.flatMap {
+            PreferenceUtils.getAllPreferences(
+                PreferenceManager(context).inflateFromResource(context, it, null))
+        }.filter { it.key !in KEPT_KEYS }.forEach { pref ->
+            val store = pref.preferenceDataStore
+            when {
+                pref is SecureSettingSwitchPreference || store is SecureSettingsStore ->
+                    Settings.Secure.putStringForUser(resolver, pref.key, null, user)
+                pref is SystemSettingSwitchPreference || store is SystemSettingsStore ->
+                    Settings.System.putStringForUser(resolver, pref.key, null, user)
+                pref is GlobalSettingSwitchPreference || store is GlobalSettingsStore ->
+                    Settings.Global.putString(resolver, pref.key, null)
+            }
+        }
+        // Not stored by their preferences.
+        Settings.Global.putString(resolver, Settings.Global.DISABLE_WINDOW_BLURS, null)
+        (LiquidGlassTabBarApps.KEYS + KEY_BLUR_STRENGTH).forEach {
+            Settings.Secure.putStringForUser(resolver, it, null, user)
+        }
+
+        preferenceScreen.removeAll()
+        loadPreferences()
+        bindThumbs()
+        preview?.applySettings()
+        refresh()
     }
 
     private fun refresh() {
@@ -255,6 +327,11 @@ class GlassBlurSettings : SettingsPreferenceFragment() {
     override fun getMetricsCategory(): Int = MetricsProto.MetricsEvent.VIEW_UNKNOWN
 
     companion object {
+        private const val MENU_RESET = Menu.FIRST
+        private const val DIALOG_RESET = 1
+        private val PAGES = listOf(R.xml.glass_blur_settings, R.xml.liquid_glass_settings)
+        private val KEPT_KEYS =
+            setOf(ShadeLook.KEY_LIQUID_GLASS, LiquidGlassPreviewView.KEY_STYLE)
         private const val KEY_SHADE_LOOK = "shade_look"
         private const val KEY_THUMBS = "liquid_glass_style_thumbs"
         private const val KEY_FINE_TUNING = "liquid_glass_fine_tuning"
