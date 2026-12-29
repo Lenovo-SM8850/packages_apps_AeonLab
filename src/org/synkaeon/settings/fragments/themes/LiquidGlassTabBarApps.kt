@@ -20,6 +20,8 @@ import com.android.settings.SettingsPreferenceFragment
 
 import java.util.concurrent.Executors
 
+import org.synkaeon.settings.preferences.PickerListPreference
+
 /**
  * Which apps get the glass tab bar, and which also run their content under it. The framework
  * reads the two lists in every app's process.
@@ -63,11 +65,12 @@ class LiquidGlassTabBarApps : SettingsPreferenceFragment() {
         val entries = resources.getTextArray(R.array.liquid_glass_tab_bar_mode_entries)
         val values = resources.getTextArray(R.array.liquid_glass_tab_bar_mode_values)
         for (app in apps) {
-            category.addPreference(ListPreference(requireContext()).apply {
+            category.addPreference(PickerListPreference(requireContext()).apply {
                 key = app.pkg
                 title = app.label
                 icon = app.icon
                 dialogTitle = app.label
+                setAllowInlineChoices(false)
                 this.entries = entries
                 entryValues = values
                 value = modeOf(app.pkg).toString()

@@ -15,7 +15,7 @@
         android:summary="%s"
         android:defaultValue="0" />
 
-    <ListPreference
+    <org.synkaeon.settings.preferences.PickerListPreference
         android:key="ax_dynamic_bar_lyrics_translate_to"
         android:title="@string/dynamic_bar_lyrics_translate_to"
         android:summary="%s"

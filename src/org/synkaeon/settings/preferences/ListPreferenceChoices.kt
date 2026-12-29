@@ -20,9 +20,10 @@ private const val INLINE_LAYOUT_TAG = "synk_inline_choices"
  * Picks the layout of [pref] after its entries were set: buttons in the row when all of them fit,
  * else [dialogLayout], where a tap opens the picker.
  */
-fun chooseListLayout(pref: ListPreference, dialogLayout: Int) {
+@JvmOverloads
+fun chooseListLayout(pref: ListPreference, dialogLayout: Int, allowInline: Boolean = true) {
     pref.layoutResource =
-        if (AeonLabStyle.isExpressive(pref.context) &&
+        if (allowInline && AeonLabStyle.isExpressive(pref.context) &&
             ExpressiveButtonGroup.fits(pref.context, pref.entries) &&
             pref.entryValues?.size == pref.entries.size
         ) R.layout.expressive_preference_choices else dialogLayout

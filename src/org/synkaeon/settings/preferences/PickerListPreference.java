@@ -19,6 +19,7 @@ public class PickerListPreference extends ListPreference {
     private ComposeDialogHandle mPickerDialog;
     // The layout of the theme, used when the entries do not fit in the row.
     private int mDialogLayout;
+    private boolean mAllowInlineChoices = true;
 
     public PickerListPreference(Context context, AttributeSet attrs, int defStyle) {
         super(context, attrs, defStyle);
@@ -30,9 +31,20 @@ public class PickerListPreference extends ListPreference {
         initLayout();
     }
 
+    public PickerListPreference(Context context) {
+        this(context, null);
+    }
+
+    /** Keeps this preference as a tappable row that opens the picker, never inline buttons. */
+    public void setAllowInlineChoices(boolean allow) {
+        if (mAllowInlineChoices == allow) return;
+        mAllowInlineChoices = allow;
+        updateLayout();
+    }
+
     private void initLayout() {
         mDialogLayout = getLayoutResource();
-        ListPreferenceChoices.chooseListLayout(this, mDialogLayout);
+        ListPreferenceChoices.chooseListLayout(this, mDialogLayout, mAllowInlineChoices);
     }
 
     @Override
@@ -49,7 +61,9 @@ public class PickerListPreference extends ListPreference {
 
     private void updateLayout() {
         // 0 while the constructor of the super class runs.
-        if (mDialogLayout != 0) ListPreferenceChoices.chooseListLayout(this, mDialogLayout);
+        if (mDialogLayout != 0) {
+            ListPreferenceChoices.chooseListLayout(this, mDialogLayout, mAllowInlineChoices);
+        }
     }
 
     @Override
