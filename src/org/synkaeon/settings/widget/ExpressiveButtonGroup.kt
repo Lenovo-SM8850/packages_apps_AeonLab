@@ -15,6 +15,7 @@ import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.TextView
 import com.android.settings.R
+import kotlin.math.ceil
 import kotlin.math.max
 
 /**
@@ -66,6 +67,8 @@ class ExpressiveButtonGroup @JvmOverloads constructor(
             val gap = resources.getDimensionPixelSize(R.dimen.synk_group_gap)
             val height = resources.getDimensionPixelSize(R.dimen.synk_group_height)
             val widths = labelWidths(context, choices)
+            // The buttons have no width of their own for a group that wraps its content.
+            minimumWidth = ceil(widths.sum()).toInt() + gap * choices.lastIndex
             choices.forEachIndexed { i, label ->
                 val button = Choice(context, widths[i], i == 0, i == choices.lastIndex)
                 button.text = label

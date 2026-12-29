@@ -52,6 +52,7 @@ import org.synkaeon.settings.fragments.lockscreen.chargingstyles.OriginOrbView
 import org.synkaeon.settings.fragments.lockscreen.chargingstyles.SuperChargeView
 import org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
 import org.synkaeon.settings.utils.RelatedLinks
+import org.synkaeon.settings.widget.ExpressiveButtonGroup
 
 @SearchIndexable
 class ChargingAnimationSettings : SettingsPreferenceFragment(),
@@ -68,8 +69,7 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
     private var plugStage: FrameLayout? = null
     private var plugHint: TextView? = null
     private var styleChips: LinearLayout? = null
-    private var modeLock: TextView? = null
-    private var modePlug: TextView? = null
+    private var modeGroup: ExpressiveButtonGroup? = null
     private var plugMode = false
     private var started = false
     private var plugPlaying = false
@@ -173,22 +173,25 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
         plugStage = header.findViewById(R.id.charging_plug_stage)
         plugHint = header.findViewById(R.id.charging_plug_hint)
         styleChips = header.findViewById(R.id.charging_style_chips)
-        modeLock = header.findViewById(R.id.charging_mode_lock)
-        modePlug = header.findViewById(R.id.charging_mode_plug)
-
-        // The two mode chips act as a toggle: one is always on.
-        modeLock?.setOnClickListener { if (plugMode) setPlugMode(false) }
-        modePlug?.setOnClickListener { if (!plugMode) setPlugMode(true) }
+        modeGroup = header.findViewById(R.id.charging_mode_group)
         plugMode = false
-        modeLock?.isSelected = true
-        modePlug?.isSelected = false
+        bindModes()
         rebuildChips()
+    }
+
+    private fun bindModes() {
+        modeGroup?.bind(
+            listOf(
+                getString(R.string.charging_preview_mode_lock),
+                getString(R.string.charging_preview_mode_plug),
+            ),
+            if (plugMode) 1 else 0,
+        ) { setPlugMode(it == 1) }
     }
 
     private fun setPlugMode(plug: Boolean) {
         plugMode = plug
-        modeLock?.isSelected = !plug
-        modePlug?.isSelected = plug
+        bindModes()
         preview?.visibility = if (plug) View.GONE else View.VISIBLE
         plugStage?.visibility = if (plug) View.VISIBLE else View.GONE
         plugHint?.visibility = View.GONE
@@ -226,9 +229,17 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
     private fun syncChips() {
         val group = styleChips ?: return
         val current = currentValue()
+        // The plug-in animation does not depend on the display targets.
+        val enabled = plugMode || stylingEnabled
+        // Only the button group's text colors have one for the disabled state.
+        val textColor = group.context.getColorStateList(
+            if (enabled) R.color.charging_chip_text else R.color.group_button_text
+        )
         for (i in 0 until group.childCount) {
-            val chip = group.getChildAt(i)
+            val chip = group.getChildAt(i) as TextView
             chip.isSelected = chip.tag == current
+            chip.isEnabled = enabled
+            chip.setTextColor(textColor)
         }
     }
 
