@@ -31,6 +31,7 @@ import android.os.UserHandle
 import android.provider.MediaStore
 import android.provider.Settings
 import android.util.Log
+import android.view.View
 import android.widget.Toast
 
 import androidx.preference.Preference
@@ -44,8 +45,10 @@ import com.android.settingslib.search.SearchIndexable
 
 import java.io.File
 
+import org.synkaeon.settings.preferences.CustomSeekBarPreference
 import org.synkaeon.settings.preferences.showConfirmDialog
 import org.synkaeon.settings.utils.ImageUtils
+import org.synkaeon.settings.utils.PreferenceUtils
 import org.synkaeon.settings.utils.WallpaperSubjectExtractorService
 
 @SearchIndexable
@@ -56,6 +59,8 @@ class WallpaperDepth : SettingsPreferenceFragment(), Preference.OnPreferenceChan
     private var mClearSubjectPref: Preference? = null
     private var mAutoSubjectPref: Preference? = null
     private var mNeedsSubjectPref: Preference? = null
+
+    private var mPreview: WallpaperDepthPreviewView? = null
 
     private var mPendingExtraction = false
 
@@ -75,6 +80,25 @@ class WallpaperDepth : SettingsPreferenceFragment(), Preference.OnPreferenceChan
         mClearSubjectPref = findPreference("depth_wallpaper_clear_subject")
         mAutoSubjectPref = findPreference("depth_wallpaper_auto_subject")
         mNeedsSubjectPref = findPreference("depth_wallpaper_needs_subject")
+
+        PreferenceUtils.getAllPreferences(preferenceScreen)
+            .filterIsInstance<CustomSeekBarPreference>()
+            .forEach { pref ->
+                pref.setOnDragListener({ value -> mPreview?.preview(pref.key, value) }) {
+                    mPreview?.applySettings()
+                }
+            }
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        mPreview = setPinnedHeaderView(R.layout.wallpaper_depth_preview_pinned)
+            .findViewById(R.id.wallpaper_depth_preview)
+    }
+
+    override fun onDestroyView() {
+        mPreview = null
+        super.onDestroyView()
     }
 
     override fun onResume() {

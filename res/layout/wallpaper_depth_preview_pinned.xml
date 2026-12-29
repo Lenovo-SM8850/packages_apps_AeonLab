@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Evolution X
+     SPDX-License-Identifier: Apache-2.0
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    style="@style/PreviewStageHost">
+
+    <org.synkaeon.settings.utils.PreviewStage
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal">
+
+        <org.synkaeon.settings.fragments.lockscreen.WallpaperDepthPreviewView
+            android:id="@+id/wallpaper_depth_preview"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/depthwall_preview_description" />
+
+    </org.synkaeon.settings.utils.PreviewStage>
+</FrameLayout>

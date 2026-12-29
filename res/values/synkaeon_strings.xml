@@ -392,6 +392,7 @@
     <string name="depthwall_spatial_effect_summary">Adds an 3D spatial effect to the lockscreen depth wallpaper when you tilt your device.</string>
     <string name="depthwall_spatial_sensitivity_title">Spatial Sensitivity</string>
     <string name="depthwall_spatial_sensitivity_summary">Adjust the movement sensitivity of the 3D spatial effect</string>
+    <string name="depthwall_preview_description">Depth wallpaper preview</string>
     <string name="dw_footer_text">Depth wallpaper places a subject image in front of the lock screen clock.\n\nSetup:\n1. Set the wallpaper you want behind the subject.\n2. Use Extract subject now, or Select Depth wallpaper subject to pick an image.\n3. Adjust the opacity and bottom fade.</string>
 
     <!-- Status bar -->
