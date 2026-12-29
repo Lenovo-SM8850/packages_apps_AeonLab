@@ -20,6 +20,7 @@ import android.content.Context
 import android.graphics.Color
 import android.os.Bundle
 import android.provider.Settings
+import android.view.View
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.TwoStatePreference
@@ -29,7 +30,9 @@ import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settingslib.search.SearchIndexable
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent
 import org.synkaeon.settings.fragments.TilePageFragment
+import org.synkaeon.settings.preferences.CustomSeekBarPreference
 import org.synkaeon.settings.preferences.colorpicker.ColorPickerPreference
+import org.synkaeon.settings.utils.PreferenceUtils
 
 @SearchIndexable
 class CutoutProgressSettingsFragment : TilePageFragment() {
@@ -108,7 +111,10 @@ abstract class CutoutProgressPage(
     // List keys with the value assumed while nothing is stored
     private val listDefaults: Map<String, Int>,
     private val customColor: CustomColor? = null,
+    private val showPreview: Boolean = false,
 ) : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListener {
+
+    private var preview: CutoutProgressPreviewView? = null
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         addPreferencesFromResource(xmlRes)
@@ -120,6 +126,29 @@ abstract class CutoutProgressPage(
             pref.onPreferenceChangeListener = this
             updateColorPickerVisibility(key, value)
         }
+
+        if (showPreview) {
+            PreferenceUtils.getAllPreferences(preferenceScreen)
+                .filterIsInstance<CustomSeekBarPreference>()
+                .forEach { pref ->
+                    pref.setOnDragListener({ value -> preview?.preview(pref.key, value) }) {
+                        preview?.applySettings()
+                    }
+                }
+        }
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        if (showPreview) {
+            preview = setPinnedHeaderView(R.layout.cutout_progress_preview_pinned)
+                .findViewById(R.id.cutout_progress_preview)
+        }
+    }
+
+    override fun onDestroyView() {
+        preview = null
+        super.onDestroyView()
     }
 
     override fun onPreferenceChange(preference: Preference, newValue: Any): Boolean {
@@ -207,6 +236,7 @@ class CutoutProgressAppearanceFragment : CutoutProgressPage(
         "cutout_progress_easing" to 0,
     ),
     CustomColor(KEY_RING_COLOR_MODE, KEY_RING_COLOR, COLOR_MODE_CUSTOM),
+    showPreview = true,
 ) {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         super.onCreatePreferences(savedInstanceState, rootKey)
@@ -265,6 +295,7 @@ class CutoutProgressTextFragment : CutoutProgressPage(
         "cutout_progress_filename_position" to 4,
         "cutout_progress_filename_truncate" to 0,
     ),
+    showPreview = true,
 ) {
     companion object {
         @JvmField

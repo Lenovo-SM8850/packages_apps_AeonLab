@@ -819,6 +819,7 @@
     <string name="cutout_progress_music_opacity_title">Ring opacity</string>
     <string name="cutout_progress_music_stroke_title">Stroke width</string>
     <string name="cutout_progress_music_clockwise_title">Clockwise direction</string>
+    <string name="cutout_progress_preview_desc">Cutout progress ring preview</string>
 
     <!-- Status bar/Bluetooth -->
     <string name="status_bar_bluetooth_battery_title">Bluetooth battery status</string>
@@ -1961,6 +1962,11 @@
     <string name="dynamic_island_card_side_margin_summary">Space kept between a card and the screen edges. Narrow cards only move once they reach the edge</string>
     <string name="dynamic_island_card_padding_title">Inner padding</string>
     <string name="dynamic_island_card_padding_summary">Extra space inside the cards</string>
+    <string name="dynamic_island_preview_desc">Dynamic Island preview</string>
+    <string name="dynamic_island_preview_compact">Compact</string>
+    <string name="dynamic_island_preview_expanded">Expanded</string>
+    <string name="dynamic_island_preview_song" translatable="false">Midnight Drive</string>
+    <string name="dynamic_island_preview_artist" translatable="false">Velvet Echo</string>
 
     <!-- Shade style -->
     <string name="shade_color_style_title">Shade style</string>
