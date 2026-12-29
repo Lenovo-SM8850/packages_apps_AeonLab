@@ -10,6 +10,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.RenderEffect
@@ -54,9 +55,15 @@ class GlassPreviewRenderer(private val context: Context) {
     private val dark = if (theme.isNight) theme else Palette(darkContext(context))
 
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val shaderPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val artPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val textPaint = TextPaint(Paint.ANTI_ALIAS_FLAG)
     private val rect = RectF()
     private val inner = RectF()
+    private val cardRect = RectF()
+    private val arcRect = RectF()
+    private val artBounds = RectF()
+    private val path = Path()
     private val icons = HashMap<Int, Drawable?>()
 
     // The wallpaper has a node of its own, as the glass over it draws it once more.
@@ -67,18 +74,24 @@ class GlassPreviewRenderer(private val context: Context) {
     private var usedRims = 0
     private val iosShader by lazy { RuntimeShader(IOS_GLASS) }
     private val colorOSShader by lazy { RuntimeShader(COLOR_OS_GLASS) }
+    private val mediaLightShader by lazy { RuntimeShader(COLOR_OS_MEDIA_LIGHT) }
+    private val mediaSweepShader by lazy { RuntimeShader(COLOR_OS_EDGE_SWEEP) }
     private val tabBarGlass by lazy { LiquidGlass() }
 
     private lateinit var canvas: Canvas
     private lateinit var state: GlassPreviewState
     private var width = 0
     private var height = 0
+    private var bottomInset = 0
     private var isRtl = false
     /** One unit of the scene in pixels. */
     private var unit = 1f
     private var originX = 0f
     private var originY = 0f
     private var areaWidth = 0f
+
+    private val sceneHeight: Int
+        get() = (height - bottomInset).coerceAtLeast(1)
 
     fun draw(
         canvas: Canvas,
@@ -88,11 +101,14 @@ class GlassPreviewRenderer(private val context: Context) {
         scene: Scene,
         isMini: Boolean,
         isRtl: Boolean,
+        isColorOSExperience: Boolean = false,
+        bottomInset: Int = 0,
     ) {
         if (width <= 0 || height <= 0) return
         this.canvas = canvas
         this.width = width
         this.height = height
+        this.bottomInset = bottomInset.coerceIn(0, (height - 1).coerceAtLeast(0))
         this.state = state
         this.isRtl = isRtl
         usedNodes = 0
@@ -104,11 +120,12 @@ class GlassPreviewRenderer(private val context: Context) {
             drawWallpaper(canvas)
         }
         when (scene) {
-            Scene.SHADE -> drawShade(isMini)
+            Scene.SHADE -> drawShade(isMini, isColorOSExperience)
             Scene.DIALOG -> drawDialogScene()
             Scene.HEADS_UP -> drawHeadsUpScene()
-            Scene.LOCK -> drawLockScene()
+            Scene.LOCK -> drawLockScene(isColorOSExperience)
             Scene.TAB_BAR -> drawTabBarScene()
+            Scene.STATUS_ICONS -> drawStatusIconsScene()
         }
     }
 
@@ -120,7 +137,7 @@ class GlassPreviewRenderer(private val context: Context) {
 
     // Scenes
 
-    private fun drawShade(isMini: Boolean) {
+    private fun drawShade(isMini: Boolean, isColorOSExperience: Boolean) {
         drawShadeBackdrop()
         if (isMini) {
             fit(MINI_WIDTH, MINI_HEIGHT, MINI_WIDTH, MINI_PADDING_DP)
@@ -131,6 +148,28 @@ class GlassPreviewRenderer(private val context: Context) {
         // A low stage has its parts side by side instead of in two columns.
         val isWide = fittingUnit(WIDE_WIDTH, WIDE_HEIGHT, PADDING_DP) >
             fittingUnit(AREA_WIDTH, AREA_HEIGHT, PADDING_DP) * 1.1f
+        if (isColorOSExperience) {
+            if (isWide) {
+                fit(WIDE_WIDTH, WIDE_HEIGHT, WIDE_WIDTH * 1.3f, PADDING_DP)
+                val column = (areaWidth - GAP * 3) / 4
+                val next = column + GAP
+                dualTone(next * 3 - GAP / 2)
+                tiles(0f, column, WIDE_HEIGHT)
+                sliders(next, column, 0f, (WIDE_HEIGHT - GAP) / 2)
+                mediaCard(next * 2, 0f, column, WIDE_HEIGHT)
+                cards(next * 3, column, (WIDE_HEIGHT - CARD_GAP) / 2)
+            } else {
+                fit(AREA_WIDTH, AREA_HEIGHT, AREA_WIDTH * 1.4f, PADDING_DP)
+                val column = (areaWidth - GAP) / 2
+                val next = column + GAP
+                dualTone(next - GAP / 2)
+                tiles(0f, column, 84f)
+                sliders(0f, column, 84f + GAP, (AREA_HEIGHT - 84f - GAP * 2) / 2)
+                mediaCard(next, 0f, column, 124f)
+                card(next, 124f + CARD_GAP, column, AREA_HEIGHT - 124f - CARD_GAP, cardLook(), 0)
+            }
+            return
+        }
         if (isWide) {
             fit(WIDE_WIDTH, WIDE_HEIGHT, WIDE_WIDTH * 1.3f, PADDING_DP)
             val column = (areaWidth - GAP * 3) / 4
@@ -164,17 +203,85 @@ class GlassPreviewRenderer(private val context: Context) {
         card(10f, 24f, areaWidth - 20f, 70f, headsUpLook(), 0)
     }
 
-    private fun drawLockScene() {
+    private fun drawLockScene(isColorOSExperience: Boolean) {
         fit(SINGLE_WIDTH, SINGLE_HEIGHT, SINGLE_WIDTH, PADDING_DP)
         text(DateFormat.getTimeFormat(context).format(System.currentTimeMillis()),
             areaWidth / 2, 38f, areaWidth, 42f, 600, Color.WHITE, Paint.Align.CENTER)
+        val lockIconLook = lockControlLook(state.lockBlur)
+        // Only the lock icon follows the blur of the lock screen.
+        val controlLook = lockControlLook(1f)
+        val controlIconColor =
+            if (state.hasColorOSLockscreenGlass) Color.WHITE else palette(controlLook).onSurface
+        if (isColorOSExperience) {
+            val lockX = (areaWidth - 46f) / 2f
+            surface(lockX, 66f, 46f, 46f, 23f, lockIconLook)
+            icon(R.drawable.ic_lock_closed, lockX + 12f, 78f, 22f, controlIconColor)
+            for (i in 0..1) {
+                val x = if (i == 0) 12f else areaWidth - 54f
+                surface(x, 74f, 42f, 42f, 21f, controlLook)
+                icon(if (i == 0) R.drawable.ic_flashlight else R.drawable.ic_settings_camera,
+                    x + 11f, 85f, 20f, controlIconColor)
+            }
+            return
+        }
         card(56f, 56f, areaWidth - 112f, 62f, lockLook(hasText = true), 0)
         for (i in 0..1) {
-            val look = lockLook(hasText = false)
             val x = if (i == 0) 0f else areaWidth - 42f
-            surface(x, 76f, 42f, 42f, 21f, look)
+            surface(x, 76f, 42f, 42f, 21f, controlLook)
             icon(if (i == 0) R.drawable.ic_flashlight else R.drawable.ic_settings_camera,
-                x + 11f, 87f, 20f, palette(look).onSurface)
+                x + 11f, 87f, 20f, controlIconColor)
+        }
+    }
+
+    private fun drawStatusIconsScene() {
+        fit(SINGLE_WIDTH, SINGLE_HEIGHT, SINGLE_WIDTH, PADDING_DP)
+        val barW = 264f
+        val barH = 74f
+        val barX = (areaWidth - barW) / 2f
+        val barY = (SINGLE_HEIGHT - barH) / 2f
+        fill(barX, barY, barW, barH, 24f,
+            if (theme.isNight) 0xCC101218.toInt() else 0xB814161D.toInt())
+        place(barX, barY, barW, barH)
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = unit
+        paint.color = 0x26FFFFFF
+        strokeInside(unit / 2f, 24f * unit)
+        paint.style = Paint.Style.FILL
+
+        val band = 38f
+        val sp = band / 12f
+        val bandTop = barY + (barH - band) / 2f
+        val iconGap = 7f * sp
+        val cos = state.hasColorOSMobileIcons
+
+        if (cos) {
+            // ColorOS mobile: small bold 5G over first bar + activity chevrons + 4 stepped bars.
+            val barsW = 17f * sp
+            val barGap = 2.55f * sp
+            val barWCell = (barsW - barGap * 3f) / 4f
+            val labelW = measureStatusLabel("5G", 6.5f * sp, -0.02f)
+            val preBarsW = maxOf(labelW - barWCell, 6f * sp)
+            val mobileW = preBarsW + barsW
+            val wifiW = band * 24f / 16f
+            val startX = (areaWidth - (mobileW + iconGap + wifiW)) / 2f
+            val barsX = startX + preBarsW
+            val labelX = barsX + barWCell - labelW
+            drawCosNetworkLabel(labelX, bandTop, labelW, 6.5f * sp, sp)
+            drawCosActivityChevrons(barsX - 2f * sp - 4f * sp, bandTop, band, sp)
+            drawMobileSignalBars(barsX, bandTop, barsW, band, barGap, cos = true)
+            drawCosWifiIcon(startX + mobileW + iconGap, bandTop, wifiW, band)
+        } else {
+            // Stock Android (NewStatusBarIcons): full-height bold 5G + pill bars + 2-arc Wi-Fi.
+            val labelW = measureStatusLabel("5G", 12.2f * sp, 0f)
+            val netGap = 4.5f * sp
+            val barsW = 16f * sp
+            val barGap = 2f * sp
+            val mobileW = labelW + netGap + barsW
+            val wifiW = band * 16.21f / 12f
+            val startX = (areaWidth - (mobileW + iconGap + wifiW)) / 2f
+            drawStockNetworkLabel(startX, bandTop, labelW, band, 12.2f * sp)
+            drawMobileSignalBars(startX + labelW + netGap, bandTop, barsW, band, barGap, cos = false)
+            drawStockWifiIcon(startX + mobileW + iconGap, bandTop, wifiW, band)
         }
     }
 
@@ -293,6 +400,314 @@ class GlassPreviewRenderer(private val context: Context) {
         text(context.getString(if (index == 0) R.string.glass_blur_summary
                 else R.string.switch_off_text),
             textX, y + h / 2 + 17f, textWidth, 10f, 400, colors.onSurfaceVariant)
+    }
+
+    /** Thumbnail media card of AxMediaThumbnailCard, with optional ColorOS artwork light & sweep. */
+    private fun mediaCard(x: Float, y: Float, w: Float, h: Float) {
+        val look = tileLook()
+        val colors = palette(look)
+        val radius = 22f
+        surface(x, y, w, h, radius, look) {
+            cardRect.set(rect)
+            val cornerPx = radius * unit
+            if (state.hasColorOSMediaLights) drawMediaArtworkLight(cardRect, cornerPx)
+
+            // Album art thumbnail in top-start corner.
+            place(x + 12f, y + 12f, 36f, 36f)
+            if (artBounds != rect) {
+                artBounds.set(rect)
+                artPaint.shader = LinearGradient(rect.left, rect.top, rect.right, rect.bottom,
+                    MEDIA_ART_COLORS, null, Shader.TileMode.CLAMP)
+            }
+            canvas.drawRoundRect(rect, 11f * unit, 11f * unit, artPaint)
+            icon(R.drawable.ic_music_note, x + 21f, y + 21f, 18f, Color.WHITE)
+
+            text(context.getString(R.string.nowplaying_title), x + 12f, y + 66f, w - 24f,
+                12f, 600, colors.onSurface)
+            text(context.getString(R.string.dynamic_bar_event_media), x + 12f, y + 80f, w - 24f,
+                10f, 400, colors.onSurfaceVariant)
+
+            // Playback controls remain LTR, as in AxMediaPanel.
+            val cx = cardRect.centerX()
+            val cy = cardRect.bottom - 18f * unit
+            val pauseSize = 18f * unit
+            drawIconRaw(R.drawable.ic_sound_pause, cx - pauseSize / 2f, cy - pauseSize / 2f,
+                pauseSize, colors.onSurface)
+            val skipSize = 10f * unit
+            drawSkipIcon(cx - 32f * unit, cy, skipSize, next = false, colors.onSurface)
+            drawSkipIcon(cx + 32f * unit, cy, skipSize, next = true, colors.onSurface)
+
+            if (state.hasColorOSMediaSweep) drawMediaEdgeSweep(cardRect, cornerPx)
+        }
+    }
+
+    private fun drawSkipIcon(cx: Float, cy: Float, size: Float, next: Boolean, color: Int) {
+        val half = size / 2f
+        val bar = size * .18f
+        paint.style = Paint.Style.FILL
+        paint.color = color
+        path.rewind()
+        if (next) {
+            path.moveTo(cx - half, cy - half)
+            path.lineTo(cx + half - bar, cy)
+            path.lineTo(cx - half, cy + half)
+            path.close()
+            canvas.drawPath(path, paint)
+            canvas.drawRect(cx + half - bar, cy - half, cx + half, cy + half, paint)
+        } else {
+            canvas.drawRect(cx - half, cy - half, cx - half + bar, cy + half, paint)
+            path.moveTo(cx + half, cy - half)
+            path.lineTo(cx - half + bar, cy)
+            path.lineTo(cx + half, cy + half)
+            path.close()
+            canvas.drawPath(path, paint)
+        }
+    }
+
+    /** Artwork-colored glow and lit rim of ColorOSCardLight. */
+    private fun drawMediaArtworkLight(bounds: RectF, radius: Float) {
+        val w = bounds.width()
+        val h = bounds.height()
+        if (w <= 0f || h <= 0f) return
+        if (!canvas.isHardwareAccelerated) {
+            paint.color = withAlpha(MEDIA_LIGHT_COLOR, if (theme.isNight) .26f else .22f)
+            canvas.drawRoundRect(bounds, radius, radius, paint)
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = 1.5f * unit
+            paint.color = withAlpha(MEDIA_LIGHT_COLOR, .55f)
+            inner.set(bounds)
+            inner.inset(unit, unit)
+            canvas.drawRoundRect(inner, maxOf(radius - unit, 0f), maxOf(radius - unit, 0f), paint)
+            paint.style = Paint.Style.FILL
+            return
+        }
+        val scale = w / MEDIA_LIGHT_DESIGN_SIZE
+        val bandScale = maxOf(scale, .45f)
+        val edgeScale = 2f * w / (w + h)
+        mediaLightShader.apply {
+            setFloatUniform("uSize", w, h)
+            setFloatUniform("uRadius", radius)
+            setFloatUniform("uGlowColor", MEDIA_LIGHT_RGB[0], MEDIA_LIGHT_RGB[1], MEDIA_LIGHT_RGB[2])
+            setFloatUniform("uGlowAlpha", if (theme.isNight) .5f else .4f)
+            setFloatUniform("uGlowLength", 140f * (w + h) / (MEDIA_LIGHT_DESIGN_SIZE * 2f))
+            setFloatUniform("uGlowOffset", 2f * scale, -70f * h / MEDIA_LIGHT_DESIGN_SIZE)
+            setFloatUniform("uGlowScale", 1.43f, 1.5f)
+            setFloatUniform("uEdgeColor", MEDIA_LIGHT_RGB[0], MEDIA_LIGHT_RGB[1], MEDIA_LIGHT_RGB[2])
+            setFloatUniform("uEdgeBands", 3f * bandScale, 23f * bandScale, 2f * bandScale,
+                4f * bandScale)
+            setFloatUniform("uEdgeAlpha", if (theme.isNight) .3f else .5f, .2f)
+            setFloatUniform("uEdgeSpread", .08f * edgeScale, .41f * edgeScale,
+                .08f * edgeScale, .33f * edgeScale)
+            setFloatUniform("uEdgeTurn", .5f)
+            setFloatUniform("uEdgeCurve", .6f)
+        }
+        shaderPaint.shader = mediaLightShader
+        canvas.save()
+        canvas.translate(bounds.left, bounds.top)
+        canvas.drawRect(0f, 0f, w, h, shaderPaint)
+        canvas.restore()
+        shaderPaint.shader = null
+    }
+
+    /** White perimeter sweep glow and rim line of ColorOSEdgeSweep at its hold plateau. */
+    private fun drawMediaEdgeSweep(bounds: RectF, radius: Float) {
+        val w = bounds.width()
+        val h = bounds.height()
+        if (w <= 0f || h <= 0f) return
+        if (!canvas.isHardwareAccelerated) {
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = 1.5f * unit
+            paint.color = 0x80FFFFFF.toInt()
+            inner.set(bounds)
+            inner.inset(unit, unit)
+            canvas.drawRoundRect(inner, maxOf(radius - unit, 0f), maxOf(radius - unit, 0f), paint)
+            paint.style = Paint.Style.FILL
+            return
+        }
+        val scale = w / MEDIA_LIGHT_DESIGN_SIZE
+        val bandScale = maxOf(scale, .45f)
+        val glowBand = minOf(60f * scale, minOf(w, h) * .22f)
+        shaderPaint.shader = mediaSweepShader
+        canvas.save()
+        canvas.translate(bounds.left, bounds.top)
+        mediaSweepShader.apply {
+            setFloatUniform("uSize", w, h)
+            setFloatUniform("uRadius", radius)
+            setFloatUniform("uTurn", .35f)
+            setFloatUniform("uBands", glowBand, glowBand * 2f, glowBand, glowBand * 2f)
+            setFloatUniform("uSpread", 0f, .8f, 0f, .6f)
+            setFloatUniform("uAlpha", .4f, .5f)
+            setFloatUniform("uCurve", 4.33f, .704f)
+        }
+        canvas.drawRect(0f, 0f, w, h, shaderPaint)
+        val lineInset = 1f * bandScale
+        val lineWidth = 12f * bandScale
+        mediaSweepShader.apply {
+            setFloatUniform("uBands", lineInset, lineInset + lineWidth,
+                lineInset, lineInset + lineWidth)
+            setFloatUniform("uSpread", 0f, .4f, 0f, .2f)
+            setFloatUniform("uAlpha", 1f, 1f)
+            setFloatUniform("uCurve", 9.23f, .678f)
+        }
+        canvas.drawRect(0f, 0f, w, h, shaderPaint)
+        canvas.restore()
+        shaderPaint.shader = null
+    }
+
+    private fun measureStatusLabel(label: String, fontSizeUnits: Float, letterSpacing: Float): Float {
+        textPaint.typeface = Typeface.create(Typeface.DEFAULT, 700, false)
+        textPaint.setFontVariationOverride("'wght' 700")
+        textPaint.textSize = fontSizeUnits * unit
+        textPaint.letterSpacing = letterSpacing
+        val measured = textPaint.measureText(label) / unit
+        textPaint.letterSpacing = 0f
+        return measured
+    }
+
+    private fun drawCosNetworkLabel(
+        x: Float, bandTop: Float, w: Float, fontSizeUnits: Float, sp: Float,
+    ) {
+        place(x, bandTop, w, 6.5f * sp)
+        textPaint.typeface = Typeface.create(Typeface.DEFAULT, 700, false)
+        textPaint.setFontVariationOverride("'wght' 700")
+        textPaint.textSize = fontSizeUnits * unit
+        textPaint.letterSpacing = -0.02f
+        textPaint.color = Color.WHITE
+        textPaint.textAlign = Paint.Align.LEFT
+        val baseline = rect.bottom - textPaint.fontMetrics.descent
+        canvas.drawText("5G", rect.left, baseline, textPaint)
+        textPaint.letterSpacing = 0f
+    }
+
+    private fun drawStockNetworkLabel(
+        x: Float, bandTop: Float, w: Float, band: Float, fontSizeUnits: Float,
+    ) {
+        place(x, bandTop, w, band)
+        textPaint.typeface = Typeface.create(Typeface.DEFAULT, 700, false)
+        textPaint.setFontVariationOverride("'wght' 700")
+        textPaint.textSize = fontSizeUnits * unit
+        textPaint.letterSpacing = 0f
+        textPaint.color = Color.WHITE
+        textPaint.textAlign = Paint.Align.LEFT
+        val fm = textPaint.fontMetrics
+        val baseline = rect.centerY() - (fm.ascent + fm.descent) / 2f
+        canvas.drawText("5G", rect.left, baseline, textPaint)
+    }
+
+    /** Up/down traffic chevrons of CosNetworkTypeLabel under the ColorOS network type label. */
+    private fun drawCosActivityChevrons(x: Float, bandTop: Float, band: Float, sp: Float) {
+        val chevronW = 4f * sp
+        val chevronH = 2.2f * sp
+        val gap = .6f * sp
+        val totalH = chevronH * 2f + gap
+        place(x, bandTop + band - totalH, chevronW, totalH)
+        val stroke = sp * unit
+        val inset = stroke / 2f
+        val chPx = chevronH * unit
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = stroke
+        paint.strokeCap = Paint.Cap.ROUND
+        paint.strokeJoin = Paint.Join.ROUND
+
+        // Up chevron (outgoing active).
+        paint.color = Color.WHITE
+        path.rewind()
+        path.moveTo(rect.left + inset, rect.top + chPx - inset)
+        path.lineTo(rect.centerX(), rect.top + inset)
+        path.lineTo(rect.right - inset, rect.top + chPx - inset)
+        canvas.drawPath(path, paint)
+
+        // Down chevron (incoming inactive at 0.35 alpha).
+        val downTop = rect.bottom - chPx
+        paint.color = withAlpha(Color.WHITE, .35f)
+        path.rewind()
+        path.moveTo(rect.left + inset, downTop + inset)
+        path.lineTo(rect.centerX(), rect.bottom - inset)
+        path.lineTo(rect.right - inset, downTop + inset)
+        canvas.drawPath(path, paint)
+
+        paint.style = Paint.Style.FILL
+        paint.strokeCap = Paint.Cap.BUTT
+        paint.strokeJoin = Paint.Join.MITER
+    }
+
+    /** Four-bar mobile signal at level 3/4, matching MobileSignalIcon and CosSignalDrawable. */
+    private fun drawMobileSignalBars(
+        x: Float, bandTop: Float, w: Float, band: Float, gap: Float, cos: Boolean,
+    ) {
+        place(x, bandTop, w, band)
+        val count = 4
+        val gapPx = gap * unit
+        val barWidthPx = (rect.width() - gapPx * (count - 1)) / count
+        val corner = barWidthPx * if (cos) .42f else .5f
+        val spPx = rect.height() / 12f
+        val cosStepPx = (rect.height() - barWidthPx) / (count - 1)
+        val activeColor = Color.WHITE
+        val inactiveColor = withAlpha(Color.WHITE, .3f)
+
+        canvas.save()
+        if (isRtl) canvas.scale(-1f, 1f, rect.centerX(), rect.centerY())
+        paint.style = Paint.Style.FILL
+        var bx = rect.left
+        for (bar in 1..count) {
+            val bh = if (cos) barWidthPx + cosStepPx * (bar - 1)
+                else STOCK_SIGNAL_BARS_SP[bar - 1] * spPx
+            paint.color = if (bar <= 3) activeColor else inactiveColor
+            inner.set(bx, rect.bottom - bh, bx + barWidthPx, rect.bottom)
+            canvas.drawRoundRect(inner, corner, corner, paint)
+            bx += barWidthPx + gapPx
+        }
+        canvas.restore()
+    }
+
+    /** ColorOS 3-ring Wi-Fi fan with nestled traffic chevrons (CosWifiDrawable, 24x16 viewport). */
+    private fun drawCosWifiIcon(x: Float, bandTop: Float, w: Float, band: Float) {
+        place(x, bandTop, w, band)
+        canvas.save()
+        canvas.translate(rect.left, rect.top)
+        canvas.scale(rect.width() / 24f, rect.height() / 16f)
+        paint.color = Color.WHITE
+        paint.style = Paint.Style.FILL
+        canvas.drawCircle(12f, 14.25f, 1.7f, paint)
+        paint.style = Paint.Style.STROKE
+        paint.strokeCap = Paint.Cap.ROUND
+        paint.strokeWidth = 2.6f
+        for (ring in 1..3) {
+            val radius = 1.25f + 4.3f * ring
+            arcRect.set(12f - radius, 15.5f - radius, 12f + radius, 15.5f + radius)
+            canvas.drawArc(arcRect, 222f, 96f, false, paint)
+        }
+        paint.strokeWidth = 1.45f
+        if (isRtl) canvas.scale(-1f, 1f, 12f, 8f)
+        // Incoming (down) and outgoing (up) chevrons.
+        canvas.drawLine(16.5f, 13f, 18.6f, 15.2f, paint)
+        canvas.drawLine(18.6f, 15.2f, 20.7f, 13f, paint)
+        canvas.drawLine(18.6f, 11.5f, 20.7f, 9.3f, paint)
+        canvas.drawLine(20.7f, 9.3f, 22.8f, 11.5f, paint)
+        canvas.restore()
+        paint.style = Paint.Style.FILL
+        paint.strokeCap = Paint.Cap.BUTT
+    }
+
+    /** Stock Android 2-arc + dot Wi-Fi icon (SettingsLib ic_wifi_3, 16.21x12 viewport). */
+    private fun drawStockWifiIcon(x: Float, bandTop: Float, w: Float, band: Float) {
+        place(x, bandTop, w, band)
+        canvas.save()
+        canvas.translate(rect.left, rect.top)
+        canvas.scale(rect.width() / 16.21f, rect.height() / 12f)
+        paint.color = Color.WHITE
+        paint.style = Paint.Style.FILL
+        canvas.drawCircle(8.11f, 10.5f, 1.5f, paint)
+        paint.style = Paint.Style.STROKE
+        paint.strokeCap = Paint.Cap.ROUND
+        paint.strokeWidth = 2.45f
+        arcRect.set(8.11f - 4.75f, 10.5f - 4.75f, 8.11f + 4.75f, 10.5f + 4.75f)
+        canvas.drawArc(arcRect, 226f, 88f, false, paint)
+        arcRect.set(8.11f - 9.25f, 10.5f - 9.25f, 8.11f + 9.25f, 10.5f + 9.25f)
+        canvas.drawArc(arcRect, 224f, 92f, false, paint)
+        canvas.restore()
+        paint.style = Paint.Style.FILL
+        paint.strokeCap = Paint.Cap.BUTT
     }
 
     private fun dialog(x: Float, y: Float, w: Float, h: Float, hasText: Boolean) {
@@ -436,9 +851,24 @@ class GlassPreviewRenderer(private val context: Context) {
         )
     }
 
-    private fun lockLook(hasText: Boolean): Look =
-        if (state.hasGlass) faceLook(WINDOW_BLUR * state.lockBlur, hasText)
+    private fun lockLook(hasText: Boolean, blur: Float = state.lockBlur): Look =
+        if (state.hasGlass) faceLook(WINDOW_BLUR * blur, hasText)
         else solid(theme.surface)
+
+    /** Lock icon and shortcuts: ColorOS dark tile glass when active, else the lock look. */
+    private fun lockControlLook(blur: Float): Look =
+        if (state.hasColorOSLockscreenGlass) {
+            Look(
+                fill = 0,
+                glass = ColorOSGlass(
+                    WINDOW_BLUR * if (state.hasGlass) blur else 1f,
+                    ColorOSMaterial.TILE),
+                edge = Edge.HIGHLIGHT,
+                isDark = true,
+            )
+        } else {
+            lockLook(hasText = false, blur)
+        }
 
     /** Glass right over an app or the wallpaper, on which its content has to stay readable. */
     private fun faceLook(blur: Float, hasText: Boolean): Look {
@@ -738,11 +1168,15 @@ class GlassPreviewRenderer(private val context: Context) {
     }
 
     private fun icon(id: Int, x: Float, y: Float, size: Float, color: Int) {
-        val icon = icons.getOrPut(id) { context.getDrawable(id)?.mutate() } ?: return
         place(x, y, size, size)
+        drawIconRaw(id, rect.left, rect.top, rect.width(), color)
+    }
+
+    private fun drawIconRaw(id: Int, left: Float, top: Float, sizePx: Float, color: Int) {
+        val icon = icons.getOrPut(id) { context.getDrawable(id)?.mutate() } ?: return
         icon.setTint(color)
-        icon.setBounds(rect.left.roundToInt(), rect.top.roundToInt(), rect.right.roundToInt(),
-            rect.bottom.roundToInt())
+        icon.setBounds(left.roundToInt(), top.roundToInt(),
+            (left + sizePx).roundToInt(), (top + sizePx).roundToInt())
         icon.draw(canvas)
     }
 
@@ -772,11 +1206,11 @@ class GlassPreviewRenderer(private val context: Context) {
         rect.set(left, top, left + w * unit, top + h * unit)
     }
 
-    private fun padding(dp: Float) = minOf(dp * density, height * .1f)
+    private fun padding(dp: Float) = minOf(dp * density, sceneHeight * .1f)
 
     private fun fittingUnit(w: Float, h: Float, paddingDp: Float): Float {
         val padding = padding(paddingDp) * 2
-        return maxOf(minOf((width - padding) / w, (height - padding) / h), .01f)
+        return maxOf(minOf((width - padding) / w, (sceneHeight - padding) / h), .01f)
     }
 
     /** Fits an area to the view. It may get wider than [w], up to [maxWidth], to fill it. */
@@ -784,7 +1218,7 @@ class GlassPreviewRenderer(private val context: Context) {
         unit = fittingUnit(w, h, paddingDp)
         areaWidth = ((width - padding(paddingDp) * 2) / unit).coerceIn(w, maxOf(w, maxWidth))
         originX = (width - areaWidth * unit) / 2f
-        originY = (height - h * unit) / 2f
+        originY = (sceneHeight - h * unit) / 2f
     }
 
     private fun recordWallpaper() {
@@ -952,6 +1386,12 @@ class GlassPreviewRenderer(private val context: Context) {
         val TAB_ICONS = intArrayOf(R.drawable.ic_home, R.drawable.ic_homepage_search,
             R.drawable.ic_music_note, R.drawable.ic_settings_24dp)
 
+        const val MEDIA_LIGHT_DESIGN_SIZE = 483f
+        val MEDIA_ART_COLORS = intArrayOf(0xFF7B61FF.toInt(), 0xFFD966B8.toInt(), 0xFFFF9B6A.toInt())
+        val MEDIA_LIGHT_COLOR = 0xFFD8B4FF.toInt()
+        val MEDIA_LIGHT_RGB = floatArrayOf(0xD8 / 255f, 0xB4 / 255f, 1f)
+        val STOCK_SIGNAL_BARS_SP = floatArrayOf(5f, 7.5f, 10f, 12f)
+
         fun withAlpha(color: Int, alpha: Float) =
             ColorUtils.setAlphaComponent(color, (alpha.coerceIn(0f, 1f) * 255).roundToInt())
 
@@ -1115,6 +1555,131 @@ class GlassPreviewRenderer(private val context: Context) {
                 }
                 float alpha = 1.0 - smoothstep(-0.75, 0.75, d);
                 return half4(rgb, 1.0) * half(alpha);
+            }
+        """
+
+        /** Shared SDF and perimeter-light functions of ColorOSLightShaders. */
+        const val LIGHT_HELPERS = """
+            float roundedBox(float2 p, float2 extent, float r) {
+                float2 q = abs(p) - extent + r;
+                return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;
+            }
+
+            float2 perimeterLight(float2 pos, float2 extent, float d, float turn, float4 bands,
+                    float4 spread, float curve, float curveMix) {
+                float perimeter = (extent.x + extent.y) * 2.0;
+                float lightAt = mod(turn + extent.x / perimeter * 0.5 + 0.5, 1.0);
+                float2 dir = length(pos) > 0.001 ? normalize(pos) : float2(1.0, 0.0);
+                float2 dirAbs = abs(dir);
+                float2 onBox =
+                    min(dirAbs.xy * extent.yx / max(float2(0.001), dirAbs.yx), extent) * sign(dir);
+                float side = (lightAt <= 0.5 ? 1.0 : -1.0) * dot(float2(-extent.y, extent.x), onBox);
+                float lightDistance = perimeter * min(lightAt, 1.0 - lightAt) * 2.0;
+                float2 fromCorner = abs(onBox - extent);
+                float here = fromCorner.x + fromCorner.y;
+                float toNear = side >= 0.0 ? abs(lightDistance - here) : lightDistance + here;
+                toNear = min(2.0 * perimeter - toNear, toNear);
+
+                float near = smoothstep(spread.y * perimeter, spread.x * perimeter, toNear);
+                float far = smoothstep(spread.w * perimeter, spread.z * perimeter, perimeter - toNear);
+                float nearBand = smoothstep(-bands.y, -bands.x, d);
+                float farBand = smoothstep(-bands.w, -bands.z, d);
+                if (curveMix > 0.001) {
+                    nearBand = mix(nearBand, pow(nearBand, curve), curveMix);
+                    farBand = mix(farBand, pow(farBand, curve), curveMix);
+                }
+                return float2(near * nearBand, far * farBand);
+            }
+
+            float softLight(float a, float b) {
+                float low = b - (1.0 - 2.0 * a) * b * (1.0 - b);
+                float high = b + (2.0 * a - 1.0) * (sqrt(b) - b);
+                return mix(low, high, step(0.5, a));
+            }
+        """
+
+        /** Static artwork glow and lit rim of ColorOSCardLight. */
+        const val COLOR_OS_MEDIA_LIGHT = LIGHT_HELPERS + """
+            uniform float2 uSize;
+            uniform float uRadius;
+            uniform float3 uGlowColor;
+            uniform float uGlowAlpha;
+            uniform float uGlowLength;
+            uniform float2 uGlowOffset;
+            uniform float2 uGlowScale;
+            uniform float3 uEdgeColor;
+            uniform float4 uEdgeBands;
+            uniform float2 uEdgeAlpha;
+            uniform float4 uEdgeSpread;
+            uniform float uEdgeTurn;
+            uniform float uEdgeCurve;
+
+            float grain(float2 p) {
+                return fract(sin(dot(p.yx, float2(79.1214, 78.233))) * 43760.5453);
+            }
+
+            float4 over(float4 top, float4 under) {
+                return top + under * (1.0 - top.a);
+            }
+
+            float4 glow(float2 xy, float2 pos, float2 extent, float radius) {
+                float2 p = pos - uGlowOffset;
+                float2 glowExtent = extent * uGlowScale;
+                float corner = max(min(min(extent.x, extent.y), uGlowLength * 1.2), radius);
+                float alpha = 0.0;
+                if (abs(p.x) > glowExtent.x - corner || abs(p.y) > glowExtent.y - corner) {
+                    float r = min(corner, min(glowExtent.x, glowExtent.y));
+                    alpha = smoothstep(-uGlowLength, 0.0, roundedBox(p, glowExtent, r)) * uGlowAlpha;
+                }
+                float n = clamp((grain(xy / 1080.0) - 0.5) * 0.01 + 0.5, 0.0, 1.0);
+                alpha = clamp(softLight(n, alpha), 0.0, 1.0);
+                return float4(uGlowColor * alpha, alpha);
+            }
+
+            float4 edge(float2 pos, float2 extent, float d, float4 color) {
+                if (d < -max(uEdgeBands.y, uEdgeBands.w)) return color;
+                float2 light = perimeterLight(pos, extent, d, uEdgeTurn, uEdgeBands, uEdgeSpread,
+                    6.0, uEdgeCurve);
+                float nearAlpha = light.x * uEdgeAlpha.x;
+                float farAlpha = light.y * uEdgeAlpha.y;
+                float4 near = float4(uEdgeColor * nearAlpha, nearAlpha);
+                float4 far = float4(uEdgeColor * farAlpha, farAlpha);
+                return over(over(near, far), color);
+            }
+
+            half4 main(float2 xy) {
+                float2 extent = uSize * 0.5;
+                float2 pos = xy - extent;
+                float radius = min(uRadius, min(extent.x, extent.y));
+                float d = roundedBox(pos, extent, radius);
+                float shape = smoothstep(1.0, -1.0, d);
+                if (shape < 0.001) return half4(0.0);
+                float4 color = glow(xy, pos, extent, radius);
+                color = edge(pos, extent, d, color);
+                return half4(color * shape);
+            }
+        """
+
+        /** Perimeter edge sweep of ColorOSEdgeSweep. */
+        const val COLOR_OS_EDGE_SWEEP = LIGHT_HELPERS + """
+            uniform float2 uSize;
+            uniform float uRadius;
+            uniform float uTurn;
+            uniform float4 uBands;
+            uniform float4 uSpread;
+            uniform float2 uAlpha;
+            uniform float2 uCurve;
+
+            half4 main(float2 xy) {
+                float2 extent = uSize * 0.5;
+                float2 pos = xy - extent;
+                float d = roundedBox(pos, extent, clamp(uRadius, 0.0, min(extent.x, extent.y)));
+                float shape = smoothstep(0.0, -2.0, d);
+                if (shape <= 0.001 || d < -max(uBands.y, uBands.w)) return half4(0.0);
+                float2 light =
+                    perimeterLight(pos, extent, d, uTurn, uBands, uSpread, uCurve.x, uCurve.y);
+                float a = clamp(uAlpha.x * light.x + uAlpha.y * light.y, 0.0, 1.0);
+                return half4(a, a, a, a) * shape;
             }
         """
     }

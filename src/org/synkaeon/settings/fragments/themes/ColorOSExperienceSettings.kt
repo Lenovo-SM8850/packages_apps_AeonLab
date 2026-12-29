@@ -4,13 +4,16 @@
  */
 package org.synkaeon.settings.fragments.themes
 
+import android.content.ContentResolver
 import android.content.Context
+import android.content.res.Configuration
 import android.database.ContentObserver
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.UserHandle
 import android.provider.Settings
+import android.view.View
 import android.view.WindowManager
 import androidx.preference.Preference
 import androidx.preference.SwitchPreferenceCompat
@@ -26,11 +29,15 @@ import java.util.function.Consumer
 
 import org.synkaeon.settings.fragments.quicksettings.QsPanelStyleSettings
 import org.synkaeon.settings.utils.RelatedLinks
+import org.synkaeon.settings.widget.ExpressiveButtonGroup
 
 @SearchIndexable
 class ColorOSExperienceSettings : SettingsPreferenceFragment() {
 
     private lateinit var master: SwitchPreferenceCompat
+    private var preview: LiquidGlassPreviewView? = null
+    private var sceneGroup: ExpressiveButtonGroup? = null
+    private var scene = LiquidGlassPreviewView.Scene.SHADE
 
     private val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
         override fun onChange(selfChange: Boolean) {
@@ -41,21 +48,26 @@ class ColorOSExperienceSettings : SettingsPreferenceFragment() {
 
     override fun onCreate(icicle: Bundle?) {
         super.onCreate(icicle)
+        val savedScene = icicle?.getString(STATE_SCENE)
+        scene = SCENES.firstOrNull { it.first.name == savedScene }?.first
+            ?: LiquidGlassPreviewView.Scene.SHADE
         addPreferencesFromResource(R.xml.coloros_experience_settings)
         RelatedLinks.update(this)
 
-        master = findPreference(KEY_MASTER)!!
+        master = findPreference(ShadeLook.KEY_COS_MASTER)!!
         master.isChecked = PARTS.any { readPart(it) }
         // The master switch writes every part, so each part shows its own state. The volume panel
         // is picked on its style page, and has no row here.
         master.setOnPreferenceChangeListener { _, newValue ->
             val on = newValue == true
-            putInt(KEY_MASTER, if (on) 1 else 0)
+            putInt(ShadeLook.KEY_COS_MASTER, if (on) 1 else 0)
             PARTS.forEach { part ->
                 putInt(part.key, if (on) 1 else 0)
                 findPreference<SwitchPreferenceCompat>(part.key)?.isChecked = on
             }
             if (!on) leaveColorOSVolumeStyle()
+            selectScene(LiquidGlassPreviewView.Scene.SHADE)
+            preview?.applySettings()
             true
         }
         PARTS.forEach { part ->
@@ -66,9 +78,66 @@ class ColorOSExperienceSettings : SettingsPreferenceFragment() {
                 putInt(part.key, if (newValue == true) 1 else 0)
                 // Read the other parts as they are and this one as it is about to be.
                 master.isChecked = PARTS.any { if (it == part) newValue == true else readPart(it) }
+                selectScene(sceneFor(part.key))
+                preview?.applySettings()
                 true
             }
         }
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        val header = setPinnedHeaderView(R.layout.coloros_experience_preview_pinned)
+        preview = header.findViewById<LiquidGlassPreviewView>(R.id.coloros_experience_preview)
+            .apply {
+                setColorOSExperience(true)
+                setSceneBottomInset(
+                    resources.getDimensionPixelSize(R.dimen.synk_group_height_compact) +
+                        resources.getDimensionPixelSize(R.dimen.preview_stage_gap) * 2
+                )
+                showScene(scene)
+            }
+        sceneGroup = header.findViewById<ExpressiveButtonGroup>(
+            R.id.coloros_experience_scene_group
+        ).apply {
+            setCompact(true)
+        }
+        bindScenes()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(STATE_SCENE, scene.name)
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        preview?.requestLayout()
+    }
+
+    override fun onDestroyView() {
+        preview = null
+        sceneGroup = null
+        super.onDestroyView()
+    }
+
+    private fun selectScene(next: LiquidGlassPreviewView.Scene) {
+        scene = next
+        preview?.showScene(next)
+        bindScenes()
+    }
+
+    private fun bindScenes() {
+        val index = SCENES.indexOfFirst { it.first == scene }.coerceAtLeast(0)
+        sceneGroup?.bind(SCENES.map { getString(it.second) }, index) { picked ->
+            selectScene(SCENES[picked].first)
+        }
+    }
+
+    private fun sceneFor(key: String): LiquidGlassPreviewView.Scene = when (key) {
+        KEY_MOBILE_ICONS -> LiquidGlassPreviewView.Scene.STATUS_ICONS
+        KEY_LOCKSCREEN_GLASS -> LiquidGlassPreviewView.Scene.LOCK
+        else -> LiquidGlassPreviewView.Scene.SHADE
     }
 
     override fun onResume() {
@@ -127,11 +196,7 @@ class ColorOSExperienceSettings : SettingsPreferenceFragment() {
     // reads them in, and its volume panel style turns the volume part on as well.
     private fun readPart(part: Part): Boolean {
         if (part.key == KEY_VOLUME && isColorOSVolumeStyle()) return true
-        val resolver = requireContext().contentResolver
-        val own = Settings.Secure.getIntForUser(resolver, part.key, UNSET, UserHandle.USER_CURRENT)
-        if (own != UNSET) return own == 1
-        return Settings.Secure.getIntForUser(
-            resolver, KEY_MASTER, 0, UserHandle.USER_CURRENT) == 1
+        return isPartOn(requireContext().contentResolver, part.key)
     }
 
     // SystemUI draws the ColorOS volume panel for this style too, whatever cos_volume says.
@@ -152,17 +217,24 @@ class ColorOSExperienceSettings : SettingsPreferenceFragment() {
     private class Part(val key: String)
 
     companion object {
-        private const val KEY_MASTER = "cos_experience"
-        private const val KEY_MEDIA = "cos_media"
+        internal const val KEY_MEDIA = "cos_media"
+        internal const val KEY_MOBILE_ICONS = "cos_mobile_icons"
+        internal const val KEY_LOCKSCREEN_GLASS = "cos_lockscreen_glass"
         private const val KEY_VOLUME = "cos_volume"
-        private const val KEY_LOCKSCREEN_GLASS = "cos_lockscreen_glass"
         private const val KEY_VOLUME_PANEL_STYLE = "volume_panel_style"
-        private const val UNSET = -1
+        private const val STATE_SCENE = "coloros_experience_scene"
+
+        private val SCENES = listOf(
+            LiquidGlassPreviewView.Scene.SHADE to R.string.liquid_glass_shade_category,
+            LiquidGlassPreviewView.Scene.STATUS_ICONS to
+                R.string.coloros_experience_preview_status_icons,
+            LiquidGlassPreviewView.Scene.LOCK to R.string.lock_screen_title,
+        )
 
         private val PARTS = listOf(
             Part(KEY_MEDIA),
             Part(KEY_VOLUME),
-            Part("cos_mobile_icons"),
+            Part(KEY_MOBILE_ICONS),
             Part(KEY_LOCKSCREEN_GLASS),
             Part(ShadeLook.KEY_COS_SHADE),
         )
@@ -170,8 +242,15 @@ class ColorOSExperienceSettings : SettingsPreferenceFragment() {
         private val PART_URIS = (PARTS.map { it.key } + KEY_VOLUME_PANEL_STYLE)
             .map { Settings.Secure.getUriFor(it) }
 
+        /** Effective value of a ColorOS experience part: its own value, else master, else off. */
+        internal fun isPartOn(resolver: ContentResolver, key: String): Boolean {
+            val master = Settings.Secure.getIntForUser(
+                resolver, ShadeLook.KEY_COS_MASTER, 0, UserHandle.USER_CURRENT)
+            return Settings.Secure.getIntForUser(resolver, key, master, UserHandle.USER_CURRENT) == 1
+        }
+
         // Only the media cards of these panels have the lights.
-        private fun hasMediaLights(context: Context): Boolean =
+        internal fun hasMediaLights(context: Context): Boolean =
             when (QsPanelStyleSettings.getPanelStyle(context.contentResolver)) {
                 QsPanelStyleSettings.PANEL_STYLE_COLOROS,
                 QsPanelStyleSettings.PANEL_STYLE_HARMONY -> true

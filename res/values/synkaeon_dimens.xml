@@ -36,8 +36,11 @@
     <!-- Connected button groups -->
     <dimen name="synk_group_gap">2dp</dimen>
     <dimen name="synk_group_height">52dp</dimen>
+    <dimen name="synk_group_height_compact">36dp</dimen>
     <dimen name="synk_group_padding">10dp</dimen>
+    <dimen name="synk_group_padding_compact">10dp</dimen>
     <dimen name="synk_group_min_width">64dp</dimen>
+    <dimen name="synk_group_min_width_compact">48dp</dimen>
     <!-- The margins of the list and the padding of a row -->
     <dimen name="synk_group_row_inset">64dp</dimen>
 

@@ -46,6 +46,11 @@ data class GlassPreviewState(
     /** The shade style, as an index of its entries. */
     val shadeStyle: Int,
     private val isColorOSShadeOn: Boolean,
+    private val isColorOSMediaOn: Boolean,
+    private val hasMediaLightsPanel: Boolean,
+    private val hasMediaArtFill: Boolean,
+    val hasColorOSMobileIcons: Boolean,
+    private val isColorOSLockscreenGlassOn: Boolean,
     private val hasColorOSPanel: Boolean,
     private val hasNothingPanel: Boolean,
     /** The tint laid over blur, clear when there is none. */
@@ -79,6 +84,16 @@ data class GlassPreviewState(
     /** Whether the backdrop and the cards of the shade are the ones of ColorOS. */
     val hasColorOSShade = shadeKind == ShadeLook.Kind.COLOROS ||
         shadeKind == ShadeLook.Kind.COLOROS_WITH_LIQUID_GLASS
+
+    /** Whether the Quick Settings media card shows the ColorOS artwork light. */
+    val hasColorOSMediaLights =
+        isColorOSMediaOn && hasMediaLightsPanel && !(hasColorOSPanel && hasMediaArtFill)
+
+    /** Whether the media card also runs the ColorOS edge sweep. */
+    val hasColorOSMediaSweep = isColorOSMediaOn && hasColorOSPanel
+
+    /** Whether the lock icon and shortcuts use ColorOS dark glass, which needs window blur. */
+    val hasColorOSLockscreenGlass = isColorOSLockscreenGlassOn && hasWindowBlur
 
     /** The glass of ColorOS is dark in the light theme too. */
     val isGlassDark = hasColorOSShade || (hasGlass && hasColorOSGlass)
@@ -149,7 +164,20 @@ data class GlassPreviewState(
         KEY_LOCK_BLUR -> copy(lockBlurPercent = int(value))
         KEY_TAB_BARS -> copy(hasGlassTabBars = isOn(value))
         Settings.Secure.SHADE_COLOR_STYLE -> copy(shadeStyle = int(value))
+        ShadeLook.KEY_COS_MASTER -> {
+            val on = isOn(value)
+            copy(
+                isColorOSShadeOn = on,
+                isColorOSMediaOn = on,
+                hasColorOSMobileIcons = on,
+                isColorOSLockscreenGlassOn = on,
+            )
+        }
         ShadeLook.KEY_COS_SHADE -> copy(isColorOSShadeOn = isOn(value))
+        ColorOSExperienceSettings.KEY_MEDIA -> copy(isColorOSMediaOn = isOn(value))
+        ColorOSExperienceSettings.KEY_MOBILE_ICONS -> copy(hasColorOSMobileIcons = isOn(value))
+        ColorOSExperienceSettings.KEY_LOCKSCREEN_GLASS ->
+            copy(isColorOSLockscreenGlassOn = isOn(value))
         AxBlurCustomization.TINT_ENABLED ->
             copy(blurTint = if (isOn(value)) withAlpha(accentTint, DEFAULT_TINT_ALPHA) else 0)
         AxBlurCustomization.TINT_MODE -> when (int(value)) {
@@ -189,6 +217,7 @@ data class GlassPreviewState(
         private const val DEFAULT_WEIGHT = 650
         private const val DEFAULT_TINT_ALPHA = 50
         private const val PANEL_STYLE_COLOROS = 2
+        private const val KEY_MEDIA_ART_FILL = "qs_coloros_media_art_fill"
 
         /**
          * The settings that [read] looks at, but for the tint and the edge highlight of blur, whose
@@ -197,6 +226,7 @@ data class GlassPreviewState(
         val KEYS: List<Uri> = ShadeLook.URIS +
             Settings.Global.getUriFor(Settings.Global.DISABLE_WINDOW_BLURS) +
             Settings.System.getUriFor(Settings.System.DIALOG_BLUR_ENABLED) +
+            Settings.System.getUriFor(KEY_MEDIA_ART_FILL) +
             listOf(
                 KEY_BLUR_STRENGTH,
                 LiquidGlassPreviewView.KEY_STYLE,
@@ -216,6 +246,9 @@ data class GlassPreviewState(
                 KEY_NOTIF_TITLE_WEIGHT,
                 KEY_LOCK_BLUR,
                 KEY_TAB_BARS,
+                ColorOSExperienceSettings.KEY_MEDIA,
+                ColorOSExperienceSettings.KEY_MOBILE_ICONS,
+                ColorOSExperienceSettings.KEY_LOCKSCREEN_GLASS,
             ).map { Settings.Secure.getUriFor(it) }
 
         fun read(context: Context): GlassPreviewState {
@@ -259,6 +292,14 @@ data class GlassPreviewState(
                 hasGlassTabBars = secure(KEY_TAB_BARS, 0) != 0,
                 shadeStyle = look.style,
                 isColorOSShadeOn = look.isColorOSShadeOn,
+                isColorOSMediaOn =
+                    ColorOSExperienceSettings.isPartOn(resolver, ColorOSExperienceSettings.KEY_MEDIA),
+                hasMediaLightsPanel = ColorOSExperienceSettings.hasMediaLights(context),
+                hasMediaArtFill = system(KEY_MEDIA_ART_FILL, 0) != 0,
+                hasColorOSMobileIcons = ColorOSExperienceSettings.isPartOn(
+                    resolver, ColorOSExperienceSettings.KEY_MOBILE_ICONS),
+                isColorOSLockscreenGlassOn = ColorOSExperienceSettings.isPartOn(
+                    resolver, ColorOSExperienceSettings.KEY_LOCKSCREEN_GLASS),
                 hasColorOSPanel =
                     system(Settings.System.QS_PANEL_STYLE, 0) == PANEL_STYLE_COLOROS,
                 hasNothingPanel = look.kind == ShadeLook.Kind.NOTHING_PANEL,

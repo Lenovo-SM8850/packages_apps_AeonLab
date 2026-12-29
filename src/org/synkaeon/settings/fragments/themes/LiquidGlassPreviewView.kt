@@ -39,7 +39,7 @@ class LiquidGlassPreviewView @JvmOverloads constructor(
 ) : View(context, attrs) {
 
     /** What the example is of: the shade, or another place that has settings of its own. */
-    enum class Scene { SHADE, DIALOG, HEADS_UP, LOCK, TAB_BAR }
+    enum class Scene { SHADE, DIALOG, HEADS_UP, LOCK, TAB_BAR, STATUS_ICONS }
 
     private val renderer = GlassPreviewRenderer(context)
     private val ringPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -53,6 +53,8 @@ class LiquidGlassPreviewView @JvmOverloads constructor(
     private var scene = Scene.SHADE
     private var exampleStyle: Int? = null
     private var mini = false
+    private var isColorOSExperience = false
+    private var sceneBottomInset = 0
 
     private val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
         override fun onChange(selfChange: Boolean) = applySettings()
@@ -93,6 +95,22 @@ class LiquidGlassPreviewView @JvmOverloads constructor(
         mini = value
         clipToOutline = value
         invalidateOutline()
+        invalidate()
+    }
+
+    /** Uses the ColorOS experience layouts for the shade and lock screen scenes. */
+    fun setColorOSExperience(value: Boolean) {
+        if (isColorOSExperience == value) return
+        isColorOSExperience = value
+        invalidate()
+    }
+
+    /** Reserves space at the bottom of the stage for overlaid controls. */
+    fun setSceneBottomInset(px: Int) {
+        val clamped = px.coerceAtLeast(0)
+        if (sceneBottomInset == clamped) return
+        sceneBottomInset = clamped
+        requestLayout()
         invalidate()
     }
 
@@ -140,16 +158,18 @@ class LiquidGlassPreviewView @JvmOverloads constructor(
         val maxWindowPart = if (landscape) MAX_WINDOW_PART_LANDSCAPE else MAX_WINDOW_PART
         val minHeight = resources.getDimension(R.dimen.preview_stage_height_compact) *
             if (landscape) LANDSCAPE_MIN_PART else 1f
+        val effectiveMin = if (landscape) minHeight + sceneBottomInset else minHeight
         val height = minOf(width * SCENE_RATIO,
             resources.getDimension(R.dimen.preview_stage_height_tall), window * maxWindowPart)
-            .coerceAtLeast(minHeight)
+            .coerceAtLeast(effectiveMin)
         setMeasuredDimension(getDefaultSize(suggestedMinimumWidth, widthMeasureSpec),
             resolveSize(height.toInt(), heightMeasureSpec))
     }
 
     override fun onDraw(canvas: Canvas) {
         val shown = exampleStyle?.let { state.asExample(it) } ?: state
-        renderer.draw(canvas, width, height, shown, scene, mini, isLayoutRtl)
+        renderer.draw(canvas, width, height, shown, scene, mini, isLayoutRtl,
+            isColorOSExperience, sceneBottomInset)
 
         if (isSelected) {
             val stroke = 2.5f * density

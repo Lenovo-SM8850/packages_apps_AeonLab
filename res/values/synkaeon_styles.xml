@@ -94,4 +94,8 @@
         <item name="android:focusable">true</item>
     </style>
 
+    <style name="ExpressiveGroupButton.Compact">
+        <item name="android:textAppearance">@style/TextAppearance.SettingsLib.LabelMedium</item>
+    </style>
+
 </resources>
