@@ -1496,7 +1496,7 @@
     <string name="liquid_glass_dispersion_summary">How far the colors split at the rim of the glass</string>
     <string name="liquid_glass_slider_style_title">Quick settings slider colors</string>
     <string name="liquid_glass_slider_style_theme">Theme</string>
-    <string name="liquid_glass_slider_style_ios">iOS</string>
+    <string name="liquid_glass_slider_style_white">White</string>
     <string name="liquid_glass_shade_category">Shade</string>
     <string name="liquid_glass_dual_tone_title">Dual tone shade</string>
     <string name="liquid_glass_dual_tone_summary">A faint tint behind notifications, so they stand apart from Quick Settings</string>
