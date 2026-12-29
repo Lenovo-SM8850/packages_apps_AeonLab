@@ -10,6 +10,15 @@
     android:key="dynamic_island_settings"
     android:title="@string/status_bar_dynamic_island_title">
 
+    <org.synkaeon.settings.preferences.CategoryHeaderPreference
+        android:key="dynamic_island_header"
+        android:title="@string/dynamic_island_header_summary"
+        android:icon="@drawable/ic_dynamic_island"
+        settings:accentColor="@color/homepage_pink_bg"
+        settings:onAccentColor="@color/homepage_pink_fg"
+        settings:morphShape="pentagon"
+        settings:searchable="false" />
+
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:key="dynamic_island_choice_category">
 
@@ -239,10 +248,9 @@
             settings:searchable="false" />
     </com.android.settingslib.widget.RelatedSettingsPreference>
 
-    <org.synkaeon.settings.preferences.SectionPreferenceCategory
+    <com.android.settingslib.widget.UntitledPreferenceCategory
         android:key="dynamic_island_footer_category"
-        settings:searchable="false"
-        android:title="@string/dynamic_island_footer_title">
+        settings:searchable="false">
 
         <com.android.settingslib.widget.FooterPreference
             android:key="dynamic_island_footer"
@@ -251,6 +259,6 @@
             android:icon="@drawable/ic_info"
             android:selectable="false" />
 
-    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
 
 </PreferenceScreen>

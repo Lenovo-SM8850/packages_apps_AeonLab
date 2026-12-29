@@ -76,7 +76,6 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -225,13 +224,13 @@ private fun CloneManagerScreen(context: Context) {
                     ).forEach { (header, section) ->
                         if (section.isEmpty()) return@forEach
                         item(key = "header-$header") {
-                            CloneSectionHeader(stringResource(header))
+                            SectionTitle(stringResource(header))
                         }
                         itemsIndexed(section, key = { _, app -> app.key }) { index, app ->
                             CloneAppRow(
                                 app = app,
                                 pending = pending,
-                                shapes = ListItemDefaults.segmentedShapes(
+                                shapes = expressiveRowShapes(
                                     index = index,
                                     count = section.size,
                                 ),
@@ -296,26 +295,6 @@ private fun CloneManagerScreen(context: Context) {
             onDismiss = { confirmDeleteAll = false },
         )
     }
-}
-
-@Composable
-private fun CloneSectionHeader(text: String) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.primary,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(
-                start = SettingsSpace.small1,
-                end = SettingsSpace.small1,
-                top = SettingsSpace.extraSmall6,
-                bottom = SettingsSpace.extraSmall2,
-            )
-            .semantics { heading() },
-    )
 }
 
 /** What a clone shares with the original app and what it keeps apart. */

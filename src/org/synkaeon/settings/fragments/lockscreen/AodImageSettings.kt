@@ -24,6 +24,7 @@ import com.android.settingslib.search.SearchIndexable
 
 import org.synkaeon.settings.utils.DeviceUtils
 import org.synkaeon.settings.utils.ImageUtils
+import org.synkaeon.settings.utils.RelatedLinks
 
 @SearchIndexable
 class AodImageSettings : BasePreferenceFragment(R.xml.aod_image_settings) {
@@ -47,6 +48,7 @@ class AodImageSettings : BasePreferenceFragment(R.xml.aod_image_settings) {
     // BasePreferenceFragment adds the XML in onCreate, after onCreatePreferences has run.
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        RelatedLinks.update(this)
 
         mEnabledPreference = findPreference(KEY_CUSTOM_AOD_IMAGE_ENABLED)
         mCustomImagePreference = findPreference(KEY_CUSTOM_AOD_IMAGE)
@@ -126,7 +128,7 @@ class AodImageSettings : BasePreferenceFragment(R.xml.aod_image_settings) {
         pref.summary = if (customClock) {
             imagePath ?: ctx.getString(R.string.lockscreen_custom_image_pick_summary)
         } else {
-            ctx.getString(R.string.lockscreen_custom_clock_required_summary)
+            null
         }
     }
 }

@@ -722,7 +722,6 @@
     <string name="dynamic_bar_guide_expand_title">Tap to expand</string>
     <string name="dynamic_bar_guide_dismiss_title">Swipe to dismiss</string>
     <string name="dynamic_bar_guide_keyguard_title">Lock screen chip</string>
-    <string name="dynamic_bar_footer_title">About Dynamic Bar</string>
     <string name="dynamic_bar_footer_body">Dynamic Bar shows what is happening as chips in the status bar.\n\nEach event type has its own accent color. Tap a chip to see its details.</string>
 
     <!-- Status bar/Cutout progress ring -->
@@ -1377,8 +1376,7 @@
     <string name="wallpaper_dim_level_title">Dim level</string>
     <string name="glass_blur">Glass blur</string>
     <string name="frosted_blur">Frosted blur</string>
-    <string name="wallpaper_styles_footer">To apply an effect to only the lock or home screen, set their wallpapers separately, even if the image is the same. Effects set to \"Both\" work either way.</string>
-    <string name="wallpaper_performance_warning">⚠ These effects can cause lag and use more battery, especially on older devices.</string>
+    <string name="wallpaper_styles_footer">To apply an effect to only the lock or home screen, set their wallpapers separately, even if the image is the same. Effects set to \"Both\" work either way.\n\nThese effects can cause lag and use more battery, especially on older devices.</string>
     <string name="wallpaper_saturation_title">Saturation level</string>
     <string name="wallpaper_saturation_summary">Boost or reduce color intensity</string>
     <string name="wallpaper_pixelation_size_title">Pixelation size</string>
@@ -1877,7 +1875,7 @@
     <!-- Dynamic island -->
     <string name="status_bar_dynamic_island_title">Dynamic Island</string>
     <string name="status_bar_dynamic_island_summary">Ongoing activities in a pill around the camera or at the top center</string>
-    <string name="dynamic_island_footer_title">About Dynamic Island</string>
+    <string name="dynamic_island_header_summary">Show ongoing activities on top of the screen</string>
     <string name="dynamic_island_intro">Turn on Dynamic Island and choose the features you want in it.</string>
     <string name="dynamic_island_appearance_summary">Size, position, spacing, background and animation</string>
     <string name="dynamic_island_media_category_title">Media &amp; calls</string>
@@ -2101,8 +2099,9 @@
     <string name="launcher_gestures_link_title">Home screen gestures</string>
     <string name="dock_and_taskbar_link_title">Dock and taskbar</string>
     <string name="recents_link_title">Recents</string>
-    <!-- Link from a page of the AeonLab to the page of the same name in the rest of Settings -->
-    <string name="settings_link_title">Settings</string>
+    <!-- Links from a page of AeonLab to the page of the same name in the rest of Settings -->
+    <string name="system_lock_screen_settings_link_title">System lock screen settings</string>
+    <string name="system_status_bar_settings_link_title">System status bar settings</string>
     <string name="display_screen_behavior_category_title">Screen behavior</string>
     <string name="gestures_swipes_category_title">Swipes and shortcuts</string>
     <string name="notification_display_category_title">Notification display</string>

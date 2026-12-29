@@ -243,7 +243,7 @@
 
         <Preference
             android:key="lockscreen_from_lock_screen"
-            android:title="@string/settings_link_title"
+            android:title="@string/system_lock_screen_settings_link_title"
             android:fragment="com.android.settings.security.LockscreenDashboardFragment"
             settings:searchable="false" />
 

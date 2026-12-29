@@ -47,6 +47,7 @@ import androidx.compose.material.icons.rounded.Style
 import androidx.compose.material.icons.rounded.SwapVert
 import androidx.compose.material.icons.rounded.TextFields
 import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.Wallpaper
 import androidx.compose.material.icons.rounded.Watch
 import androidx.compose.material.icons.rounded.WbSunny
@@ -84,6 +85,7 @@ internal fun featureIcon(key: String?): ImageVector = when (key) {
     "dynamic_bar_settings" -> Icons.Rounded.NotificationsActive
     "dynamic_island_appearance" -> Icons.Rounded.CallToAction
     "status_bar_lyrics" -> Icons.Rounded.Lyrics
+    "status_bar_icons" -> Icons.Rounded.Visibility
     "signal_icons" -> Icons.Rounded.SignalCellularAlt
     "wifi_icons" -> Icons.Rounded.Wifi
     "clock" -> Icons.Rounded.AccessTime

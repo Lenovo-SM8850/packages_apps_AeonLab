@@ -133,10 +133,4 @@
         android:title="@string/wallpaper_styles_footer"
         android:selectable="false"
         settings:searchable="false" />
-    
-    <com.android.settingslib.widget.FooterPreference
-        android:key="wallpaper_performance_footer"
-        android:title="@string/wallpaper_performance_warning"
-        android:selectable="false"
-        settings:searchable="false" />
 </PreferenceScreen>

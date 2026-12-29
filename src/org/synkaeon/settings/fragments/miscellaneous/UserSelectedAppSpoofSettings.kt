@@ -478,7 +478,7 @@ private fun AppSpoofingContent(context: Context) {
                                         app = app,
                                         profile = profile,
                                         profileLabel = displayLabel,
-                                        shapes = ListItemDefaults.segmentedShapes(
+                                        shapes = expressiveRowShapes(
                                             index = index,
                                             count = configuredApps.size,
                                         ),
