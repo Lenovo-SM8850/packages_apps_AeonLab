@@ -1562,7 +1562,7 @@
     <!-- Volume panel style -->
     <string name="volume_panel_style_title">Volume panel style</string>
     <string name="volume_panel_style_stock">Stock</string>
-    <string name="volume_panel_style_expandable">Expandable</string>
+    <string name="volume_panel_style_expandable" translatable="false">PenguinOS</string>
     <string name="volume_panel_style_oneui">One UI</string>
     <string name="volume_panel_style_myui">MyUI</string>
     <string name="volume_panel_style_coloros">ColorOS</string>
