@@ -99,6 +99,7 @@ class CategoryCardPreference(context: Context, attrs: AttributeSet?) :
         "themes" -> R.drawable.ic_aeonlab_themes
         "lock_screen" -> R.drawable.ic_aeonlab_lock_screen
         "status_bar" -> R.drawable.ic_aeonlab_status_bar
+        "dynamic_island" -> R.drawable.ic_aeonlab_dynamic_island
         "quick_settings" -> R.drawable.ic_aeonlab_quick_settings
         "notifications" -> R.drawable.ic_aeonlab_notifications
         "power_menu" -> R.drawable.ic_aeonlab_power_menu
