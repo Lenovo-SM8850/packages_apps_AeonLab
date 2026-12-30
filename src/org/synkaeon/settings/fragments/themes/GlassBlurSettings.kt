@@ -221,8 +221,10 @@ class GlassBlurSettings : SettingsPreferenceFragment() {
         // The stored value, also while Battery Saver stops the blur.
         findPreference<TwoStatePreference>(KEY_WINDOW_BLURS)?.isChecked = Settings.Global.getInt(
             context.contentResolver, Settings.Global.DISABLE_WINDOW_BLURS, 0) == 0
-        findPreference<CustomSeekBarPreference>(KEY_BLUR_STRENGTH)?.value =
-            readBlurStrength(context)
+        findPreference<CustomSeekBarPreference>(KEY_BLUR_STRENGTH)?.apply {
+            value = readBlurStrength(context)
+            summary = blurStrengthSummary(look)
+        }
         // These do nothing without window blur. What depends on them follows.
         WINDOW_BLUR_KEYS.forEach {
             findPreference<Preference>(it)?.isEnabled = look.hasWindowBlur
@@ -260,6 +262,13 @@ class GlassBlurSettings : SettingsPreferenceFragment() {
             context.contentResolver, KEY_BLUR_STRENGTH, MAX_BLUR_STRENGTH)
         return (percent.takeIf { it.isFinite() }?.coerceIn(0f, MAX_BLUR_STRENGTH)
             ?: MAX_BLUR_STRENGTH).roundToInt()
+    }
+
+    // The ColorOS shade has a blur of its own. Dialogs still follow the strength.
+    private fun blurStrengthSummary(look: ShadeLook): CharSequence? = when (look.kind) {
+        ShadeLook.Kind.COLOROS,
+        ShadeLook.Kind.COLOROS_WITH_LIQUID_GLASS -> getString(R.string.shade_look_not_coloros)
+        else -> null
     }
 
     private fun describe(look: ShadeLook): CharSequence = when (look.kind) {
