@@ -9,7 +9,7 @@
     <string name="aeonlab_dashboard_summary">Make it yours</string>
 
     <!-- One of these is the summary each time Settings opens -->
-    <string-array name="aeonlab_dashboard_taglines" translatable="false">
+    <string-array name="aeonlab_dashboard_taglines">
         <item>Make it yours</item>
         <item>Your phone\'s next level</item>
         <item>Meet your phone\'s other self</item>
