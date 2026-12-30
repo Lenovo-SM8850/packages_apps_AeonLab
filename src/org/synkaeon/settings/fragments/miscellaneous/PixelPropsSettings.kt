@@ -154,7 +154,7 @@ private fun PixelPropsContent(context: android.content.Context) {
     var selectedCodename by remember {
         mutableStateOf(
             Settings.Secure.getString(context.contentResolver, PP_MODEL_KEY)
-                ?: if (isTablet) "tangorpro" else PixelDeviceRepository.getDefaultPhoneCodename(),
+                ?: PixelDeviceRepository.getDefaultCodename(isTablet),
         )
     }
     var showModelDropdown by remember { mutableStateOf(false) }
@@ -186,8 +186,8 @@ private fun PixelPropsContent(context: android.content.Context) {
             withContext(Dispatchers.Main) {
                 profiles = resolved
                 if (resolved.none { it.codename == selectedCodename }) {
-                    val defaultCodename = if (isTablet) "tangorpro"
-                        else PixelDeviceRepository.getDefaultPhoneCodename(resolved)
+                    val defaultCodename =
+                        PixelDeviceRepository.getDefaultCodename(resolved, isTablet)
                     selectedCodename = defaultCodename
                     Settings.Secure.putString(
                         context.contentResolver, PP_MODEL_KEY, defaultCodename)
@@ -401,8 +401,8 @@ private fun PixelPropsContent(context: android.content.Context) {
                                 killPackages(activityManager, PixelDeviceRepository.DEFAULT_PP_TARGETS)
                                 val fresh = PixelDeviceRepository.getStableProfiles(context, true)
                                 val resolved = fresh.ifEmpty { PixelDeviceRepository.FALLBACK_PROFILES }
-                                val defaultCodename = if (isTablet) "tangorpro"
-                                    else PixelDeviceRepository.getDefaultPhoneCodename(resolved)
+                                val defaultCodename =
+                                    PixelDeviceRepository.getDefaultCodename(resolved, isTablet)
                                 Settings.Secure.putString(
                                     context.contentResolver,
                                     PP_MODEL_KEY,
