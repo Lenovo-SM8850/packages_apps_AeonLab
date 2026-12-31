@@ -35,6 +35,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
@@ -119,6 +120,11 @@ private const val DEFAULT_DELAY = 100
 private const val MIN_DELAY = 40
 private const val MAX_DELAY = 400
 
+private const val ALL_APPS = 0
+private const val DEFAULT_COUNT = 3
+private const val MIN_COUNT = 2
+private const val MAX_COUNT = 10
+
 private fun ContentResolver.read(key: String, fallback: Int) =
     Settings.System.getIntForUser(this, key, fallback, UserHandle.USER_CURRENT)
 
@@ -126,7 +132,7 @@ private fun ContentResolver.write(key: String, value: Int) {
     Settings.System.putIntForUser(this, key, value, UserHandle.USER_CURRENT)
 }
 
-/** The switch, a large preview of the chosen style, the four styles and the time to hold. */
+/** The switch, a large preview of the chosen style, the four styles, how many apps and how long. */
 @Composable
 private fun StylePicker() {
     val resolver = LocalContext.current.contentResolver
@@ -143,6 +149,22 @@ private fun StylePicker() {
                 .toFloat()
         )
     }
+    val savedCount = remember {
+        resolver.read(Settings.System.BACK_GESTURE_APP_SWITCHER_COUNT, DEFAULT_COUNT)
+    }
+    var showAll by remember { mutableStateOf(savedCount == ALL_APPS) }
+    // The number that comes back when not all are shown any more
+    var count by remember {
+        mutableIntStateOf(
+            if (savedCount == ALL_APPS) DEFAULT_COUNT
+            else savedCount.coerceIn(MIN_COUNT, MAX_COUNT)
+        )
+    }
+    fun saveCount() =
+        resolver.write(
+            Settings.System.BACK_GESTURE_APP_SWITCHER_COUNT,
+            if (showAll) ALL_APPS else count,
+        )
     fun pick(value: Int) {
         current = value
         if (value > 0) last = value
@@ -214,6 +236,63 @@ private fun StylePicker() {
                     row.forEach {
                         StyleTile(it, current == it.value, Modifier.weight(1f)) { pick(it.value) }
                     }
+                }
+            }
+        }
+
+        Surface(modifier = Modifier.fillMaxWidth(), shape = card, color = colors.surfaceBright) {
+            Column {
+                Column(modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 16.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            stringResource(R.string.back_app_switcher_count_title),
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Text(
+                            if (showAll) stringResource(R.string.back_app_switcher_all)
+                            else count.toString(),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = colors.primary,
+                        )
+                    }
+                    Text(
+                        stringResource(R.string.back_app_switcher_count_summary),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = colors.onSurfaceVariant,
+                    )
+                    Slider(
+                        value = count.toFloat(),
+                        onValueChange = { count = it.roundToInt() },
+                        onValueChangeFinished = { saveCount() },
+                        valueRange = MIN_COUNT.toFloat()..MAX_COUNT.toFloat(),
+                        steps = MAX_COUNT - MIN_COUNT - 1,
+                        enabled = enabled && !showAll,
+                    )
+                }
+                Row(
+                    modifier =
+                        Modifier.fillMaxWidth()
+                            .toggleable(value = showAll, enabled = enabled, role = Role.Switch) {
+                                showAll = it
+                                saveCount()
+                            }
+                            .padding(horizontal = 24.dp, vertical = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            stringResource(R.string.back_app_switcher_all_title),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                        Text(
+                            stringResource(R.string.back_app_switcher_all_summary),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = colors.onSurfaceVariant,
+                        )
+                    }
+                    Switch(checked = showAll, onCheckedChange = null, enabled = enabled)
                 }
             }
         }
