@@ -17,11 +17,13 @@ import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
 import com.android.settingslib.widget.LayoutPreference
+import org.synkaeon.settings.preferences.CustomSeekBarPreference
+import org.synkaeon.settings.utils.PreferenceUtils
 import org.synkaeon.settings.widget.StyleThumbs
 
 /**
- * The Liquid Glass page. A preview of the shade at the top follows the switch, the style, the
- * refraction and the dual tone as they change, and the two styles can be picked from thumbnails.
+ * The Liquid Glass page. A preview at the top follows the settings as they change, and the two
+ * styles can be picked from thumbnails.
  */
 class LiquidGlassSettings : SettingsPreferenceFragment() {
 
@@ -39,32 +41,24 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
         val dispersion = findPreference<Preference>(KEY_DISPERSION)
         refraction?.isVisible = readStyle() == STYLE_IOS
         dispersion?.isVisible = readStyle() == STYLE_IOS
-        stylePref?.setOnPreferenceChangeListener { _, newValue ->
-            val style = newValue.toString().toIntOrNull() ?: STYLE_IOS
-            refraction?.isVisible = style == STYLE_IOS
-            dispersion?.isVisible = style == STYLE_IOS
-            applyToPreviews { it.setGlassStyle(style) }
-            thumbs.forEachIndexed { i, thumb -> thumb?.let { StyleThumbs.setSelected(it, i == style) } }
-            true
-        }
-        findPreference<Preference>(KEY_ENABLED)?.setOnPreferenceChangeListener { _, newValue ->
-            applyToPreviews { it.setGlassOn(newValue as Boolean) }
-            true
-        }
-        refraction?.setOnPreferenceChangeListener { _, newValue ->
-            val percent = (newValue as Number).toInt()
-            applyToPreviews { it.setRefraction(percent) }
-            thumbs.forEach { it?.setRefraction(percent) }
-            true
-        }
-        findPreference<Preference>(KEY_SLIDER_STYLE)?.setOnPreferenceChangeListener { _, newValue ->
-            val ios = newValue.toString().toIntOrNull() == SLIDER_IOS
-            applyToPreviews { it.setIosSliders(ios) }
-            true
-        }
-        findPreference<Preference>(KEY_DUAL_TONE)?.setOnPreferenceChangeListener { _, newValue ->
-            applyToPreviews { it.setDualTone(newValue as Boolean) }
-            true
+        // The preview shows the place that a setting is for, also while its slider is dragged.
+        PreferenceUtils.getAllPreferences(preferenceScreen).forEach { pref ->
+            val scene = SCENES[pref.key] ?: LiquidGlassPreviewView.Scene.SHADE
+            pref.setOnPreferenceChangeListener { _, newValue ->
+                if (pref.key == KEY_STYLE) {
+                    val style = newValue.toString().toIntOrNull() ?: STYLE_IOS
+                    refraction?.isVisible = style == STYLE_IOS
+                    dispersion?.isVisible = style == STYLE_IOS
+                    selectThumb(style)
+                }
+                preview?.showScene(scene)
+                preview?.preview(pref.key, newValue)
+                true
+            }
+            (pref as? CustomSeekBarPreference)?.setOnDragListener({ value ->
+                preview?.showScene(scene)
+                preview?.preview(pref.key, value)
+            }) { preview?.applySettings() }
         }
         bindThumbs()
     }
@@ -88,7 +82,11 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
         // below it scroll.
         val header = setPinnedHeaderView(R.layout.liquid_glass_preview_pinned)
         preview = header.findViewById(R.id.liquid_glass_preview)
-        applyToPreviews { }
+    }
+
+    override fun onDestroyView() {
+        preview = null
+        super.onDestroyView()
     }
 
     private fun bindThumbs() {
@@ -101,7 +99,6 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
             val title = pref.findViewById<TextView>(titles[i])
             thumb.setMini(true)
             thumb.setGlassStyle(i)
-            thumb.setRefraction(readInt(KEY_REFRACTION, DEFAULT_REFRACTION))
             StyleThumbs.setSelected(thumb, i == readStyle())
             thumb.contentDescription = title.text
             thumb.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
@@ -110,21 +107,7 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
         }
     }
 
-    /**
-     * Pushes the stored settings to the preview, then [change], which carries the value that is
-     * being set and is not stored yet. The thumbnails keep their own style and follow the
-     * refraction.
-     */
-    private fun applyToPreviews(change: (LiquidGlassPreviewView) -> Unit) {
-        preview?.let {
-            it.setGlassStyle(readStyle())
-            it.setGlassOn(readInt(KEY_ENABLED, 0) == 1)
-            it.setRefraction(readInt(KEY_REFRACTION, DEFAULT_REFRACTION))
-            it.setDualTone(readInt(KEY_DUAL_TONE, 0) == 1)
-            it.setIosSliders(readInt(KEY_SLIDER_STYLE, 0) == SLIDER_IOS)
-            change(it)
-        }
-        val style = readStyle()
+    private fun selectThumb(style: Int) {
         thumbs.forEachIndexed { i, thumb ->
             thumb?.let { StyleThumbs.setSelected(it, i == style) }
         }
@@ -136,7 +119,6 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
         if (value == pref.value) return
         if (pref.callChangeListener(value)) {
             pref.value = value
-            applyToPreviews { }
         }
     }
 
@@ -152,12 +134,15 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
         const val KEY_STYLE = "liquid_glass_style"
         const val KEY_REFRACTION = "liquid_glass_refraction"
         const val KEY_DISPERSION = "liquid_glass_dispersion"
-        const val KEY_DUAL_TONE = "liquid_glass_dual_tone"
-        const val KEY_SLIDER_STYLE = "liquid_glass_slider_style"
-        const val SLIDER_IOS = 1
         const val KEY_THUMBS = "liquid_glass_style_thumbs"
         const val STYLE_IOS = 0
-        const val DEFAULT_REFRACTION = 60
+
+        /** The settings that are not for the shade. */
+        val SCENES = mapOf(
+            GlassPreviewState.KEY_NOTIF_BLUR to LiquidGlassPreviewView.Scene.HEADS_UP,
+            GlassPreviewState.KEY_LOCK_BLUR to LiquidGlassPreviewView.Scene.LOCK,
+            GlassPreviewState.KEY_TAB_BARS to LiquidGlassPreviewView.Scene.TAB_BAR,
+        )
     }
 
     override fun getMetricsCategory(): Int = MetricsProto.MetricsEvent.VIEW_UNKNOWN
