@@ -28,6 +28,8 @@ import org.synkaeon.settings.widget.StyleThumbs;
 
 import java.util.ArrayList;
 
+import org.synkaeon.settings.utils.PreviewStage;
+
 @SearchIndexable
 public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
         Preference.OnPreferenceChangeListener {
@@ -89,6 +91,9 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
     @Override
     public void onViewCreated(View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        if (!PreviewStage.hasRoomAboveThumbs(getContext())) {
+            return;
+        }
         // The pinned header sits above the list, so the preview stays in view while the options
         // below it scroll.
         final View header = setPinnedHeaderView(R.layout.qs_panel_style_preview_pinned);
