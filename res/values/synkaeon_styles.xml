@@ -39,6 +39,11 @@
         <item name="android:focusable">true</item>
     </style>
 
+    <!-- Taller, a volume panel is a narrow column -->
+    <style name="VolumePanelPreviewThumb" parent="QsStylePreviewThumb">
+        <item name="android:layout_height">144dp</item>
+    </style>
+
     <style name="QsStylePreviewThumbTitle">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
