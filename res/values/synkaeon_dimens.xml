@@ -18,6 +18,9 @@
     <dimen name="preview_stage_height_compact">112dp</dimen>
     <dimen name="preview_stage_height_regular">200dp</dimen>
     <dimen name="preview_stage_height_tall">240dp</dimen>
+    <!-- The QS panel style preview, which shows a panel that is taller than it is wide -->
+    <dimen name="qs_style_preview_height">240dp</dimen>
+    <dimen name="qs_style_preview_thumb_height">112dp</dimen>
     <!-- The corner radius of the smaller previews drawn inside a list or a card -->
     <dimen name="preview_card_corner_radius">14dp</dimen>
 
