@@ -4,9 +4,14 @@
  */
 package org.synkaeon.settings.fragments.themes
 
+import android.app.AlertDialog
+import android.app.Dialog
 import android.os.Bundle
 import android.os.UserHandle
 import android.provider.Settings
+import android.view.Menu
+import android.view.MenuInflater
+import android.view.MenuItem
 import android.view.View
 import android.widget.TextView
 import androidx.preference.ListPreference
@@ -18,6 +23,10 @@ import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
 import com.android.settingslib.widget.LayoutPreference
 import org.synkaeon.settings.preferences.CustomSeekBarPreference
+import org.synkaeon.settings.preferences.GlobalSettingSwitchPreference
+import org.synkaeon.settings.preferences.GlobalSettingsStore
+import org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+import org.synkaeon.settings.preferences.SecureSettingsStore
 import org.synkaeon.settings.utils.PreferenceUtils
 import org.synkaeon.settings.widget.StyleThumbs
 
@@ -33,6 +42,10 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
 
     override fun onCreate(icicle: Bundle?) {
         super.onCreate(icicle)
+        loadPreferences()
+    }
+
+    private fun loadPreferences() {
         addPreferencesFromResource(R.xml.liquid_glass_settings)
 
         // The ColorOS style is frosted and does not refract.
@@ -65,6 +78,10 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
 
     override fun onResume() {
         super.onResume()
+        updateSwitch()
+    }
+
+    private fun updateSwitch() {
         // Liquid Glass follows the shade blur, so it is off, and locked, while the blur is.
         val blur = Settings.Secure.getInt(requireContext().contentResolver, KEY_SHADE_BLUR, 1) != 0
         findPreference<Preference>(KEY_ENABLED)?.apply {
@@ -87,6 +104,55 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
     override fun onDestroyView() {
         preview = null
         super.onDestroyView()
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
+        super.onCreateOptionsMenu(menu, inflater)
+        menu.add(Menu.NONE, MENU_RESET, Menu.NONE, R.string.color_picker_reset)
+            .setIcon(R.drawable.ic_settings_backup_restore)
+            .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId != MENU_RESET) return super.onOptionsItemSelected(item)
+        showDialog(DIALOG_RESET)
+        return true
+    }
+
+    override fun onCreateDialog(dialogId: Int): Dialog =
+        AlertDialog.Builder(requireContext())
+            .setTitle(R.string.liquid_glass_reset_title)
+            .setMessage(R.string.liquid_glass_reset_message)
+            .setPositiveButton(R.string.action_reset) { _, _ -> resetSettings() }
+            .setNegativeButton(android.R.string.cancel, null)
+            .create()
+
+    override fun getDialogMetricsCategory(dialogId: Int): Int =
+        MetricsProto.MetricsEvent.AEONLAB
+
+    /** Removes what the rows of this page and the tab bar apps store, except [KEPT_KEYS]. */
+    private fun resetSettings() {
+        val resolver = requireContext().contentResolver
+        val user = UserHandle.USER_CURRENT
+        PreferenceUtils.getAllPreferences(preferenceScreen)
+            .filter { it.key !in KEPT_KEYS }.forEach { pref ->
+                val store = pref.preferenceDataStore
+                when {
+                    pref is SecureSettingSwitchPreference || store is SecureSettingsStore ->
+                        Settings.Secure.putStringForUser(resolver, pref.key, null, user)
+                    pref is GlobalSettingSwitchPreference || store is GlobalSettingsStore ->
+                        Settings.Global.putString(resolver, pref.key, null)
+                }
+            }
+        // Not stored by their preferences.
+        LiquidGlassTabBarApps.KEYS.forEach {
+            Settings.Secure.putStringForUser(resolver, it, null, user)
+        }
+
+        preferenceScreen.removeAll()
+        loadPreferences()
+        updateSwitch()
+        preview?.applySettings()
     }
 
     private fun bindThumbs() {
@@ -136,6 +202,9 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
         const val KEY_DISPERSION = "liquid_glass_dispersion"
         const val KEY_THUMBS = "liquid_glass_style_thumbs"
         const val STYLE_IOS = 0
+        const val MENU_RESET = Menu.FIRST
+        const val DIALOG_RESET = 1
+        val KEPT_KEYS = setOf(KEY_ENABLED, KEY_STYLE)
 
         /** The settings that are not for the shade. */
         val SCENES = mapOf(
