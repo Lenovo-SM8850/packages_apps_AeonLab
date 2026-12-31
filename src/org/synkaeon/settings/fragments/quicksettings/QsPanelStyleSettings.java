@@ -71,6 +71,9 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
         mQsPanelStyle.setOnPreferenceChangeListener(this);
         mQsTileShape = findPreference(KEY_QS_TILE_SHAPE);
         mCosShade = findPreference(KEY_COS_SHADE);
+        if (mCosShade != null) {
+            mCosShade.setOnPreferenceChangeListener(this);
+        }
         mQsColorOSMediaArtFill = findPreference(KEY_QS_COLOROS_MEDIA_ART_FILL);
         mQsNothingColorStyle = findPreference(KEY_QS_NOTHING_COLOR_STYLE);
         mQsNothingColorStyle.setOnPreferenceChangeListener(this);
@@ -272,6 +275,15 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
             return true;
         } else if (preference == mQsNothingColorStyle) {
             updatePanelStylePreviewColors(Integer.parseInt((String) newValue));
+            return true;
+        } else if (preference == mCosShade) {
+            // The ColorOS pictures show the shade behind the panel. They draw after it is stored.
+            if (mQsStylePreview != null) {
+                mQsStylePreview.invalidate();
+            }
+            if (mQsStyleThumbs[PANEL_STYLE_COLOROS] != null) {
+                mQsStyleThumbs[PANEL_STYLE_COLOROS].invalidate();
+            }
             return true;
         }
         return false;
