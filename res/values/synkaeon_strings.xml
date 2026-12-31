@@ -1521,6 +1521,8 @@
     <string name="liquid_glass_style_summary">%s look for the glass surfaces. The ColorOS shade is its own switch, under ColorOS experience</string>
     <string name="liquid_glass_refraction_title">Refraction</string>
     <string name="liquid_glass_refraction_summary">How far the rim of the glass bends in what lies just beyond it</string>
+    <string name="liquid_glass_dispersion_title">Dispersion</string>
+    <string name="liquid_glass_dispersion_summary">How far the colors split at the rim of the glass</string>
     <string name="liquid_glass_slider_style_title">Slider colors</string>
     <string name="liquid_glass_slider_style_theme">Theme</string>
     <string name="liquid_glass_slider_style_ios">iOS</string>
