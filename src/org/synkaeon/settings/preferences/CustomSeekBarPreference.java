@@ -60,6 +60,7 @@ public class CustomSeekBarPreference extends SliderPreference {
 
     private boolean mInUserDrag = false;
     private boolean mExpressive;
+    private boolean mLoading;
 
     public CustomSeekBarPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -147,6 +148,19 @@ public class CustomSeekBarPreference extends SliderPreference {
     public void setSummary(CharSequence summary) {
         mUserSummary = summary;
         updateSummaryNow();
+    }
+
+    /** Shows the default of an absent setting without storing it. */
+    @Override
+    protected void onSetInitialValue(@Nullable Object defaultValue) {
+        mLoading = true;
+        super.onSetInitialValue(defaultValue);
+        mLoading = false;
+    }
+
+    @Override
+    protected boolean persistInt(int value) {
+        return mLoading || super.persistInt(value);
     }
 
     /**
