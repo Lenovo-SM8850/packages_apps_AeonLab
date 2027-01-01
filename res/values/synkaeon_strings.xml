@@ -2158,6 +2158,7 @@
     <string name="default_launcher_badge_quickstep">Quickstep</string>
     <string name="default_launcher_badge_home_only">Home only</string>
     <string name="default_launcher_badge_recents_provider">Recents</string>
+    <string name="default_launcher_badge_disabled">Disabled</string>
     <string name="default_launcher_confirm_title">Use %1$s?</string>
     <string name="default_launcher_confirm_quickstep_system">This sets %1$s as both your default home app and the system recents &amp; gesture provider. A reboot is required to apply the recents change.</string>
     <string name="default_launcher_confirm_quickstep_user">This sets %1$s as both your default home app and the system recents &amp; gesture provider. Because it is a user-installed app, it will receive recents/Quickstep system permissions and hidden API access after reboot. Only select launchers you trust.</string>

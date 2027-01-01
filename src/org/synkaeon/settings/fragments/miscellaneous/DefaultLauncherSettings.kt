@@ -101,6 +101,7 @@ private data class LauncherEntry(
     val isDefaultHome: Boolean,
     val isStockRecents: Boolean,
     val isOverrideRecents: Boolean,
+    val isDisabled: Boolean,
 ) {
     val supportsQuickstep: Boolean get() = recentsComponent != null
 }
@@ -145,7 +146,7 @@ private fun loadLaunchers(context: Context): List<LauncherEntry> {
             continue
         }
         val appInfo = try {
-            pm.getApplicationInfo(pkg, 0)
+            pm.getApplicationInfo(pkg, PackageManager.MATCH_DISABLED_COMPONENTS)
         } catch (_: PackageManager.NameNotFoundException) {
             continue
         }
@@ -159,7 +160,31 @@ private fun loadLaunchers(context: Context): List<LauncherEntry> {
             isDefaultHome = pkg == currentHome,
             isStockRecents = pkg == defaultRecentsPkg,
             isOverrideRecents = pkg == overridePkg,
+            isDisabled = !appInfo.enabled,
         )
+    }
+
+    // Keep the stock recents launcher visible so the user can switch back after it is disabled.
+    if (defaultRecentsPkg != null && seen.add(defaultRecentsPkg)) {
+        val appInfo = runCatching {
+            pm.getApplicationInfo(defaultRecentsPkg, PackageManager.MATCH_DISABLED_COMPONENTS)
+        }.getOrNull()
+        val recentsComponent =
+            if (appInfo != null) RecentsProviderUtils.resolveRecentsComponent(context, defaultRecentsPkg)
+            else null
+        if (appInfo != null && recentsComponent != null) {
+            entries += LauncherEntry(
+                packageName = defaultRecentsPkg,
+                label = appInfo.loadLabel(pm).toString(),
+                icon = runCatching { appInfo.loadIcon(pm) }.getOrNull(),
+                isSystem = (appInfo.flags and ApplicationInfo.FLAG_SYSTEM) != 0,
+                recentsComponent = recentsComponent,
+                isDefaultHome = defaultRecentsPkg == currentHome,
+                isStockRecents = true,
+                isOverrideRecents = defaultRecentsPkg == overridePkg,
+                isDisabled = !appInfo.enabled,
+            )
+        }
     }
 
     return entries.sortedWith(
@@ -197,6 +222,20 @@ private fun setDefaultHome(
 private fun setRecentsOverride(component: ComponentName?) {
     val value = component?.flattenToString() ?: ""
     SystemProperties.set(RecentsProviderUtils.PROP_RECENTS_COMPONENT, value)
+}
+
+private fun setStockRecentsEnabled(context: Context, enabled: Boolean) {
+    val pkg = RecentsProviderUtils.getDefaultRecentsComponent(context)?.packageName ?: return
+    val state = if (enabled) {
+        PackageManager.COMPONENT_ENABLED_STATE_DEFAULT
+    } else {
+        PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER
+    }
+    runCatching {
+        context.packageManager.setApplicationEnabledSetting(pkg, state, 0)
+    }.onFailure {
+        Log.w(TAG, "Failed to update stock recents state ($pkg enabled=$enabled)", it)
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -265,6 +304,7 @@ private fun DefaultLauncherScreen(refreshTick: Int) {
                         if (overridePkg != null) {
                             FilledTonalButton(
                                 onClick = {
+                                    setStockRecentsEnabled(context, true)
                                     setRecentsOverride(null)
                                     rebootRequired = true
                                     reloadKey++
@@ -304,6 +344,9 @@ private fun DefaultLauncherScreen(refreshTick: Int) {
                                     return@LauncherRow
                                 }
                                 if (alreadyMatchesRecents) {
+                                    if (entry.isStockRecents) {
+                                        setStockRecentsEnabled(context, true)
+                                    }
                                     setDefaultHome(context, entry.packageName) { ok ->
                                         if (!ok) {
                                             Toast.makeText(
@@ -373,8 +416,14 @@ private fun DefaultLauncherScreen(refreshTick: Int) {
                 ExpressiveTextButton(
                     onClick = {
                         pendingQuickstep = null
+                        if (entry.isStockRecents) {
+                            setStockRecentsEnabled(context, true)
+                        }
                         setDefaultHome(context, entry.packageName) { ok ->
                             if (!ok) {
+                                if (entry.isStockRecents && overridePkg != null) {
+                                    setStockRecentsEnabled(context, false)
+                                }
                                 Toast.makeText(
                                     context,
                                     R.string.default_launcher_apply_failed,
@@ -386,6 +435,7 @@ private fun DefaultLauncherScreen(refreshTick: Int) {
                                 setRecentsOverride(null)
                             } else {
                                 setRecentsOverride(entry.recentsComponent)
+                                setStockRecentsEnabled(context, false)
                             }
                             rebootRequired = true
                             reloadKey++
@@ -424,6 +474,7 @@ private fun DefaultLauncherScreen(refreshTick: Int) {
                 ExpressiveTextButton(
                     onClick = {
                         pendingResetRecents = false
+                        setStockRecentsEnabled(context, true)
                         setRecentsOverride(null)
                         rebootRequired = true
                         reloadKey++
@@ -537,6 +588,12 @@ private fun LauncherRow(
                         LauncherBadge(
                             text = stringResource(R.string.default_launcher_badge_recents_provider),
                             highlighted = true,
+                        )
+                    }
+                    if (entry.isDisabled) {
+                        LauncherBadge(
+                            text = stringResource(R.string.default_launcher_badge_disabled),
+                            highlighted = false,
                         )
                     }
                 }
