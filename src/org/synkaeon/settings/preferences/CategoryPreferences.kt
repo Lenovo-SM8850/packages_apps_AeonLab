@@ -95,6 +95,7 @@ class CategoryCardPreference(context: Context, attrs: AttributeSet?) :
         "notifications" -> R.drawable.ic_aeonlab_notifications
         "power_menu" -> R.drawable.ic_aeonlab_power_menu
         "miscellaneous" -> R.drawable.ic_aeonlab_miscellaneous
+        "backup_restore" -> R.drawable.ic_aeonlab_backup_restore
         else -> null
     }
 

@@ -2118,4 +2118,33 @@
     <string name="slider_decrease">Decrease</string>
     <string name="slider_increase">Increase</string>
     <string name="slider_reset">Reset to default</string>
+
+    <!-- Backup and restore -->
+    <string name="backup_restore_title">Backup &amp; restore</string>
+    <string name="backup_restore_summary">Save or restore Aeon Lab settings</string>
+    <string name="backup_restore_options_category">Options</string>
+    <string name="backup_settings_title">Back up settings</string>
+    <string name="backup_settings_summary">Export your Aeon Lab settings to a JSON file</string>
+    <string name="backup_settings_last_summary">Last backup: %1$s (%2$d settings)</string>
+    <string name="restore_settings_title">Restore settings</string>
+    <string name="restore_settings_summary">Import Aeon Lab settings from a backup file</string>
+    <string name="restore_settings_last_summary">Last restore: %1$s (%2$d settings)</string>
+    <string name="backup_include_spoofing_title">Include spoofing settings</string>
+    <string name="backup_include_spoofing_summary">Include PIF, TrickyStore, and per-app spoofing</string>
+    <string name="backup_restore_footer">Local files and temporary caches are not included.</string>
+    <string name="backup_success">Backed up %1$d settings</string>
+    <string name="backup_failed">Backup failed: %1$s</string>
+    <string name="backup_no_settings">No Aeon Lab settings to back up yet</string>
+    <string name="restore_confirm_title">Restore settings?</string>
+    <string name="restore_confirm_message">This will restore %1$d Aeon Lab settings from %2$s (device: %3$s). Existing matching settings will be replaced.</string>
+    <string name="restore_confirm_message_with_spoofing">This will restore %1$d Aeon Lab settings (including spoofing settings) from %2$s (device: %3$s). Existing matching settings will be replaced.</string>
+    <string name="restore_confirm_action">Restore</string>
+    <string name="restore_success">Restored %1$d settings</string>
+    <string name="restore_partial">Restored %1$d settings (%2$d failed)</string>
+    <string name="restore_failed">Restore failed: %1$s</string>
+    <string name="restore_invalid_file">Selected file is not a valid Aeon Lab backup</string>
+    <string name="restore_file_too_large">Selected backup file is too large</string>
+    <string name="restore_unsupported_version">Backup version is not supported</string>
+    <string name="restore_no_settings">No Aeon Lab settings found in this backup</string>
+    <string name="backup_unknown_device">Unknown</string>
 </resources>
