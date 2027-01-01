@@ -131,6 +131,8 @@ object AeonLabBackupManager {
             Settings.Secure.AX_DYNAMIC_BAR_LYRICS_SOURCES,
             Settings.Secure.AX_DYNAMIC_BAR_LYRICS_TRANSLATE_TO,
             Settings.Secure.DUAL_SHADE,
+            "dual_shade_full_width_landscape",
+            "dual_shade_swap_sides",
             Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE,
             Settings.Secure.SHADE_COLOR_STYLE,
             Settings.Secure.THEME_CUSTOMIZATION_OVERLAY_PACKAGES,
