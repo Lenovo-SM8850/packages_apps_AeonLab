@@ -2147,4 +2147,28 @@
     <string name="restore_unsupported_version">Backup version is not supported</string>
     <string name="restore_no_settings">No Aeon Lab settings found in this backup</string>
     <string name="backup_unknown_device">Unknown</string>
+
+    <!-- Default launcher & recents provider -->
+    <string name="default_launcher_title">Default launcher</string>
+    <string name="default_launcher_summary">Switch home app and recents provider without root</string>
+    <string name="default_launcher_none">None</string>
+    <string name="default_launcher_empty">No home apps found</string>
+    <string name="default_launcher_status_home">Home: %1$s</string>
+    <string name="default_launcher_status_recents">Recents provider: %1$s</string>
+    <string name="default_launcher_badge_quickstep">Quickstep</string>
+    <string name="default_launcher_badge_home_only">Home only</string>
+    <string name="default_launcher_badge_recents_provider">Recents</string>
+    <string name="default_launcher_confirm_title">Use %1$s?</string>
+    <string name="default_launcher_confirm_quickstep_system">This sets %1$s as both your default home app and the system recents &amp; gesture provider. A reboot is required to apply the recents change.</string>
+    <string name="default_launcher_confirm_quickstep_user">This sets %1$s as both your default home app and the system recents &amp; gesture provider. Because it is a user-installed app, it will receive recents/Quickstep system permissions and hidden API access after reboot. Only select launchers you trust.</string>
+    <string name="default_launcher_apply_action">Switch</string>
+    <string name="default_launcher_apply_failed">Couldn\'t change the default home app</string>
+    <string name="default_launcher_reset_recents">Reset recents</string>
+    <string name="default_launcher_keep_current">Keep current</string>
+    <string name="default_launcher_reset_prompt_title">Reset recents provider?</string>
+    <string name="default_launcher_reset_prompt_message">This launcher doesn\'t include Quickstep recents. Reset the recents &amp; gesture provider back to the ROM default?</string>
+    <string name="default_launcher_reboot_title">Reboot to apply</string>
+    <string name="default_launcher_reboot_message">The recents provider and permissions update on the next boot. Reboot now?</string>
+    <string name="default_launcher_reboot_now">Reboot now</string>
+    <string name="default_launcher_footer">Launchers marked Quickstep expose TouchInteractionService and RecentsActivity and can fully replace recents and gesture animations without root modules. On Android 17 (API 37), make sure your launcher build supports API 37 QuickSwitch (e.g. Lawnchair PR #7668).</string>
 </resources>
