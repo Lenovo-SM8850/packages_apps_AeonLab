@@ -44,6 +44,9 @@
     <!-- The card with the ROM's name -->
     <dimen name="synk_hero_corner_radius">32dp</dimen>
 
+    <!-- Lock screen clock -->
+    <dimen name="lock_screen_picture_height">380dp</dimen>
+
     <!-- Edge light -->
     <dimen name="phone_preview_hardware_corner_radius">1.0999756dip</dimen>
     <dimen name="phone_preview_hardware_power_above_volume_dy">-48.0dip</dimen>
@@ -57,6 +60,5 @@
     <dimen name="edge_light_preview_punchhole_size">9.0dip</dimen>
     <dimen name="phone_preview_shell_content_inset">6.0dip</dimen>
     <dimen name="phone_preview_shell_stroke_width">3.0dip</dimen>
-    <dimen name="phone_preview_shell_stroke_inset">1.5dip</dimen>
     <dimen name="phone_preview_shell_corner_radius">@dimen/preview_stage_corner_radius</dimen>
 </resources>
